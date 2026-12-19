@@ -444,9 +444,14 @@
               <span class="hidden sm:inline">Imprimir vista</span>
             </button>
 
+            <button id="btnNewTramite" class="px-3.5 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 border-b-2 border-unac-gold">
+              <i data-lucide="file-text" class="w-4 h-4 text-unac-gold"></i>
+              <span>+ Trámite Doc.</span>
+            </button>
+
             <button id="btnNewHito" class="px-3.5 py-2 rounded-xl bg-unac-gold hover:brightness-105 text-unac-dark text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              <span>Nuevo Hito</span>
+              <span>+ Hito Obra</span>
             </button>
           </div>
         </div>
@@ -673,22 +678,37 @@
         <!-- ================================================================= -->
         <section id="tab-tablero" class="hidden space-y-4">
           <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
-            <!-- Barra superior de filtros rápidos por Semáforo -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 no-print">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs font-bold text-slate-500 mr-1">Semáforo:</span>
-                <button type="button" data-sem-chip="ALL" class="sem-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-unac-dark text-white transition">
-                  Todos
-                </button>
-                <button type="button" data-sem-chip="ROJO" class="sem-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">
-                  ● Críticos (Rojo)
-                </button>
-                <button type="button" data-sem-chip="ÁMBAR" class="sem-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
-                  ● En Alerta (Ámbar)
-                </button>
-                <button type="button" data-sem-chip="VERDE" class="sem-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
-                  ● Conformes (Verde)
-                </button>
+            <!-- Barra superior de filtros rápidos por Tipo (Obra vs Trámite) y Semáforo -->
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-slate-100 no-print">
+              <div class="flex flex-wrap items-center gap-3">
+                <!-- Selector Tipo de Registro -->
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                  <button type="button" data-tipo-hito-chip="ALL" class="tipo-hito-chip px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-unac-dark shadow-sm transition">
+                    Todos
+                  </button>
+                  <button type="button" data-tipo-hito-chip="INVERSION" class="tipo-hito-chip px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-unac-dark transition">
+                    Obras / Inv.
+                  </button>
+                  <button type="button" data-tipo-hito-chip="TRAMITE" class="tipo-hito-chip px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-unac-dark transition">
+                    Trámite Doc. (SGD)
+                  </button>
+                </div>
+
+                <!-- Selector Semáforo -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-sem-chip="ALL" class="sem-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-unac-dark text-white transition">
+                    Todos
+                  </button>
+                  <button type="button" data-sem-chip="ROJO" class="sem-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">
+                    ● Críticos
+                  </button>
+                  <button type="button" data-sem-chip="ÁMBAR" class="sem-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+                    ● Alertas
+                  </button>
+                  <button type="button" data-sem-chip="VERDE" class="sem-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+                    ● Conformes
+                  </button>
+                </div>
               </div>
 
               <div class="flex items-center gap-2 text-xs text-slate-500">
@@ -706,12 +726,12 @@
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Buscar texto</label>
                 <div class="relative">
                   <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                  <input id="filterSearch" type="text" placeholder="Hito, responsable, oficio, SGD..." class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none" />
+                  <input id="filterSearch" type="text" placeholder="Asunto, oficio, SGD, responsable..." class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none" />
                 </div>
               </div>
 
               <div>
-                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Inversión (CUI)</label>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Vinculación / CUI</label>
                 <select id="filterCui" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:border-unac-mid focus:outline-none"></select>
               </div>
 
@@ -719,6 +739,7 @@
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Frente Responsable</label>
                 <select id="filterFrente" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:border-unac-mid focus:outline-none">
                   <option value="ALL">Todos los frentes</option>
+                  <option value="Trámite Documentario / SGD">Trámite Documentario / SGD</option>
                   <option value="Estudios y Proyectos">Estudios y Proyectos</option>
                   <option value="Ejecución de Inversiones">Ejecución de Inversiones</option>
                   <option value="Plataforma / Archivo">Plataforma / Archivo</option>
@@ -731,11 +752,13 @@
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Estado de Trámite</label>
                 <select id="filterEstado" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:border-unac-mid focus:outline-none">
                   <option value="ALL">Todos los estados</option>
-                  <option value="Paralizado / Resuelto">Paralizado / Resuelto</option>
+                  <option value="En trámite">En trámite</option>
+                  <option value="Derivado / Pendiente respuesta">Derivado / Pendiente respuesta</option>
                   <option value="Observado">Observado</option>
                   <option value="En Abastecimiento">En Abastecimiento</option>
-                  <option value="En trámite">En trámite</option>
+                  <option value="Paralizado / Resuelto">Paralizado / Resuelto</option>
                   <option value="Por definir">Por definir</option>
+                  <option value="Atendido / Archivado">Atendido / Archivado</option>
                   <option value="Conforme UEI">Conforme UEI</option>
                   <option value="Pagado">Pagado</option>
                   <option value="Cerrado">Cerrado</option>
@@ -911,13 +934,13 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: CREAR / EDITAR HITO                                            -->
+  <!-- MODAL: CREAR / EDITAR HITO (OBRA / INVERSIÓN O TRÁMITE DOCUMENTARIO)  -->
   <!-- ===================================================================== -->
   <div id="hitoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
         <div>
-          <h3 id="hitoModalTitle" class="text-base font-bold">Nuevo Hito</h3>
+          <h3 id="hitoModalTitle" class="text-base font-bold">Nuevo Registro PMO</h3>
           <p class="text-[11px] text-blue-100">La auditoría registrará automáticamente su usuario y fecha/hora.</p>
         </div>
         <button id="btnCloseHitoModal" class="p-1.5 rounded-lg hover:bg-white/15 transition">
@@ -927,26 +950,83 @@
 
       <form id="hitoForm" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
         <input type="hidden" id="fieldId" />
+        <input type="hidden" id="fieldCategoriaHito" value="INVERSION" />
+
+        <!-- Selector intuitivo: Obra/Inversión vs Trámite Documentario -->
+        <div class="bg-slate-100 p-1 rounded-2xl grid grid-cols-2 gap-1">
+          <button type="button" id="btnModeInversion" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-unac-dark text-white shadow-sm transition flex items-center justify-center gap-1.5">
+            <i data-lucide="hard-hat" class="w-4 h-4 text-unac-gold"></i>
+            <span>Hito de Obra / Inversión</span>
+          </button>
+          <button type="button" id="btnModeTramite" class="py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-unac-dark transition flex items-center justify-center gap-1.5">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Trámite Documentario (SGD)</span>
+          </button>
+        </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">CUI / Proyecto *</label>
+            <label id="labelFieldCui" class="block text-[11px] font-semibold text-slate-600 mb-1">CUI / Proyecto *</label>
             <select id="fieldCui" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none"></select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Frente Responsable *</label>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Frente / Área UEI *</label>
             <select id="fieldFrente" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
               <option value="Ejecución de Inversiones">Ejecución de Inversiones</option>
               <option value="Estudios y Proyectos">Estudios y Proyectos</option>
-              <option value="Plataforma / Archivo">Plataforma / Archivo</option>
+              <option value="Trámite Documentario / SGD">Trámite Documentario / SGD</option>
               <option value="Secretaría">Secretaría</option>
               <option value="Jefatura UEI">Jefatura UEI</option>
+              <option value="Plataforma / Archivo">Plataforma / Archivo</option>
             </select>
           </div>
         </div>
 
+        <!-- Campos exclusivos para Trámite Documentario (SGD) -->
+        <div id="tramiteFieldsBox" class="hidden rounded-2xl bg-indigo-50/60 border border-indigo-200/80 p-3.5 space-y-3">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-unac-dark flex items-center gap-1.5">
+            <i data-lucide="folder-input" class="w-3.5 h-3.5 text-unac-mid"></i>
+            <span>Datos del Documento / Expediente SGD</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tipo de Documento *</label>
+              <select id="fieldTipoDoc" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none text-xs">
+                <option value="Oficio">Oficio</option>
+                <option value="Informe">Informe</option>
+                <option value="Memorando">Memorando</option>
+                <option value="Carta">Carta</option>
+                <option value="Proveído">Proveído</option>
+                <option value="Resolución">Resolución</option>
+                <option value="Requerimiento">Requerimiento / Pedido</option>
+                <option value="Expediente SGD">Expediente SGD</option>
+                <option value="Otro">Otro documento</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">N.° Doc. / Exp. SGD *</label>
+              <input id="fieldNroDoc" type="text" placeholder="Ej. 785-2026-UEI o Exp. 01420" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Oficina Destino / Origen *</label>
+              <input id="fieldOficinaDestino" list="oficinasUnacList" type="text" placeholder="Ej. DIGA, OPP, Abastecimiento" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none text-xs" />
+              <datalist id="oficinasUnacList">
+                <option value="DIGA"></option>
+                <option value="Abastecimiento"></option>
+                <option value="OPP / Presupuesto"></option>
+                <option value="Asesoría Jurídica"></option>
+                <option value="Rectorado"></option>
+                <option value="Contabilidad"></option>
+                <option value="Tesorería"></option>
+                <option value="Supervisión / Contratista"></option>
+                <option value="Archivo Central"></option>
+              </datalist>
+            </div>
+          </div>
+        </div>
+
         <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Hito / Entregable *</label>
+          <label id="labelFieldHito" class="block text-[11px] font-semibold text-slate-600 mb-1">Hito / Entregable *</label>
           <input id="fieldHito" required type="text" placeholder="Ej. Val. 10 (Obra y Supervisión)" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
         </div>
 
@@ -954,33 +1034,35 @@
           <div>
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Estado de Trámite *</label>
             <select id="fieldEstado" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
-              <option value="Paralizado / Resuelto">Paralizado / Resuelto</option>
+              <option value="En trámite">En trámite</option>
+              <option value="Derivado / Pendiente respuesta">Derivado / Pendiente respuesta</option>
               <option value="Observado">Observado</option>
               <option value="En Abastecimiento">En Abastecimiento</option>
-              <option value="En trámite">En trámite</option>
+              <option value="Paralizado / Resuelto">Paralizado / Resuelto</option>
               <option value="Por definir">Por definir</option>
+              <option value="Atendido / Archivado">Atendido / Archivado</option>
               <option value="Conforme UEI">Conforme UEI</option>
               <option value="Pagado">Pagado</option>
               <option value="Cerrado">Cerrado</option>
             </select>
           </div>
-          <div>
+          <div id="avanceFieldWrap">
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Avance Físico (%)</label>
             <input id="fieldAvance" type="number" step="0.01" min="0" max="100" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Monto ref. (S/)</label>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Monto ref. (S/) <span class="text-slate-400 font-normal">(opc.)</span></label>
             <input id="fieldMonto" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha Inicio</label>
+            <label id="labelFechaInicio" class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha Inicio</label>
             <input id="fieldFechaInicio" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha Límite *</label>
+            <label id="labelFechaLimite" class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha Límite *</label>
             <input id="fieldFechaLimite" required type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
           </div>
         </div>
@@ -988,9 +1070,9 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Responsable directo</label>
-            <input id="fieldResponsable" type="text" placeholder="Ej. UEI / Abastecimiento" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
+            <input id="fieldResponsable" type="text" placeholder="Ej. Secretaría UEI / Esp. Ejecución" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
           </div>
-          <div>
+          <div id="plataformasFieldWrap">
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Plataformas</label>
             <input id="fieldPlataformas" type="text" placeholder="BI / PLADICOP / INFOBRAS" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
           </div>
@@ -1376,6 +1458,47 @@
     let barChart = null;
 
     const el = (id) => document.getElementById(id);
+    const GENERAL_TRAMITE_CUI = "GENERAL-UEI";
+    let activeHitoTipoFilter = "ALL"; // ALL | INVERSION | TRAMITE
+
+    function isGeneralTramiteCui(cui) {
+      return String(cui || "").trim().toUpperCase() === GENERAL_TRAMITE_CUI;
+    }
+
+    function isTramiteHito(h) {
+      if (!h) return false;
+      if (String(h.categoriaHito || "").trim().toUpperCase() === "TRAMITE") return true;
+      if (String(h.plataformas || "").trim().startsWith("[SGD]")) return true;
+      if (isGeneralTramiteCui(h.cui)) return true;
+      if (String(h.frente || "").trim() === "Trámite Documentario / SGD") return true;
+      return false;
+    }
+
+    function parseTramiteMeta(h) {
+      if (h && (h.tipoDoc || h.nroDoc || h.oficinaDestino)) {
+        return {
+          tipoDoc: String(h.tipoDoc || "Oficio").trim(),
+          nroDoc: String(h.nroDoc || "S/N").trim(),
+          oficinaDestino: String(h.oficinaDestino || "—").trim()
+        };
+      }
+      const raw = String((h && h.plataformas) || "").trim();
+      if (raw.startsWith("[SGD]")) {
+        const clean = raw.replace(/^\[SGD\]\s*/, "");
+        const arrowParts = clean.split("→");
+        const left = (arrowParts[0] || "").trim();
+        const oficinaDestino = (arrowParts.slice(1).join("→") || "—").trim();
+        const dotParts = left.split("·");
+        const tipoDoc = (dotParts[0] || "Documento").trim();
+        const nroDoc = (dotParts.slice(1).join("·") || "S/N").trim();
+        return { tipoDoc, nroDoc, oficinaDestino };
+      }
+      return {
+        tipoDoc: "Documento",
+        nroDoc: raw || "S/N",
+        oficinaDestino: "—"
+      };
+    }
 
     // =========================================================================
     // PERSISTENCIA DE SESIÓN (LOCALSTORAGE + SESSIONSTORAGE + COOKIE PARTICIONADA CHIPS)
@@ -1658,6 +1781,7 @@
     }
 
     function getInvName(cui) {
+      if (isGeneralTramiteCui(cui)) return "Gestión General UEI (Sin CUI)";
       const inv = inversiones.find(x => String(x.cui).trim() === String(cui).trim());
       return inv ? inv.nombre : "Inversión no registrada";
     }
@@ -1723,15 +1847,15 @@
     }
 
     function calcSemaforo(estado, fechaLimite) {
-      const closedStates = ["Conforme UEI", "Pagado", "Cerrado"];
-      const amberStates = ["Observado", "En Abastecimiento", "En trámite", "Por definir"];
+      const closedStates = ["Conforme UEI", "Pagado", "Cerrado", "Atendido / Archivado"];
+      const amberStates = ["Observado", "En Abastecimiento", "En trámite", "Por definir", "Derivado / Pendiente respuesta"];
       const dias = calcDaysToDue(fechaLimite);
 
       if (estado === "Paralizado / Resuelto") return "ROJO";
       if (dias !== null && dias < 0 && !closedStates.includes(estado)) return "ROJO";
+      if (closedStates.includes(estado)) return "VERDE";
       if (amberStates.includes(estado)) return "ÁMBAR";
       if (dias !== null && dias <= 7 && !closedStates.includes(estado)) return "ÁMBAR";
-      if (closedStates.includes(estado)) return "VERDE";
       return "ÁMBAR";
     }
 
@@ -1776,6 +1900,7 @@
       if (!currentUser) return false;
       if (currentUser.role === "ADMINISTRADOR") return true;
       if (currentUser.role === "USUARIO") {
+        if (isGeneralTramiteCui(cui)) return true;
         const userCuis = (currentUser.cuis || []).map(c => String(c).trim());
         return userCuis.includes("*") || userCuis.includes(String(cui).trim());
       }
@@ -1877,6 +2002,12 @@
       performLogout();
     });
 
+    function formatUserScopeLabel(cuisList) {
+      return (cuisList || [])
+        .map(c => isGeneralTramiteCui(c) ? "Trámite Doc. UEI" : `CUI ${c}`)
+        .join(", ");
+    }
+
     function applyUserRoleUI() {
       if (!currentUser) return;
       const isAdmin = currentUser.role === "ADMINISTRADOR";
@@ -1886,20 +2017,21 @@
         ? "ADMINISTRADOR · Total"
         : currentUser.role === "REVISOR"
           ? "REVISOR · Solo lectura"
-          : `CUI: ${(currentUser.cuis || []).join(", ")}`;
+          : formatUserScopeLabel(currentUser.cuis);
 
       el("navUsersBtn").classList.toggle("hidden", !isAdmin);
       el("btnNewInversion").classList.toggle("hidden", !isAdmin);
       el("btnNewHito").classList.toggle("hidden", !canCreateHito());
+      if (el("btnNewTramite")) el("btnNewTramite").classList.toggle("hidden", !canCreateHito());
 
       const banner = el("roleBanner");
       if (isAdmin) {
         banner.className = "rounded-xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 bg-blue-50 border border-blue-200 text-unac-dark";
-        banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-unac-mid shrink-0"></i><span><strong>Administrador (${escapeHtml(currentUser.username)}):</strong> Acceso completo a hitos, valorizaciones, compras, inversiones y usuarios.</span></span>`;
+        banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-unac-mid shrink-0"></i><span><strong>Administrador (${escapeHtml(currentUser.username)}):</strong> Acceso completo a inversiones, hitos de obra, trámites documentarios y usuarios.</span></span>`;
         banner.classList.remove("hidden");
       } else if (currentUser.role === "USUARIO") {
         banner.className = "rounded-xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 bg-unac-goldLight border border-unac-gold/40 text-unac-dark";
-        banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-unac-gold shrink-0"></i><span><strong>Operador (${escapeHtml(currentUser.username)}):</strong> Edición habilitada para CUI <strong>${escapeHtml((currentUser.cuis || []).join(", "))}</strong> (lectura general en el resto).</span></span>`;
+        banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-unac-gold shrink-0"></i><span><strong>Operador (${escapeHtml(currentUser.username)}):</strong> Edición habilitada para <strong>${escapeHtml(formatUserScopeLabel(currentUser.cuis))}</strong> y Trámite Documentario UEI.</span></span>`;
         banner.classList.remove("hidden");
       } else {
         banner.className = "rounded-xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 bg-slate-200/70 border border-slate-300 text-slate-700";
@@ -1975,16 +2107,32 @@
     });
 
     // Función auxiliar para saltar a la Matriz de Hitos con filtros aplicados
-    function jumpToHitosWithFilter({ semaforo = "ALL", cui = "ALL", search = "" } = {}) {
+    function jumpToHitosWithFilter({ semaforo = "ALL", cui = "ALL", search = "", tipoHito = "ALL" } = {}) {
       el("filterSearch").value = search;
       el("globalQuickSearch").value = search;
       el("filterCui").value = cui;
       el("filterFrente").value = "ALL";
       el("filterEstado").value = "ALL";
+      setTipoHitoFilter(tipoHito, false);
       setSemaforoFilter(semaforo, false);
       switchTab("tablero");
       renderTable();
     }
+
+    function setTipoHitoFilter(tipoVal, shouldRender = true) {
+      activeHitoTipoFilter = tipoVal || "ALL";
+      document.querySelectorAll(".tipo-hito-chip").forEach(btn => {
+        const active = btn.dataset.tipoHitoChip === activeHitoTipoFilter;
+        btn.className = active
+          ? "tipo-hito-chip px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-unac-dark shadow-sm transition"
+          : "tipo-hito-chip px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-unac-dark transition";
+      });
+      if (shouldRender) renderTable();
+    }
+
+    document.querySelectorAll(".tipo-hito-chip").forEach(btn => {
+      btn.addEventListener("click", () => setTipoHitoFilter(btn.dataset.tipoHitoChip, true));
+    });
 
     // Buscador rápido en cabecera superior
     el("globalQuickSearch").addEventListener("keydown", (e) => {
@@ -2236,17 +2384,47 @@
     });
 
     // =========================================================================
-    // SELECTORES CUI
+    // SELECTORES CUI (INCLUYE GESTIÓN GENERAL UEI PARA TRÁMITES SIN CUI)
     // =========================================================================
     function populateCuiSelectors() {
       const filterCui = el("filterCui");
       const prevFilter = filterCui.value || "ALL";
-      filterCui.innerHTML = `<option value="ALL">Todos los CUI</option>` +
-        inversiones.map(inv => `<option value="${escapeHtml(inv.cui)}">${escapeHtml(inv.cui)} – ${escapeHtml(inv.nombre)}</option>`).join("");
-      filterCui.value = inversiones.some(x => String(x.cui) === String(prevFilter)) ? prevFilter : "ALL";
+      filterCui.innerHTML =
+        `<option value="ALL">Todos (CUI y Gestión General)</option>` +
+        `<option value="${GENERAL_TRAMITE_CUI}">Gestión General UEI (Sin CUI)</option>` +
+        inversiones.map(inv => `<option value="${escapeHtml(inv.cui)}">CUI ${escapeHtml(inv.cui)} – ${escapeHtml(inv.nombre)}</option>`).join("");
 
-      const fieldCui = el("fieldCui");
-      fieldCui.innerHTML = inversiones.map(inv => `<option value="${escapeHtml(inv.cui)}">${escapeHtml(inv.cui)} – ${escapeHtml(inv.nombre)}</option>`).join("");
+      const validFilterValues = ["ALL", GENERAL_TRAMITE_CUI, ...inversiones.map(x => String(x.cui))];
+      filterCui.value = validFilterValues.includes(String(prevFilter)) ? prevFilter : "ALL";
+    }
+
+    function getAllowedInversionesForUser() {
+      if (!currentUser) return [];
+      if (currentUser.role === "ADMINISTRADOR") return inversiones;
+      if (currentUser.role === "USUARIO") {
+        const userCuis = (currentUser.cuis || []).map(c => String(c).trim());
+        if (userCuis.includes("*")) return inversiones;
+        return inversiones.filter(inv => userCuis.includes(String(inv.cui).trim()));
+      }
+      return [];
+    }
+
+    function populateModalCuiOptions(mode = "INVERSION", selectedValue = "") {
+      const cuiSel = el("fieldCui");
+      const allowedInvs = getAllowedInversionesForUser();
+
+      let optionsHtml = "";
+      if (mode === "TRAMITE") {
+        optionsHtml += `<option value="${GENERAL_TRAMITE_CUI}">Gestión General UEI (Trámite sin CUI)</option>`;
+      }
+      optionsHtml += allowedInvs
+        .map(inv => `<option value="${escapeHtml(inv.cui)}">CUI ${escapeHtml(inv.cui)} – ${escapeHtml(inv.nombre)}</option>`)
+        .join("");
+
+      cuiSel.innerHTML = optionsHtml;
+      if (selectedValue && Array.from(cuiSel.options).some(o => String(o.value) === String(selectedValue))) {
+        cuiSel.value = String(selectedValue);
+      }
     }
 
     // =========================================================================
@@ -2255,6 +2433,8 @@
     function enrichHitos() {
       const rank = { "ROJO": 0, "ÁMBAR": 1, "VERDE": 2 };
       hitos.forEach(h => {
+        h._isTramite = isTramiteHito(h);
+        h._tramiteMeta = h._isTramite ? parseTramiteMeta(h) : null;
         h._dias = calcDaysToDue(h.fechaLimite);
         h._semaforo = calcSemaforo(h.estado, h.fechaLimite);
       });
@@ -2274,6 +2454,8 @@
       const sem = el("filterSemaforo").value;
 
       return hitos.filter(h => {
+        if (activeHitoTipoFilter === "TRAMITE" && !h._isTramite) return false;
+        if (activeHitoTipoFilter === "INVERSION" && h._isTramite) return false;
         if (cui !== "ALL" && String(h.cui) !== String(cui)) return false;
         if (frente !== "ALL" && h.frente !== frente) return false;
         if (estado !== "ALL" && h.estado !== estado) return false;
@@ -2281,7 +2463,8 @@
         if (q) {
           const hay = [
             h.cui, getInvName(h.cui), h.hito, h.frente, h.estado,
-            h.responsable, h.sustento, h.accion, h.plataformas
+            h.responsable, h.sustento, h.accion, h.plataformas,
+            h.tipoDoc || "", h.nroDoc || "", h.oficinaDestino || ""
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -2337,6 +2520,14 @@
           ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-200 text-[10px] font-extrabold">ROJO</span>`
           : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold">ÁMBAR</span>`;
         const editable = canEditHito(h);
+        const tramiteBadge = h._isTramite
+          ? `<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-bold">Trámite SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)} ${escapeHtml(h._tramiteMeta.nroDoc)}</span>`
+          : ``;
+        const cuiLabel = isGeneralTramiteCui(h.cui)
+          ? `<span class="text-[11px] font-extrabold text-indigo-700">Gestión General UEI</span>`
+          : `<span class="text-[11px] font-extrabold text-unac-mid">CUI ${escapeHtml(h.cui)}</span>
+             <span class="text-[11px] text-slate-400 hidden sm:inline">·</span>
+             <span class="text-[11px] text-slate-500 font-medium truncate">${escapeHtml(getInvName(h.cui))}</span>`;
 
         return `
           <div class="p-4 hover:bg-slate-50/90 transition flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${leftAccent}">
@@ -2344,9 +2535,8 @@
               <div class="flex flex-wrap items-center gap-2">
                 ${semPill}
                 ${formatDaysBadge(h._dias, h._semaforo)}
-                <span class="text-[11px] font-extrabold text-unac-mid">CUI ${escapeHtml(h.cui)}</span>
-                <span class="text-[11px] text-slate-400 hidden sm:inline">·</span>
-                <span class="text-[11px] text-slate-500 font-medium truncate">${escapeHtml(getInvName(h.cui))}</span>
+                ${tramiteBadge}
+                ${cuiLabel}
                 <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold">${escapeHtml(h.estado)}</span>
               </div>
 
@@ -2355,6 +2545,10 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-600">
+                ${h._isTramite && h._tramiteMeta.oficinaDestino !== "—"
+                  ? `<span><strong class="text-indigo-700">Destino/Origen:</strong> ${escapeHtml(h._tramiteMeta.oficinaDestino)}</span>`
+                  : ``
+                }
                 <span><strong class="text-slate-700">Próxima acción:</strong> ${escapeHtml(h.accion || "Por definir")}</span>
                 <span class="text-slate-400">Límite: <strong class="text-slate-700">${formatDatePE(h.fechaLimite)}</strong> · Resp.: ${escapeHtml(h.responsable || h.frente)}</span>
               </div>
@@ -2463,14 +2657,18 @@
         }
       });
 
-      // Gráfico Barras Apiladas interactivo (clic filtra por CUI + Semáforo)
+      // Gráfico Barras Apiladas interactivo (incluye CUI activos + Gestión General UEI si tiene trámites)
       const cuis = inversiones.map(inv => String(inv.cui));
+      const hasGeneralTramites = hitos.some(h => isGeneralTramiteCui(h.cui));
+      if (hasGeneralTramites) cuis.push(GENERAL_TRAMITE_CUI);
+
+      const barLabels = cuis.map(c => isGeneralTramiteCui(c) ? "Trámites UEI" : `CUI ${c}`);
       const bCtx = el("barChart").getContext("2d");
       if (barChart) barChart.destroy();
       barChart = new Chart(bCtx, {
         type: "bar",
         data: {
-          labels: cuis.map(c => `CUI ${c}`),
+          labels: barLabels,
           datasets: [
             { label: "Rojo",  data: cuis.map(c => hitos.filter(h => String(h.cui) === c && h._semaforo === "ROJO").length),  backgroundColor: "#DC2626", borderRadius: 4 },
             { label: "Ámbar", data: cuis.map(c => hitos.filter(h => String(h.cui) === c && h._semaforo === "ÁMBAR").length), backgroundColor: "#D97706", borderRadius: 4 },
@@ -2657,6 +2855,41 @@
           ? `<div class="text-[10px] font-bold text-unac-mid mt-1">S/ ${Number(h.monto).toLocaleString("es-PE", { minimumFractionDigits: 2 })}</div>`
           : "";
 
+        const cuiCellHtml = isGeneralTramiteCui(h.cui)
+          ? `<span class="inline-block px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-extrabold">Gestión General UEI</span>
+             <div class="text-[11px] text-slate-500 leading-snug mt-1">Trámite administrativo sin CUI</div>
+             ${montoHtml}`
+          : `<div class="font-extrabold text-unac-dark">CUI ${escapeHtml(h.cui)}</div>
+             <div class="text-[11px] text-slate-500 leading-snug mt-0.5">${escapeHtml(getInvName(h.cui))}</div>
+             ${montoHtml}`;
+
+        const tipoTagHtml = h._isTramite
+          ? `<div class="mb-1 flex flex-wrap items-center gap-1">
+               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-bold">
+                 Trámite SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)}
+               </span>
+               <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-unac-dark text-[10px] font-extrabold border border-slate-200">
+                 ${escapeHtml(h._tramiteMeta.nroDoc)}
+               </span>
+             </div>`
+          : ``;
+
+        const avanceCellHtml = h._isTramite
+          ? (h._semaforo === "VERDE"
+              ? `<span class="inline-block px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Atendido</span>`
+              : `<span class="inline-block px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">Doc. SGD</span>`)
+          : `<div class="font-extrabold text-unac-dark">${pct.toFixed(2)}%</div>
+             <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden ml-auto mt-1">
+               <div class="h-full bg-unac-mid rounded-full" style="width:${pct}%"></div>
+             </div>`;
+
+        const platCellHtml = h._isTramite
+          ? `<div class="space-y-1">
+               <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-lg inline-block">SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)}</span>
+               <div class="text-[10px] text-slate-600 font-semibold">→ ${escapeHtml(h._tramiteMeta.oficinaDestino)}</div>
+             </div>`
+          : `<span class="text-[10px] font-semibold text-unac-mid bg-unac-light px-2 py-1 rounded-lg inline-block">${escapeHtml(h.plataformas || "—")}</span>`;
+
         return `
           <tr class="hover:bg-blue-50/40 transition align-top">
             <td class="py-3.5 px-3 whitespace-nowrap space-y-1.5">
@@ -2665,11 +2898,10 @@
               <div>${formatDaysBadge(h._dias, h._semaforo)}</div>
             </td>
             <td class="py-3.5 px-3 min-w-[160px]">
-              <div class="font-extrabold text-unac-dark">CUI ${escapeHtml(h.cui)}</div>
-              <div class="text-[11px] text-slate-500 leading-snug mt-0.5">${escapeHtml(getInvName(h.cui))}</div>
-              ${montoHtml}
+              ${cuiCellHtml}
             </td>
-            <td class="py-3.5 px-3 min-w-[190px]">
+            <td class="py-3.5 px-3 min-w-[200px]">
+              ${tipoTagHtml}
               <div class="font-bold text-slate-800 leading-snug">${escapeHtml(h.hito)}</div>
               <div class="text-[10px] text-slate-400 mt-1.5">Act.: ${escapeHtml(h.updatedBy || "—")} · ${formatDateTimePE(h.updatedAt)}</div>
             </td>
@@ -2678,10 +2910,7 @@
               <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(h.responsable || "—")}</div>
             </td>
             <td class="py-3.5 px-3 text-right whitespace-nowrap min-w-[95px]">
-              <div class="font-extrabold text-unac-dark">${pct.toFixed(2)}%</div>
-              <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden ml-auto mt-1">
-                <div class="h-full bg-unac-mid rounded-full" style="width:${pct}%"></div>
-              </div>
+              ${avanceCellHtml}
             </td>
             <td class="py-3.5 px-3 text-center whitespace-nowrap text-[11px] text-slate-600">
               <div class="text-[10px] text-slate-400">Ini: ${formatDatePE(h.fechaInicio)}</div>
@@ -2691,8 +2920,8 @@
               <div class="text-[11px] text-slate-600"><span class="font-semibold text-slate-500">Sustento:</span> ${escapeHtml(h.sustento || "—")}</div>
               <div class="text-[11px] text-unac-dark bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1.5"><span class="font-bold">Próx. acción:</span> ${escapeHtml(h.accion || "—")}</div>
             </td>
-            <td class="py-3.5 px-3 min-w-[110px]">
-              <span class="text-[10px] font-semibold text-unac-mid bg-unac-light px-2 py-1 rounded-lg inline-block">${escapeHtml(h.plataformas || "—")}</span>
+            <td class="py-3.5 px-3 min-w-[115px]">
+              ${platCellHtml}
             </td>
             <td class="py-3.5 px-3 text-center whitespace-nowrap no-print">
               ${editable
@@ -2713,10 +2942,10 @@
       const tbody = el("usersTableBody");
       tbody.innerHTML = users.map(u => {
         const scope = u.role === "ADMINISTRADOR"
-          ? "Todos los CUI (* – Acceso total)"
+          ? "Todos los CUI y Trámite Doc. (* – Acceso total)"
           : u.role === "REVISOR"
-            ? "Todos los CUI (* – Solo lectura)"
-            : (u.cuis || []).map(c => `CUI ${c}`).join(", ") || "Sin CUI";
+            ? "Toda la cartera (* – Solo lectura)"
+            : formatUserScopeLabel(u.cuis) || "Trámite Doc. UEI";
 
         const roleBadge = u.role === "ADMINISTRADOR"
           ? "bg-blue-100 text-unac-dark border-blue-200"
@@ -2777,29 +3006,83 @@
       el("filterCui").value = "ALL";
       el("filterFrente").value = "ALL";
       el("filterEstado").value = "ALL";
+      setTipoHitoFilter("ALL", false);
       setSemaforoFilter("ALL", true);
     });
 
     // =========================================================================
-    // MODAL: HITOS
+    // MODAL: HITOS (OBRA / INVERSIÓN Y TRÁMITE DOCUMENTARIO SGD)
     // =========================================================================
-    function openNewHitoModal() {
+    function setHitoModalMode(mode, keepCuiValue = "") {
+      const isTramite = mode === "TRAMITE";
+      el("fieldCategoriaHito").value = isTramite ? "TRAMITE" : "INVERSION";
+
+      el("btnModeInversion").className = !isTramite
+        ? "py-2 px-3 rounded-xl text-xs font-extrabold bg-unac-dark text-white shadow-sm transition flex items-center justify-center gap-1.5"
+        : "py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-unac-dark transition flex items-center justify-center gap-1.5";
+
+      el("btnModeTramite").className = isTramite
+        ? "py-2 px-3 rounded-xl text-xs font-extrabold bg-unac-dark text-white shadow-sm transition flex items-center justify-center gap-1.5"
+        : "py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-unac-dark transition flex items-center justify-center gap-1.5";
+
+      el("tramiteFieldsBox").classList.toggle("hidden", !isTramite);
+      el("avanceFieldWrap").classList.toggle("hidden", isTramite);
+      el("plataformasFieldWrap").classList.toggle("hidden", isTramite);
+
+      el("fieldNroDoc").required = isTramite;
+      el("fieldOficinaDestino").required = isTramite;
+
+      el("labelFieldCui").textContent = isTramite ? "Vinculación (General o CUI) *" : "CUI / Proyecto *";
+      el("labelFieldHito").textContent = isTramite ? "Asunto del Trámite / Documento *" : "Hito / Entregable *";
+      el("fieldHito").placeholder = isTramite
+        ? "Ej. Solicitud de disponibilidad presupuestal o remisión de informe técnico"
+        : "Ej. Val. 10 (Obra y Supervisión)";
+      el("labelFechaInicio").textContent = isTramite ? "Fecha Emisión / Recepción" : "Fecha Inicio";
+      el("labelFechaLimite").textContent = isTramite ? "Fecha Límite de Respuesta *" : "Fecha Límite *";
+
+      const prevVal = keepCuiValue || el("fieldCui").value;
+      populateModalCuiOptions(isTramite ? "TRAMITE" : "INVERSION", prevVal);
+    }
+
+    el("btnModeInversion").addEventListener("click", () => {
+      if (getAllowedInversionesForUser().length === 0) {
+        showToast("No tienes CUI de obra asignados o registrados: usa Trámite Documentario");
+        return;
+      }
+      setHitoModalMode("INVERSION");
+      if (el("fieldFrente").value === "Trámite Documentario / SGD") {
+        el("fieldFrente").value = "Ejecución de Inversiones";
+      }
+    });
+
+    el("btnModeTramite").addEventListener("click", () => {
+      setHitoModalMode("TRAMITE");
+      if (!el("fieldId").value) {
+        el("fieldFrente").value = "Trámite Documentario / SGD";
+      }
+    });
+
+    function openNewHitoModal(defaultMode = "INVERSION") {
       if (!canCreateHito()) return;
       populateCuiSelectors();
-      el("hitoModalTitle").textContent = "Nuevo Hito PMO";
       el("fieldId").value = "";
 
-      const cuiSel = el("fieldCui");
-      if (currentUser.role === "USUARIO" && !(currentUser.cuis || []).map(String).includes("*")) {
-        const allowedCuis = (currentUser.cuis || []).map(c => String(c).trim());
-        cuiSel.innerHTML = inversiones
-          .filter(inv => allowedCuis.includes(String(inv.cui).trim()))
-          .map(inv => `<option value="${escapeHtml(inv.cui)}">${escapeHtml(inv.cui)} – ${escapeHtml(inv.nombre)}</option>`)
-          .join("");
+      let modeToOpen = defaultMode === "TRAMITE" ? "TRAMITE" : "INVERSION";
+      if (modeToOpen === "INVERSION" && getAllowedInversionesForUser().length === 0) {
+        modeToOpen = "TRAMITE";
       }
-      el("fieldFrente").value = "Ejecución de Inversiones";
+
+      setHitoModalMode(modeToOpen, modeToOpen === "TRAMITE" ? GENERAL_TRAMITE_CUI : "");
+      el("hitoModalTitle").textContent = modeToOpen === "TRAMITE"
+        ? "Nuevo Trámite Documentario (SGD)"
+        : "Nuevo Hito de Obra / Inversión";
+
+      el("fieldFrente").value = modeToOpen === "TRAMITE" ? "Trámite Documentario / SGD" : "Ejecución de Inversiones";
+      el("fieldTipoDoc").value = "Oficio";
+      el("fieldNroDoc").value = "";
+      el("fieldOficinaDestino").value = "";
       el("fieldHito").value = "";
-      el("fieldEstado").value = "En trámite";
+      el("fieldEstado").value = modeToOpen === "TRAMITE" ? "Derivado / Pendiente respuesta" : "En trámite";
       el("fieldAvance").value = "0";
       el("fieldMonto").value = "0";
       el("fieldFechaInicio").value = new Date().toISOString().split("T")[0];
@@ -2812,24 +3095,27 @@
       el("btnDeleteHito").classList.add("hidden");
       el("hitoModal").classList.remove("hidden");
       el("hitoModal").classList.add("flex");
+      lucide.createIcons();
     }
 
     function openEditHitoModal(id) {
       const h = hitos.find(x => x.id === id);
       if (!h || !canEditHito(h)) return;
       populateCuiSelectors();
-      el("hitoModalTitle").textContent = `Editar Hito – CUI ${h.cui}`;
+      const isTramite = isTramiteHito(h);
+      const tMeta = isTramite ? parseTramiteMeta(h) : { tipoDoc: "Oficio", nroDoc: "", oficinaDestino: "" };
+
       el("fieldId").value = h.id;
-      const cuiSel = el("fieldCui");
-      if (currentUser.role === "USUARIO" && !(currentUser.cuis || []).map(String).includes("*")) {
-        const allowedCuis = (currentUser.cuis || []).map(c => String(c).trim());
-        cuiSel.innerHTML = inversiones
-          .filter(inv => allowedCuis.includes(String(inv.cui).trim()))
-          .map(inv => `<option value="${escapeHtml(inv.cui)}">${escapeHtml(inv.cui)} – ${escapeHtml(inv.nombre)}</option>`)
-          .join("");
-      }
-      cuiSel.value = String(h.cui);
-      el("fieldFrente").value = h.frente;
+      setHitoModalMode(isTramite ? "TRAMITE" : "INVERSION", String(h.cui));
+
+      el("hitoModalTitle").textContent = isTramite
+        ? `Editar Trámite SGD – ${isGeneralTramiteCui(h.cui) ? "Gestión UEI" : "CUI " + h.cui}`
+        : `Editar Hito – CUI ${h.cui}`;
+
+      el("fieldFrente").value = h.frente || (isTramite ? "Trámite Documentario / SGD" : "Ejecución de Inversiones");
+      el("fieldTipoDoc").value = tMeta.tipoDoc || "Oficio";
+      el("fieldNroDoc").value = tMeta.nroDoc === "S/N" ? "" : tMeta.nroDoc;
+      el("fieldOficinaDestino").value = tMeta.oficinaDestino === "—" ? "" : tMeta.oficinaDestino;
       el("fieldHito").value = h.hito;
       el("fieldEstado").value = h.estado;
       el("fieldAvance").value = h.avance ?? 0;
@@ -2837,7 +3123,7 @@
       el("fieldFechaInicio").value = h.fechaInicio || "";
       el("fieldFechaLimite").value = h.fechaLimite || "";
       el("fieldResponsable").value = h.responsable || "";
-      el("fieldPlataformas").value = h.plataformas || "";
+      el("fieldPlataformas").value = isTramite ? "SGD" : (h.plataformas || "");
       el("fieldSustento").value = h.sustento || "";
       el("fieldAccion").value = h.accion || "";
       el("auditInfo").textContent = `Última actualización: ${h.updatedBy || "—"} · ${formatDateTimePE(h.updatedAt)}`;
@@ -2845,6 +3131,7 @@
       el("btnDeleteHito").classList.toggle("hidden", currentUser.role !== "ADMINISTRADOR");
       el("hitoModal").classList.remove("hidden");
       el("hitoModal").classList.add("flex");
+      lucide.createIcons();
     }
 
     function closeHitoModal() {
@@ -2852,24 +3139,47 @@
       el("hitoModal").classList.remove("flex");
     }
 
-    el("btnNewHito").addEventListener("click", openNewHitoModal);
+    el("btnNewHito").addEventListener("click", () => openNewHitoModal("INVERSION"));
+    if (el("btnNewTramite")) {
+      el("btnNewTramite").addEventListener("click", () => openNewHitoModal("TRAMITE"));
+    }
     el("btnCloseHitoModal").addEventListener("click", closeHitoModal);
     el("btnCancelHitoModal").addEventListener("click", closeHitoModal);
 
     el("hitoForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = el("fieldId").value;
+      const isTramite = el("fieldCategoriaHito").value === "TRAMITE";
+      const estadoVal = el("fieldEstado").value;
+      const closedStates = ["Conforme UEI", "Pagado", "Cerrado", "Atendido / Archivado"];
+
+      const tipoDoc = el("fieldTipoDoc").value || "Oficio";
+      const nroDoc = el("fieldNroDoc").value.trim() || "S/N";
+      const oficinaDestino = el("fieldOficinaDestino").value.trim() || "UEI";
+
+      const plataformasFinal = isTramite
+        ? `[SGD] ${tipoDoc} · ${nroDoc} → ${oficinaDestino}`
+        : el("fieldPlataformas").value.trim();
+
+      const avanceFinal = isTramite
+        ? (closedStates.includes(estadoVal) ? 100 : 0)
+        : (parseFloat(el("fieldAvance").value) || 0);
+
       const data = {
         cui: String(el("fieldCui").value).trim(),
+        categoriaHito: isTramite ? "TRAMITE" : "INVERSION",
+        tipoDoc: isTramite ? tipoDoc : "",
+        nroDoc: isTramite ? nroDoc : "",
+        oficinaDestino: isTramite ? oficinaDestino : "",
         frente: el("fieldFrente").value,
         hito: el("fieldHito").value.trim(),
-        estado: el("fieldEstado").value,
-        avance: parseFloat(el("fieldAvance").value) || 0,
+        estado: estadoVal,
+        avance: avanceFinal,
         monto: parseFloat(el("fieldMonto").value) || 0,
         fechaInicio: el("fieldFechaInicio").value,
         fechaLimite: el("fieldFechaLimite").value,
         responsable: el("fieldResponsable").value.trim(),
-        plataformas: el("fieldPlataformas").value.trim(),
+        plataformas: plataformasFinal,
         sustento: el("fieldSustento").value.trim(),
         accion: el("fieldAccion").value.trim(),
         updatedBy: `${currentUser.username} (${currentUser.role})`,
@@ -2879,10 +3189,10 @@
       if (id) {
         const idx = hitos.findIndex(x => x.id === id);
         if (idx >= 0) hitos[idx] = { ...hitos[idx], ...data };
-        showToast("Hito actualizado y guardado en Sheets");
+        showToast(isTramite ? "Trámite documentario actualizado" : "Hito actualizado y guardado en Sheets");
       } else {
         hitos.push({ id: "h-" + Date.now(), ...data });
-        showToast("Nuevo hito guardado en Sheets");
+        showToast(isTramite ? "Trámite documentario registrado en Sheets" : "Nuevo hito guardado en Sheets");
       }
       await saveHitos();
       closeHitoModal();
@@ -3255,15 +3565,23 @@
     // =========================================================================
     function renderUserCuiCheckboxes(selectedCuis = []) {
       const sel = (selectedCuis || []).map(c => String(c).trim());
-      el("uCuisCheckboxes").innerHTML = inversiones.map(inv => {
+      const generalChecked = sel.includes(GENERAL_TRAMITE_CUI) ? "checked" : "";
+      const generalOption = `
+        <label class="flex items-start gap-2 text-xs text-indigo-800 bg-indigo-50/70 p-2 rounded-lg border border-indigo-200/70 cursor-pointer hover:text-unac-dark">
+          <input type="checkbox" value="${GENERAL_TRAMITE_CUI}" ${generalChecked} class="mt-0.5 rounded border-slate-300 text-unac-dark focus:ring-unac-mid" />
+          <span><strong>Gestión General UEI</strong> – Trámite Documentario (Sin CUI)</span>
+        </label>
+      `;
+      const invOptions = inversiones.map(inv => {
         const checked = sel.includes(String(inv.cui).trim()) ? "checked" : "";
         return `
-          <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer hover:text-unac-dark">
+          <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer hover:text-unac-dark px-1">
             <input type="checkbox" value="${escapeHtml(inv.cui)}" ${checked} class="mt-0.5 rounded border-slate-300 text-unac-dark focus:ring-unac-mid" />
             <span><strong>CUI ${escapeHtml(inv.cui)}</strong> – ${escapeHtml(inv.nombre)}</span>
           </label>
         `;
       }).join("");
+      el("uCuisCheckboxes").innerHTML = generalOption + invOptions;
     }
 
     function openUserModal(username = "") {
@@ -3283,7 +3601,7 @@
         el("uUsername").disabled = false;
         el("uPassword").value = "";
         el("uRole").value = "USUARIO";
-        renderUserCuiCheckboxes(inversiones.length ? [String(inversiones[0].cui)] : []);
+        renderUserCuiCheckboxes(inversiones.length ? [GENERAL_TRAMITE_CUI, String(inversiones[0].cui)] : [GENERAL_TRAMITE_CUI]);
       }
       el("uCuisWrap").classList.toggle("hidden", el("uRole").value !== "USUARIO");
       el("userModal").classList.remove("hidden");
