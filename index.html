@@ -389,15 +389,15 @@
 
       <!-- Parte inferior: Documentos de Organización + Estado Google Sheets + Perfil Usuario -->
       <div class="p-3.5 border-t border-white/10 bg-unac-darker/80 space-y-2.5">
-        <!-- Botón Documentos de Organización (Google Drive UEI) -->
-        <a id="btnOrgDocsDrive" href="https://drive.google.com/drive/folders/1dA-BHtuEfE7qfaCCYSs6rBK-Cuk90KUm" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 hover:border-unac-gold/50 px-3 py-2.5 flex items-center justify-between gap-2 transition group">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-7 h-7 rounded-lg bg-unac-gold/20 text-unac-gold flex items-center justify-center shrink-0">
+        <!-- Botón Documentos de Organización (Google Drive UEI – Oculto en modo Visitante) -->
+        <a id="btnOrgDocsDrive" href="https://drive.google.com/drive/folders/1dA-BHtuEfE7qfaCCYSs6rBK-Cuk90KUm" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 hover:border-unac-gold/50 px-2.5 py-2.5 flex items-center justify-between gap-1.5 transition group">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-6 h-6 rounded-lg bg-unac-gold/20 text-unac-gold flex items-center justify-center shrink-0">
               <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
             </div>
             <div class="min-w-0">
-              <div class="text-[11px] font-bold text-white truncate">Documentos de Organización</div>
-              <div class="text-[10px] text-blue-200/80 truncate">Carpeta Google Drive UEI</div>
+              <div class="text-[10.5px] font-bold text-white leading-tight">Documentos de Organización</div>
+              <div class="text-[9.5px] text-blue-200/80 leading-tight mt-0.5">Carpeta Google Drive UEI</div>
             </div>
           </div>
           <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-200 group-hover:text-unac-gold transition shrink-0"></i>
@@ -2066,8 +2066,8 @@
             ? "REVISOR · Solo lectura"
             : formatUserScopeLabel(currentUser.cuis);
 
-      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir
-      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "sidebarQuickFilterBox", "globalSearchWrap"].forEach(id => {
+      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización)
+      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive"].forEach(id => {
         if (el(id)) el(id).classList.toggle("hidden", isVisitor);
       });
       document.querySelectorAll(".kpi-jump-hint").forEach(node => {
