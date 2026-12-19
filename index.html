@@ -589,7 +589,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-base font-bold text-unac-dark">
-                  Cartera Activa de Inversiones (<span id="carteraCountLabel">3</span> CUI)
+                  Cartera Activa de Inversiones (<span id="carteraCountLabel">0</span> CUI)
                 </h2>
                 <p class="text-xs text-slate-500 mt-0.5">El avance físico se actualiza automáticamente desde la última valorización (Obra) u orden de compra (Equipamiento).</p>
               </div>
@@ -1275,154 +1275,11 @@
 
   <script>
     // =========================================================================
-    // DATOS INICIALES BASE (solo se usan la primera vez si Sheets está vacío)
+    // USUARIO ADMINISTRADOR DE RESPALDO (SOLO SI SHEETS NO TIENE USUARIOS)
+    // SIN PROYECTOS NI HITOS DE PRUEBA: TODO VIENE 100% DE GOOGLE SHEETS
     // =========================================================================
     const DEFAULT_USERS = [
-      { username: "UEI",       password: "UEI2026", role: "ADMINISTRADOR", cuis: ["*"] },
-      { username: "OPERADOR1", password: "123456",  role: "USUARIO",       cuis: ["2544704"] },
-      { username: "OPERADOR2", password: "123456",  role: "USUARIO",       cuis: ["2658059"] },
-      { username: "OPERADOR3", password: "123456",  role: "USUARIO",       cuis: ["2676838"] },
-      { username: "OPERADOR4", password: "123456",  role: "REVISOR",       cuis: ["*"] }
-    ];
-
-    const DEFAULT_INVERSIONES = [
-      {
-        cui: "2544704",
-        tipo: "OBRA",
-        nombre: "FIPA – Ciudad Universitaria",
-        estadoOperativo: "Paralizada y resuelta",
-        avance: 38.0,
-        accionPMO: "Seguimiento a estudio de mercado del peritaje (Oficio N.° 756-2026-UEI/DIGA/UNAC) y preparación de expediente de saldo de obra."
-      },
-      {
-        cui: "2658059",
-        tipo: "OBRA",
-        nombre: "Centro Pre Universitario y Centro de Idiomas – Bellavista",
-        estadoOperativo: "Suspendida / en recepción con obs.",
-        avance: 28.9,
-        accionPMO: "Constatar reinicio efectivo tras cartas notariales (22/12/2026), conciliar metrados de equipamiento y gestionar presupuesto de Val. 06."
-      },
-      {
-        cui: "2676838",
-        tipo: "OBRA",
-        nombre: "Construcción de Cerco y/o Portada – Filial Cañete",
-        estadoOperativo: "En ejecución / solicitud de recepción",
-        avance: 87.84,
-        accionPMO: "Atender solicitud de recepción (11/12/2026), verificar pago pendiente (S/ 597,000.00) y levantar observaciones de Val. 11 y Adicional 03."
-      }
-    ];
-
-    const DEFAULT_HITOS = [
-      {
-        id: "h-1", cui: "2544704",
-        hito: "Contrato de obra resuelto (12/11/2026) / Peritaje",
-        frente: "Ejecución de Inversiones", estado: "Paralizado / Resuelto",
-        avance: 38.0, monto: 0, fechaInicio: "2026-12-11", fechaLimite: "2026-12-23",
-        responsable: "UEI / Abastecimiento",
-        sustento: "TDR del peritaje derivados con Oficio N.° 756-2026-UEI/DIGA/UNAC; estudio de mercado en curso",
-        accion: "Dar seguimiento a cotizaciones y determinación de cuantía del peritaje",
-        plataformas: "BI / PLADICOP / INFOBRAS",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      },
-      {
-        id: "h-2", cui: "2544704",
-        hito: "Val. 10 (Obra y Supervisión)",
-        frente: "Ejecución de Inversiones", estado: "Observado",
-        avance: 37.07, monto: 0, fechaInicio: "2026-11-15", fechaLimite: "2026-12-20",
-        responsable: "Coord. Ejecución",
-        sustento: "Observada en obra y tarifa de supervisión",
-        accion: "Conciliar tarifa de supervisión y anexar al expediente de resolución",
-        plataformas: "PLADICOP / INFOBRAS",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      },
-      {
-        id: "h-3", cui: "2544704",
-        hito: "Expediente técnico de saldo de obra",
-        frente: "Estudios y Proyectos", estado: "En trámite",
-        avance: 0.0, monto: 0, fechaInicio: "2026-12-28", fechaLimite: "2027-04-12",
-        responsable: "Coord. Estudios / TDR",
-        sustento: "Sujeto al informe final del peritaje técnico integral",
-        accion: "Preparar TDR de saldo de obra tras conformidad del peritaje",
-        plataformas: "BI / Invierte.pe",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      },
-      {
-        id: "h-4", cui: "2658059",
-        hito: "Cartas notariales de reinicio (15 días cal.)",
-        frente: "Ejecución de Inversiones", estado: "Observado",
-        avance: 28.9, monto: 0, fechaInicio: "2026-12-07", fechaLimite: "2026-12-22",
-        responsable: "UEI / Contratista / Sup.",
-        sustento: "Intento de reinicio el 04/12 fallido por ausencia de supervisión; plazo vence 22/12",
-        accion: "Inspección y constatación el 23/12/2026 para verificar reinicio efectivo",
-        plataformas: "PLADICOP / INFOBRAS",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      },
-      {
-        id: "h-5", cui: "2658059",
-        hito: "Val. 06 (Obra) – Sin presupuesto",
-        frente: "Ejecución de Inversiones", estado: "En trámite",
-        avance: 28.9, monto: 0, fechaInicio: "2026-11-01", fechaLimite: "2026-12-24",
-        responsable: "UEI / OPP / Contabilidad",
-        sustento: "Conformidad UEI emitida, pero pendiente de habilitación presupuestal",
-        accion: "Coordinar con OPP / DIGA disponibilidad y certificación presupuestal",
-        plataformas: "SIAF / BI",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      },
-      {
-        id: "h-6", cui: "2658059",
-        hito: "Val. 07 y 08 (Obra) / Val. 06-08 (Sup.)",
-        frente: "Ejecución de Inversiones", estado: "Observado",
-        avance: 28.9, monto: 0, fechaInicio: "2026-11-10", fechaLimite: "2026-12-28",
-        responsable: "Especialista Control",
-        sustento: "Inconsistencia de avance y metrados de equipamiento",
-        accion: "Conciliar metrados de equipamiento con supervisión antes de aprobar",
-        plataformas: "PLADICOP / INFOBRAS",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      },
-      {
-        id: "h-7", cui: "2676838",
-        hito: "Solicitud de recepción de obra (11/12/2026)",
-        frente: "Ejecución de Inversiones", estado: "En trámite",
-        avance: 87.84, monto: 0, fechaInicio: "2026-12-11", fechaLimite: "2026-12-23",
-        responsable: "UEI / DIGA / Comité",
-        sustento: "Evaluación documental y conformación de comité de recepción",
-        accion: "Coordinar inspección conjunta de verificación física (28-30/12/2026)",
-        plataformas: "INFOBRAS / PLADICOP",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      },
-      {
-        id: "h-8", cui: "2676838",
-        hito: "Val. 09 y 10 (Obra) / Adicional Val. 01-02",
-        frente: "Ejecución de Inversiones", estado: "En Abastecimiento",
-        avance: 87.84, monto: 597000.00, fechaInicio: "2026-11-20", fechaLimite: "2027-01-29",
-        responsable: "Abastecimiento / UEI",
-        sustento: "En trámite en Abastecimiento; verificar monto pendiente de pago reportado",
-        accion: "Hacer seguimiento semanal en Abastecimiento y contrastar con Presupuesto",
-        plataformas: "SIAF / PLADICOP",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      },
-      {
-        id: "h-9", cui: "2676838",
-        hito: "Val. 11 (Obra y Sup.) / Adicional Val. 03",
-        frente: "Ejecución de Inversiones", estado: "Observado",
-        avance: 87.84, monto: 0, fechaInicio: "2026-12-01", fechaLimite: "2026-12-30",
-        responsable: "Coord. Ejecución",
-        sustento: "Observadas por UEI; pendientes de subsanación técnica",
-        accion: "Notificar observaciones y validar subsanación antes de liquidación",
-        plataformas: "PLADICOP / INFOBRAS",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      },
-      {
-        id: "h-10", cui: "2676838",
-        hito: "Val. 01 a 08 (Obra) y Val. 01 a 06 (Sup.)",
-        frente: "Plataforma / Archivo", estado: "Pagado",
-        avance: 87.84, monto: 0, fechaInicio: "2026-01-01", fechaLimite: "2026-11-30",
-        responsable: "Plataformista",
-        sustento: "Sin observaciones; expedientes pagados y archivados",
-        accion: "Mantener trazabilidad en carpeta digital y conciliar en Infobras",
-        plataformas: "INFOBRAS / SIAF",
-        updatedBy: "UEI (Carga inicial)", updatedAt: "2026-12-18T09:00:00"
-      }
+      { username: "UEI", password: "UEI2026", role: "ADMINISTRADOR", cuis: ["*"] }
     ];
 
     // =========================================================================
@@ -1431,11 +1288,11 @@
     const SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbypP9Dg8MJgEmZC9A9kqVUGp-RSAd5TUj8a27pE6Vw6y3qMY0gxTXxL4qWEl1yooxgOzw/exec";
 
     let users = [...DEFAULT_USERS];
-    let inversiones = [...DEFAULT_INVERSIONES];
-    let hitos = [...DEFAULT_HITOS];
+    let inversiones = [];
+    let hitos = [];
     let valorizaciones = [];
     let compras = [];
-    let hitosInitialized = false;
+    let hasCachedData = false;
     let sheetsReady = false;
     let currentUser = null;
     let currentTabName = "dashboard";
@@ -1450,6 +1307,41 @@
     // PERSISTENCIA DE SESIÓN (LOCALSTORAGE + SESSIONSTORAGE + COOKIE PARTICIONADA CHIPS)
     // =========================================================================
     const SESSION_KEY = "pmo_uei_active_session_v1";
+    const DATA_CACHE_KEY = "pmo_uei_real_sheets_cache_v1";
+
+    function saveDataCache() {
+      try {
+        const snapshot = JSON.stringify({
+          inversiones,
+          hitos,
+          valorizaciones,
+          compras,
+          cachedAt: Date.now()
+        });
+        localStorage.setItem(DATA_CACHE_KEY, snapshot);
+      } catch (_e) {}
+    }
+
+    function loadDataCache() {
+      try {
+        const raw = localStorage.getItem(DATA_CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return false;
+        inversiones = Array.isArray(parsed.inversiones) ? parsed.inversiones : [];
+        hitos = Array.isArray(parsed.hitos) ? parsed.hitos : [];
+        valorizaciones = Array.isArray(parsed.valorizaciones) ? parsed.valorizaciones : [];
+        compras = Array.isArray(parsed.compras) ? parsed.compras : [];
+        hasCachedData = true;
+        return true;
+      } catch (_e) {
+        return false;
+      }
+    }
+
+    function clearDataCache() {
+      try { localStorage.removeItem(DATA_CACHE_KEY); } catch (_e) {}
+    }
 
     function setPartitionedCookie(name, value, maxAgeSec) {
       try {
@@ -1577,29 +1469,40 @@
           await syncToSheets("users", users);
         }
 
-        if (Array.isArray(data.inversiones) && data.inversiones.length > 0) {
-          inversiones = data.inversiones.map(inv => ({ ...inv, cui: String(inv.cui).trim(), tipo: getInvTipo(inv) }));
-        } else {
-          await syncToSheets("inversiones", inversiones);
-        }
+        // Cargar estrictamente lo que exista en Google Sheets (incluso si está vacío: 0 registros)
+        inversiones = Array.isArray(data.inversiones)
+          ? data.inversiones
+              .filter(inv => inv && String(inv.cui || "").trim() !== "")
+              .map(inv => ({ ...inv, cui: String(inv.cui).trim(), tipo: getInvTipo(inv) }))
+          : [];
 
-        hitosInitialized = Array.isArray(data.meta) && data.meta.some(m => m.key === "hitos_initialized" && String(m.value) === "true");
-        if (Array.isArray(data.hitos) && (data.hitos.length > 0 || hitosInitialized)) {
-          hitos = data.hitos.map(h => ({ ...h, cui: String(h.cui).trim() }));
-        } else {
-          hitos = [...DEFAULT_HITOS];
+        const rawHitos = Array.isArray(data.hitos) ? data.hitos : [];
+        const hadDemoGhostHitos = rawHitos.some(
+          h => h && String(h.updatedBy || "").trim() === "UEI (Carga inicial)"
+        );
+        hitos = rawHitos
+          .filter(h => h && String(h.cui || "").trim() !== "" && String(h.hito || "").trim() !== "")
+          .filter(h => String(h.updatedBy || "").trim() !== "UEI (Carga inicial)")
+          .map(h => ({ ...h, cui: String(h.cui).trim() }));
+
+        // Si en una recarga anterior se habían autograbado los 10 hitos demo de "Carga inicial", limpiarlos de Sheets
+        if (hadDemoGhostHitos) {
           await syncToSheets("hitos", hitos);
-          hitosInitialized = true;
         }
 
         valorizaciones = Array.isArray(data.valorizaciones)
-          ? data.valorizaciones.map(v => ({ ...v, cui: String(v.cui).trim() }))
+          ? data.valorizaciones
+              .filter(v => v && String(v.cui || "").trim() !== "")
+              .map(v => ({ ...v, cui: String(v.cui).trim() }))
           : [];
 
         compras = Array.isArray(data.compras)
-          ? data.compras.map(c => ({ ...c, cui: String(c.cui).trim() }))
+          ? data.compras
+              .filter(c => c && String(c.cui || "").trim() !== "")
+              .map(c => ({ ...c, cui: String(c.cui).trim() }))
           : [];
 
+        saveDataCache();
         sheetsReady = true;
         setSyncStatus("online");
         if (currentUser) {
@@ -1647,10 +1550,10 @@
     }
 
     function saveUsers() { return syncToSheets("users", users); }
-    function saveInversiones() { return syncToSheets("inversiones", inversiones); }
-    function saveHitos() { hitosInitialized = true; return syncToSheets("hitos", hitos); }
-    function saveValorizaciones() { return syncToSheets("valorizaciones", valorizaciones); }
-    function saveCompras() { return syncToSheets("compras", compras); }
+    function saveInversiones() { saveDataCache(); return syncToSheets("inversiones", inversiones); }
+    function saveHitos() { saveDataCache(); return syncToSheets("hitos", hitos); }
+    function saveValorizaciones() { saveDataCache(); return syncToSheets("valorizaciones", valorizaciones); }
+    function saveCompras() { saveDataCache(); return syncToSheets("compras", compras); }
 
     el("btnRefreshSheets").addEventListener("click", () => loadFromSheets(true));
 
@@ -1850,6 +1753,7 @@
 
     function performLogout(toastMessage = "") {
       clearSession();
+      clearDataCache();
       currentUser = null;
       closeMobileSidebar();
       el("appShell").classList.add("hidden");
@@ -2288,13 +2192,25 @@
       }
 
       if (!items.length) {
+        if (!sheetsReady && !hasCachedData) {
+          container.innerHTML = `
+            <div class="py-10 px-4 text-center">
+              <div class="w-10 h-10 rounded-full bg-blue-50 text-unac-mid flex items-center justify-center mx-auto mb-2">
+                <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
+              </div>
+              <p class="text-xs font-bold text-slate-700">Sincronizando con Google Sheets...</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Cargando los registros reales de la cartera.</p>
+            </div>
+          `;
+          return;
+        }
         container.innerHTML = `
           <div class="py-10 px-4 text-center">
             <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-2">
               <i data-lucide="check-circle-2" class="w-5 h-5"></i>
             </div>
             <p class="text-xs font-bold text-slate-700">Sin alertas en esta categoría</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Todos los hitos consultados se encuentran dentro de plazo.</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">No hay hitos críticos o próximos a vencer registrados actualmente.</p>
           </div>
         `;
         return;
@@ -3322,8 +3238,9 @@
       }
     });
 
-    // Restaurar sesión activa automáticamente al cargar o presionar F5
+    // Restaurar sesión activa y caché de datos reales al cargar o presionar F5
     (function initSessionAndData() {
+      loadDataCache();
       const saved = readSession();
       if (saved && saved.user) {
         currentUser = saved.user;
