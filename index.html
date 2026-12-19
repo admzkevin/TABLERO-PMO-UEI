@@ -265,6 +265,19 @@
             </button>
           </form>
 
+          <!-- Acceso directo como Visitante (Solo Dashboard e Impresión) -->
+          <div class="space-y-2.5">
+            <div class="relative flex items-center justify-center">
+              <div class="border-t border-slate-200 w-full"></div>
+              <span class="bg-white px-3 text-[11px] font-semibold text-slate-400 whitespace-nowrap">o consulta rápida</span>
+              <div class="border-t border-slate-200 w-full"></div>
+            </div>
+            <button id="btnLoginVisitor" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-unac-light text-unac-dark border border-slate-200 hover:border-unac-mid/30 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="eye" class="w-4 h-4 text-unac-mid"></i>
+              <span>Entrar como Visitante (Solo Resumen)</span>
+            </button>
+          </div>
+
           <!-- Pie con estado de sincronización y ayuda -->
           <div class="pt-4 border-t border-slate-100 space-y-2.5">
             <div class="flex items-center justify-center gap-2 py-1.5 px-3 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-600 font-medium">
@@ -320,7 +333,7 @@
             <span id="navBadgeUrgent" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-white">0</span>
           </button>
 
-          <button data-tab="cartera" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
+          <button id="navCarteraBtn" data-tab="cartera" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
             <span class="flex items-center gap-2.5">
               <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
               <span>Cartera de Inversiones</span>
@@ -328,7 +341,7 @@
             <span id="navBadgeCartera" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-blue-100">0</span>
           </button>
 
-          <button data-tab="tablero" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
+          <button id="navTableroBtn" data-tab="tablero" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
             <span class="flex items-center gap-2.5">
               <i data-lucide="list-todo" class="w-4 h-4 shrink-0"></i>
               <span>Matriz de Hitos</span>
@@ -336,9 +349,9 @@
             <span id="navBadgeHitos" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-blue-100">0</span>
           </button>
 
-          <div class="pt-4 px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-blue-300/70">Soporte y Administración</div>
+          <div id="navSupportHeading" class="pt-4 px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-blue-300/70">Soporte y Administración</div>
 
-          <button data-tab="guia" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
+          <button id="navGuiaBtn" data-tab="guia" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
             <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
             <span>Guía de Uso PMO</span>
           </button>
@@ -350,32 +363,45 @@
         </div>
 
         <!-- Accesos rápidos por Semáforo en el Sidebar -->
-        <div class="px-4 py-3 mt-1">
+        <div id="sidebarQuickFilterBox" class="px-4 py-3 mt-1">
           <div class="rounded-2xl bg-unac-mid/50 border border-white/10 p-3.5 space-y-2.5">
             <div class="text-[10px] font-bold uppercase tracking-wider text-blue-200 flex items-center justify-between">
               <span>Filtro rápido de Hitos</span>
               <i data-lucide="filter" class="w-3.5 h-3.5 text-unac-gold"></i>
             </div>
             <div class="grid grid-cols-3 gap-1.5 text-center">
-              <button type="button" data-quick-sem="ROJO" class="btn-quick-sem p-2 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-400/30 transition">
+              <button type="button" data-quick-sem="ROJO" class="btn-quick-sem px-1 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-400/30 transition">
                 <div id="sideCountRojo" class="text-sm font-extrabold text-red-300">0</div>
-                <div class="text-[9px] font-bold text-red-200 uppercase">Críticos</div>
+                <div class="text-[8.5px] font-bold text-red-200 uppercase tracking-tight truncate">Críticos</div>
               </button>
-              <button type="button" data-quick-sem="ÁMBAR" class="btn-quick-sem p-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/30 transition">
+              <button type="button" data-quick-sem="ÁMBAR" class="btn-quick-sem px-1 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/30 transition">
                 <div id="sideCountAmbar" class="text-sm font-extrabold text-amber-300">0</div>
-                <div class="text-[9px] font-bold text-amber-200 uppercase">Alertas</div>
+                <div class="text-[8.5px] font-bold text-amber-200 uppercase tracking-tight truncate">Alertas</div>
               </button>
-              <button type="button" data-quick-sem="VERDE" class="btn-quick-sem p-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 transition">
+              <button type="button" data-quick-sem="VERDE" class="btn-quick-sem px-1 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 transition">
                 <div id="sideCountVerde" class="text-sm font-extrabold text-emerald-300">0</div>
-                <div class="text-[9px] font-bold text-emerald-200 uppercase">Conformes</div>
+                <div class="text-[8.5px] font-bold text-emerald-200 uppercase tracking-tight truncate">Conformes</div>
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Parte inferior: Estado Google Sheets + Perfil Usuario -->
-      <div class="p-3.5 border-t border-white/10 bg-unac-darker/80 space-y-3">
+      <!-- Parte inferior: Documentos de Organización + Estado Google Sheets + Perfil Usuario -->
+      <div class="p-3.5 border-t border-white/10 bg-unac-darker/80 space-y-2.5">
+        <!-- Botón Documentos de Organización (Google Drive UEI) -->
+        <a id="btnOrgDocsDrive" href="https://drive.google.com/drive/folders/1dA-BHtuEfE7qfaCCYSs6rBK-Cuk90KUm" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 hover:border-unac-gold/50 px-3 py-2.5 flex items-center justify-between gap-2 transition group">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-lg bg-unac-gold/20 text-unac-gold flex items-center justify-center shrink-0">
+              <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-white truncate">Documentos de Organización</div>
+              <div class="text-[10px] text-blue-200/80 truncate">Carpeta Google Drive UEI</div>
+            </div>
+          </div>
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-200 group-hover:text-unac-gold transition shrink-0"></i>
+        </a>
         <!-- Estado de Conexión a Google Sheets -->
         <div class="rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
@@ -434,7 +460,7 @@
 
           <!-- Derecha: Buscador rápido + Acciones principales -->
           <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 ml-auto">
-            <div class="relative hidden md:block">
+            <div id="globalSearchWrap" class="relative hidden md:block">
               <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input id="globalQuickSearch" type="text" placeholder="Buscar CUI, hito u oficio..." class="w-52 lg:w-64 pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none transition" />
             </div>
@@ -488,7 +514,7 @@
               </div>
               <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 w-full">
                 <span>Registros activos</span>
-                <span class="font-bold text-unac-mid group-hover:translate-x-0.5 transition-transform">Ver todos →</span>
+                <span class="kpi-jump-hint font-bold text-unac-mid group-hover:translate-x-0.5 transition-transform">Ver todos →</span>
               </div>
             </button>
 
@@ -504,7 +530,7 @@
               </div>
               <div class="mt-3 pt-2 border-t border-red-100 flex items-center justify-between text-[11px] text-red-600 w-full">
                 <span id="kpiRojoPct">0% del total</span>
-                <span class="font-bold group-hover:translate-x-0.5 transition-transform">Filtrar →</span>
+                <span class="kpi-jump-hint font-bold group-hover:translate-x-0.5 transition-transform">Filtrar →</span>
               </div>
             </button>
 
@@ -520,7 +546,7 @@
               </div>
               <div class="mt-3 pt-2 border-t border-amber-100 flex items-center justify-between text-[11px] text-amber-700 w-full">
                 <span id="kpiAmbarPct">0% del total</span>
-                <span class="font-bold group-hover:translate-x-0.5 transition-transform">Filtrar →</span>
+                <span class="kpi-jump-hint font-bold group-hover:translate-x-0.5 transition-transform">Filtrar →</span>
               </div>
             </button>
 
@@ -536,7 +562,7 @@
               </div>
               <div class="mt-3 pt-2 border-t border-emerald-100 flex items-center justify-between text-[11px] text-emerald-700 w-full">
                 <span id="kpiVerdePct">0% del total</span>
-                <span class="font-bold group-hover:translate-x-0.5 transition-transform">Filtrar →</span>
+                <span class="kpi-jump-hint font-bold group-hover:translate-x-0.5 transition-transform">Filtrar →</span>
               </div>
             </button>
 
@@ -555,7 +581,7 @@
               </div>
               <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600 w-full">
                 <span id="kpiCarteraAvg">Avance prom.: 0%</span>
-                <span class="font-bold text-unac-dark group-hover:translate-x-0.5 transition-transform">Ver cartera →</span>
+                <span class="kpi-jump-hint font-bold text-unac-dark group-hover:translate-x-0.5 transition-transform">Ver cartera →</span>
               </div>
             </button>
           </div>
@@ -598,9 +624,9 @@
             <div class="lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col">
               <div class="flex items-center justify-between mb-1">
                 <h2 class="text-sm font-bold text-unac-dark">Distribución Semáforo PMO</h2>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Clic para filtrar</span>
+                <span class="kpi-jump-hint text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Clic para filtrar</span>
               </div>
-              <p class="text-[11px] text-slate-400 mb-3">Haz clic en un color para abrir sus hitos</p>
+              <p class="text-[11px] text-slate-400 mb-3">Resumen porcentual por nivel de prioridad</p>
               <div class="relative flex-1 min-h-[240px]">
                 <canvas id="donutChart"></canvas>
               </div>
@@ -608,8 +634,8 @@
 
             <div class="lg:col-span-8 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col">
               <div class="flex items-center justify-between mb-1">
-                <h2 class="text-sm font-bold text-unac-dark">Estado de Hitos por Inversión (CUI)</h2>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Clic en barra para filtrar</span>
+                <h2 class="text-sm font-bold text-unac-dark">Estado de Hitos por Inversión y Gestión</h2>
+                <span class="kpi-jump-hint text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Clic en barra para filtrar</span>
               </div>
               <p class="text-[11px] text-slate-400 mb-3">Comparativa apilada de hitos críticos, en alerta y conformes por proyecto</p>
               <div class="relative flex-1 min-h-[240px]">
@@ -1714,17 +1740,22 @@
         sheetsReady = true;
         setSyncStatus("online");
         if (currentUser) {
-          const freshUser = users.find(
-            x => String(x.username || "").trim().toUpperCase() === String(currentUser.username || "").trim().toUpperCase() &&
-                 String(x.password ?? "").trim() === String(currentUser.password ?? "").trim()
-          );
-          if (freshUser) {
-            currentUser = freshUser;
-            saveSession(currentUser, currentTabName);
+          if (isVisitorUser()) {
             applyUserRoleUI();
             renderAll();
           } else {
-            performLogout("Tu sesión se cerró porque las credenciales fueron modificadas");
+            const freshUser = users.find(
+              x => String(x.username || "").trim().toUpperCase() === String(currentUser.username || "").trim().toUpperCase() &&
+                   String(x.password ?? "").trim() === String(currentUser.password ?? "").trim()
+            );
+            if (freshUser) {
+              currentUser = freshUser;
+              saveSession(currentUser, currentTabName);
+              applyUserRoleUI();
+              renderAll();
+            } else {
+              performLogout("Tu sesión se cerró porque las credenciales fueron modificadas");
+            }
           }
         }
         if (isManualRefresh) showToast("Datos sincronizados desde Google Sheets");
@@ -1911,8 +1942,12 @@
       return canEditCui(hito.cui);
     }
 
+    function isVisitorUser() {
+      return Boolean(currentUser && String(currentUser.role || "").toUpperCase() === "VISITANTE");
+    }
+
     function canCreateHito() {
-      return currentUser && (currentUser.role === "ADMINISTRADOR" || currentUser.role === "USUARIO");
+      return Boolean(currentUser && (currentUser.role === "ADMINISTRADOR" || currentUser.role === "USUARIO"));
     }
 
     // =========================================================================
@@ -1987,6 +2022,14 @@
       enterApp("dashboard");
     });
 
+    el("btnLoginVisitor").addEventListener("click", () => {
+      el("loginError").classList.add("hidden");
+      currentUser = { username: "VISITANTE", role: "VISITANTE", cuis: [], isGuest: true };
+      const rememberChecked = el("loginRemember") ? el("loginRemember").checked : true;
+      saveSession(currentUser, "dashboard", rememberChecked);
+      enterApp("dashboard");
+    });
+
     function performLogout(toastMessage = "") {
       clearSession();
       clearDataCache();
@@ -2011,16 +2054,28 @@
     function applyUserRoleUI() {
       if (!currentUser) return;
       const isAdmin = currentUser.role === "ADMINISTRADOR";
-      el("activeUserAvatar").textContent = String(currentUser.username || "UE").slice(0, 2).toUpperCase();
+      const isVisitor = isVisitorUser();
+
+      el("activeUserAvatar").textContent = isVisitor ? "VI" : String(currentUser.username || "UE").slice(0, 2).toUpperCase();
       el("activeUserLabel").textContent = currentUser.username;
       el("activeRoleLabel").textContent = isAdmin
         ? "ADMINISTRADOR · Total"
-        : currentUser.role === "REVISOR"
-          ? "REVISOR · Solo lectura"
-          : formatUserScopeLabel(currentUser.cuis);
+        : isVisitor
+          ? "VISITANTE · Solo Dashboard"
+          : currentUser.role === "REVISOR"
+            ? "REVISOR · Solo lectura"
+            : formatUserScopeLabel(currentUser.cuis);
 
-      el("navUsersBtn").classList.toggle("hidden", !isAdmin);
-      el("btnNewInversion").classList.toggle("hidden", !isAdmin);
+      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir
+      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "sidebarQuickFilterBox", "globalSearchWrap"].forEach(id => {
+        if (el(id)) el(id).classList.toggle("hidden", isVisitor);
+      });
+      document.querySelectorAll(".kpi-jump-hint").forEach(node => {
+        node.classList.toggle("hidden", isVisitor);
+      });
+
+      el("navUsersBtn").classList.toggle("hidden", !isAdmin || isVisitor);
+      el("btnNewInversion").classList.toggle("hidden", !isAdmin || isVisitor);
       el("btnNewHito").classList.toggle("hidden", !canCreateHito());
       if (el("btnNewTramite")) el("btnNewTramite").classList.toggle("hidden", !canCreateHito());
 
@@ -2033,6 +2088,12 @@
         banner.className = "rounded-xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 bg-unac-goldLight border border-unac-gold/40 text-unac-dark";
         banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-unac-gold shrink-0"></i><span><strong>Operador (${escapeHtml(currentUser.username)}):</strong> Edición habilitada para <strong>${escapeHtml(formatUserScopeLabel(currentUser.cuis))}</strong> y Trámite Documentario UEI.</span></span>`;
         banner.classList.remove("hidden");
+      } else if (isVisitor) {
+        banner.className = "rounded-xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 bg-slate-200/80 border border-slate-300 text-unac-dark";
+        banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="eye" class="w-4 h-4 text-unac-mid shrink-0"></i><span><strong>Modo Visitante:</strong> Vista exclusiva del resumen ejecutivo (Dashboard) con opción de impresión.</span></span><button type="button" id="btnBannerLogin" class="px-2.5 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white font-bold text-[11px] transition no-print">Iniciar sesión UEI</button>`;
+        banner.classList.remove("hidden");
+        const btnBanner = el("btnBannerLogin");
+        if (btnBanner) btnBanner.addEventListener("click", () => performLogout());
       } else {
         banner.className = "rounded-xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 bg-slate-200/70 border border-slate-300 text-slate-700";
         banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="eye" class="w-4 h-4 text-slate-500 shrink-0"></i><span><strong>Revisor (Solo lectura):</strong> Consulta interactiva e impresión de reportes habilitadas.</span></span>`;
@@ -2075,6 +2136,9 @@
     };
 
     function switchTab(tabName) {
+      if (isVisitorUser()) {
+        tabName = "dashboard";
+      }
       if (tabName === "usuarios" && (!currentUser || currentUser.role !== "ADMINISTRADOR")) {
         tabName = "dashboard";
       }
@@ -2108,6 +2172,7 @@
 
     // Función auxiliar para saltar a la Matriz de Hitos con filtros aplicados
     function jumpToHitosWithFilter({ semaforo = "ALL", cui = "ALL", search = "", tipoHito = "ALL" } = {}) {
+      if (isVisitorUser()) return;
       el("filterSearch").value = search;
       el("globalQuickSearch").value = search;
       el("filterCui").value = cui;
@@ -2152,11 +2217,11 @@
     });
 
     // Clic en tarjetas KPI interactivas
-    el("kpiCardTotal").addEventListener("click", () => jumpToHitosWithFilter({ semaforo: "ALL" }));
-    el("kpiCardRojo").addEventListener("click", () => jumpToHitosWithFilter({ semaforo: "ROJO" }));
-    el("kpiCardAmbar").addEventListener("click", () => jumpToHitosWithFilter({ semaforo: "ÁMBAR" }));
-    el("kpiCardVerde").addEventListener("click", () => jumpToHitosWithFilter({ semaforo: "VERDE" }));
-    el("kpiCardCartera").addEventListener("click", () => switchTab("cartera"));
+    el("kpiCardTotal").addEventListener("click", () => { if (!isVisitorUser()) jumpToHitosWithFilter({ semaforo: "ALL" }); });
+    el("kpiCardRojo").addEventListener("click", () => { if (!isVisitorUser()) jumpToHitosWithFilter({ semaforo: "ROJO" }); });
+    el("kpiCardAmbar").addEventListener("click", () => { if (!isVisitorUser()) jumpToHitosWithFilter({ semaforo: "ÁMBAR" }); });
+    el("kpiCardVerde").addEventListener("click", () => { if (!isVisitorUser()) jumpToHitosWithFilter({ semaforo: "VERDE" }); });
+    el("kpiCardCartera").addEventListener("click", () => { if (!isVisitorUser()) switchTab("cartera"); });
 
     // Clic en botones rápidos del Sidebar
     document.querySelectorAll(".btn-quick-sem").forEach(btn => {
@@ -2554,18 +2619,21 @@
               </div>
             </div>
 
-            <div class="flex items-center gap-2 shrink-0 no-print">
-              ${editable
-                ? `<button type="button" data-alert-edit="${escapeHtml(h.id)}" class="btn-alert-edit px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold transition flex items-center gap-1.5">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-unac-gold"></i>
-                    Gestionar
-                  </button>`
-                : ``
-              }
-              <button type="button" data-alert-view="${escapeHtml(h.cui)}" class="btn-alert-view px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-                Ver en matriz
-              </button>
-            </div>
+            ${isVisitorUser()
+              ? ``
+              : `<div class="flex items-center gap-2 shrink-0 no-print">
+                  ${editable
+                    ? `<button type="button" data-alert-edit="${escapeHtml(h.id)}" class="btn-alert-edit px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5 text-unac-gold"></i>
+                        Gestionar
+                      </button>`
+                    : ``
+                  }
+                  <button type="button" data-alert-view="${escapeHtml(h.cui)}" class="btn-alert-view px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                    Ver en matriz
+                  </button>
+                </div>`
+            }
           </div>
         `;
       }).join("");
@@ -2649,7 +2717,7 @@
             }
           },
           onHover: (evt, elements) => {
-            evt.native.target.style.cursor = elements.length ? "pointer" : "default";
+            evt.native.target.style.cursor = (!isVisitorUser() && elements.length) ? "pointer" : "default";
           },
           plugins: {
             legend: { position: "bottom", labels: { font: { family: "Inter", size: 11, weight: "600" }, boxWidth: 12 } }
@@ -2687,7 +2755,7 @@
             }
           },
           onHover: (evt, elements) => {
-            evt.native.target.style.cursor = elements.length ? "pointer" : "default";
+            evt.native.target.style.cursor = (!isVisitorUser() && elements.length) ? "pointer" : "default";
           },
           scales: {
             x: { stacked: true, grid: { display: false }, ticks: { font: { family: "Inter", size: 11, weight: "600" } } },
