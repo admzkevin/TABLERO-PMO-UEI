@@ -12,10 +12,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- SheetJS (Exportación Excel .xlsx offline) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
@@ -32,6 +35,13 @@
         }
       }
     };
+  </script>
+  <script>
+    try {
+      if (localStorage.getItem("pmo_uei_theme_v1") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (_e) {}
   </script>
   <style>
     body {
@@ -66,6 +76,307 @@
       animation: shakeError 0.32s ease-in-out;
     }
 
+    /* ===================================================================== */
+    /* MODO OSCURO (SOLO EN PANTALLA – NUNCA AFECTA LA IMPRESIÓN / PDF)      */
+    /* ===================================================================== */
+    @media screen {
+      html.dark body,
+      html.dark #appShell,
+      html.dark main {
+        background-color: #0B1220 !important;
+        color: #E2E8F0 !important;
+      }
+
+      html.dark .table-scroll::-webkit-scrollbar-track,
+      html.dark .custom-scroll::-webkit-scrollbar-track {
+        background: #0F172A;
+      }
+      html.dark .table-scroll::-webkit-scrollbar-thumb,
+      html.dark .custom-scroll::-webkit-scrollbar-thumb {
+        background: #334155;
+      }
+      html.dark .table-scroll::-webkit-scrollbar-thumb:hover,
+      html.dark .custom-scroll::-webkit-scrollbar-thumb:hover {
+        background: #475569;
+      }
+
+      /* Superficies principales (tarjetas, cabecera, pie, tablas, modales y login derecho) */
+      html.dark #appContentWrap header,
+      html.dark #appContentWrap footer,
+      html.dark main .bg-white,
+      html.dark main tbody.bg-white,
+      html.dark #hitoModal .bg-white,
+      html.dark #valModal .bg-white,
+      html.dark #comprasModal .bg-white,
+      html.dark #inversionModal .bg-white,
+      html.dark #userModal .bg-white,
+      html.dark #emailAlertsModal .bg-white,
+      html.dark #loginScreen .lg\:col-span-7,
+      html.dark #loginScreen .lg\:col-span-7 .bg-white {
+        background-color: #152033 !important;
+        color: #E2E8F0;
+      }
+      html.dark #appContentWrap header {
+        background-color: rgba(17, 27, 45, 0.96) !important;
+      }
+      html.dark #loginScreen > .relative.bg-white {
+        background-color: #152033 !important;
+      }
+
+      /* Fondos secundarios */
+      html.dark main .bg-slate-50,
+      html.dark main .bg-slate-50\/60,
+      html.dark main .bg-slate-50\/70,
+      html.dark main .bg-gradient-to-r.from-slate-50,
+      html.dark #hitoModal .bg-slate-50,
+      html.dark #valModal .bg-slate-50,
+      html.dark #comprasModal .bg-slate-50,
+      html.dark #userModal .bg-slate-50,
+      html.dark #emailAlertsModal .bg-slate-50,
+      html.dark #loginScreen .lg\:col-span-7 .bg-slate-50,
+      html.dark #loginScreen .lg\:col-span-7 .bg-slate-50\/60 {
+        background-color: #0F172A !important;
+        background-image: none !important;
+      }
+
+      html.dark main .bg-slate-100,
+      html.dark #appContentWrap header .bg-slate-100,
+      html.dark #hitoModal .bg-slate-100,
+      html.dark #valModal .bg-slate-100,
+      html.dark #comprasModal .bg-slate-100,
+      html.dark #inversionModal .bg-slate-100,
+      html.dark #userModal .bg-slate-100,
+      html.dark #emailAlertsModal .bg-slate-100,
+      html.dark #loginScreen .lg\:col-span-7 .bg-slate-100,
+      html.dark main .bg-slate-200,
+      html.dark main .bg-slate-200\/70,
+      html.dark main .bg-slate-200\/80 {
+        background-color: #1E293B !important;
+        color: #E2E8F0 !important;
+      }
+
+      /* Estados hover en listas, filas y botones secundarios */
+      html.dark main tr:hover,
+      html.dark #alertsListContainer > div:hover,
+      html.dark #hitoModal tr:hover,
+      html.dark #valModal tr:hover,
+      html.dark #comprasModal tr:hover,
+      html.dark main .hover\:bg-slate-50:hover,
+      html.dark main .hover\:bg-slate-50\/90:hover,
+      html.dark main .hover\:bg-blue-50\/40:hover,
+      html.dark main .hover\:bg-slate-100:hover,
+      html.dark main .hover\:bg-slate-200:hover,
+      html.dark #appContentWrap header .hover\:bg-slate-200:hover,
+      html.dark #loginScreen .lg\:col-span-7 .hover\:bg-unac-light:hover,
+      html.dark #loginScreen .lg\:col-span-7 .hover\:bg-slate-100:hover {
+        background-color: #1E2D45 !important;
+      }
+
+      /* Bordes y divisores */
+      html.dark #appContentWrap header,
+      html.dark #appContentWrap footer,
+      html.dark main .border-slate-100,
+      html.dark main .border-slate-200,
+      html.dark main .border-slate-200\/80,
+      html.dark main .border-slate-300,
+      html.dark main .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+      html.dark #hitoModal .border-slate-100,
+      html.dark #hitoModal .border-slate-200,
+      html.dark #valModal .border-slate-200,
+      html.dark #valModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+      html.dark #comprasModal .border-slate-200,
+      html.dark #comprasModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+      html.dark #inversionModal .border-slate-100,
+      html.dark #inversionModal .border-slate-200,
+      html.dark #userModal .border-slate-100,
+      html.dark #userModal .border-slate-200,
+      html.dark #emailAlertsModal .border-slate-100,
+      html.dark #emailAlertsModal .border-slate-200,
+      html.dark #emailAlertsModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+      html.dark #loginScreen .lg\:col-span-7 .border-slate-100,
+      html.dark #loginScreen .lg\:col-span-7 .border-slate-200,
+      html.dark #loginScreen .lg\:col-span-7 .border-slate-200\/70 {
+        border-color: #2A374D !important;
+      }
+
+      /* Campos de formulario */
+      html.dark input:not([type="checkbox"]),
+      html.dark select,
+      html.dark textarea {
+        background-color: #0B1220 !important;
+        border-color: #334155 !important;
+        color: #F8FAFC !important;
+      }
+      html.dark input::placeholder,
+      html.dark textarea::placeholder {
+        color: #64748B !important;
+      }
+      html.dark input:disabled,
+      html.dark select:disabled {
+        background-color: #1E293B !important;
+        color: #94A3B8 !important;
+      }
+
+      /* Jerarquía de texto en superficies oscuras */
+      html.dark main .text-unac-dark,
+      html.dark #appContentWrap header .text-unac-dark,
+      html.dark .modal-dark-surface .text-unac-dark,
+      html.dark #loginScreen .lg\:col-span-7 .text-unac-dark {
+        color: #F1F5F9 !important;
+      }
+      html.dark main .text-slate-800,
+      html.dark main .text-slate-700,
+      html.dark #appContentWrap header .text-slate-700,
+      html.dark .modal-dark-surface .text-slate-800,
+      html.dark .modal-dark-surface .text-slate-700,
+      html.dark #loginScreen .lg\:col-span-7 .text-slate-700 {
+        color: #E2E8F0 !important;
+      }
+      html.dark main .text-slate-600,
+      html.dark main .text-slate-500,
+      html.dark #appContentWrap header .text-slate-500,
+      html.dark #appContentWrap footer.text-slate-500,
+      html.dark .modal-dark-surface .text-slate-600,
+      html.dark .modal-dark-surface .text-slate-500,
+      html.dark #loginScreen .lg\:col-span-7 .text-slate-600,
+      html.dark #loginScreen .lg\:col-span-7 .text-slate-500 {
+        color: #CBD5E1 !important;
+      }
+      html.dark main .text-slate-400,
+      html.dark .modal-dark-surface .text-slate-400,
+      html.dark #loginScreen .lg\:col-span-7 .text-slate-400 {
+        color: #94A3B8 !important;
+      }
+      html.dark main .text-unac-mid,
+      html.dark .modal-dark-surface .text-unac-mid,
+      html.dark #loginScreen .lg\:col-span-7 .text-unac-mid {
+        color: #7DD3FC !important;
+      }
+
+      /* Tintes semáforo y badges con alto contraste */
+      html.dark main .bg-red-50,
+      html.dark main .bg-red-100,
+      html.dark .modal-dark-surface .bg-red-50,
+      html.dark .modal-dark-surface .bg-red-100,
+      html.dark #loginScreen .lg\:col-span-7 .bg-red-50 {
+        background-color: rgba(220, 38, 38, 0.16) !important;
+        border-color: rgba(248, 113, 113, 0.35) !important;
+        color: #FCA5A5 !important;
+      }
+      html.dark main .text-red-600,
+      html.dark main .text-red-700,
+      html.dark main .text-red-800,
+      html.dark main .text-red-900,
+      html.dark .modal-dark-surface .text-red-700,
+      html.dark #loginScreen .lg\:col-span-7 .text-red-700,
+      html.dark #loginScreen .lg\:col-span-7 .text-red-800 {
+        color: #FCA5A5 !important;
+      }
+
+      html.dark main .bg-amber-50,
+      html.dark main .bg-amber-100,
+      html.dark .modal-dark-surface .bg-amber-50,
+      html.dark .modal-dark-surface .bg-amber-100 {
+        background-color: rgba(217, 119, 6, 0.16) !important;
+        border-color: rgba(251, 191, 36, 0.35) !important;
+        color: #FCD34D !important;
+      }
+      html.dark main .text-amber-600,
+      html.dark main .text-amber-700,
+      html.dark main .text-amber-800,
+      html.dark main .text-amber-900,
+      html.dark .modal-dark-surface .text-amber-800 {
+        color: #FCD34D !important;
+      }
+
+      html.dark main .bg-emerald-50,
+      html.dark main .bg-emerald-100,
+      html.dark .modal-dark-surface .bg-emerald-50,
+      html.dark .modal-dark-surface .bg-emerald-100 {
+        background-color: rgba(5, 150, 105, 0.16) !important;
+        border-color: rgba(52, 211, 153, 0.35) !important;
+        color: #6EE7B7 !important;
+      }
+      html.dark main .text-emerald-600,
+      html.dark main .text-emerald-700,
+      html.dark main .text-emerald-800,
+      html.dark main .text-emerald-900,
+      html.dark .modal-dark-surface .text-emerald-700 {
+        color: #6EE7B7 !important;
+      }
+
+      html.dark main .bg-blue-50,
+      html.dark main .bg-blue-100,
+      html.dark main .bg-unac-light,
+      html.dark .modal-dark-surface .bg-blue-50,
+      html.dark .modal-dark-surface .bg-blue-100,
+      html.dark .modal-dark-surface .bg-unac-light,
+      html.dark #loginScreen .lg\:col-span-7 .bg-unac-light {
+        background-color: rgba(56, 189, 248, 0.14) !important;
+        border-color: rgba(56, 189, 248, 0.3) !important;
+        color: #BAE6FD !important;
+      }
+
+      html.dark main .bg-indigo-50,
+      html.dark main .bg-indigo-100,
+      html.dark .modal-dark-surface .bg-indigo-50\/60,
+      html.dark .modal-dark-surface .bg-indigo-50\/70 {
+        background-color: rgba(99, 102, 241, 0.16) !important;
+        border-color: rgba(129, 140, 248, 0.35) !important;
+        color: #C7D2FE !important;
+      }
+      html.dark main .text-indigo-700,
+      html.dark main .text-indigo-800,
+      html.dark .modal-dark-surface .text-indigo-800 {
+        color: #C7D2FE !important;
+      }
+
+      html.dark main .bg-purple-100 {
+        background-color: rgba(147, 51, 234, 0.2) !important;
+        color: #E9D5FF !important;
+      }
+
+      html.dark main .bg-unac-goldLight,
+      html.dark main .bg-unac-goldLight\/50,
+      html.dark .modal-dark-surface .bg-unac-goldLight {
+        background-color: rgba(200, 157, 42, 0.16) !important;
+        border-color: rgba(240, 201, 84, 0.35) !important;
+        color: #FDE68A !important;
+      }
+
+      /* Respetar contraste de botones dorados, pestaña activa en sidebar y botones primarios */
+      html.dark .bg-unac-gold,
+      html.dark #btnNewHito,
+      html.dark #btnNewHito * {
+        color: #0F294A !important;
+      }
+      html.dark #sidebar .tab-btn.bg-white {
+        background-color: #1E3A5F !important;
+        color: #FFFFFF !important;
+        border: 1px solid rgba(200, 157, 42, 0.55) !important;
+      }
+      html.dark main .kpi-card:hover {
+        box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.55);
+      }
+      /* Mantener pestañas activas blancas dentro de grupos segmentados */
+      html.dark main .alert-filter-btn.bg-white,
+      html.dark main .cartera-tipo-btn.bg-white,
+      html.dark main .tipo-hito-chip.bg-white {
+        background-color: #263A59 !important;
+        color: #FFFFFF !important;
+        border: 1px solid rgba(200, 157, 42, 0.45);
+      }
+      html.dark main .sem-chip.bg-unac-dark,
+      html.dark .modal-dark-surface button.bg-unac-dark {
+        background-color: #1E4976 !important;
+        color: #FFFFFF !important;
+      }
+      /* Preservar medallón blanco del escudo UNAC */
+      html.dark .unac-crest-img {
+        filter: none !important;
+      }
+    }
+
     /* Estilos limpios para impresión */
     @media print {
       body {
@@ -85,6 +396,7 @@
       #comprasModal,
       #inversionModal,
       #userModal,
+      #emailAlertsModal,
       .no-print {
         display: none !important;
       }
@@ -123,6 +435,10 @@
   <!-- PANTALLA DE INICIO DE SESIÓN (LOGIN) AMIGABLE E INSTITUCIONAL UNAC     -->
   <!-- ===================================================================== -->
   <div id="loginScreen" class="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-br from-[#061224] via-[#0F294A] to-[#1A436E] flex items-center justify-center p-4 sm:p-6">
+    <!-- Botón flotante Modo Oscuro / Claro en Login -->
+    <button id="btnLoginThemeToggle" type="button" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar tema" class="fixed top-4 right-4 z-50 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white backdrop-blur-sm transition cursor-pointer flex items-center gap-1.5 text-xs font-semibold">
+      <span id="loginThemeIconWrap" class="inline-flex"><i data-lucide="moon" class="w-4 h-4"></i></span>
+    </button>
     <!-- Halos decorativos suaves de fondo -->
     <div class="pointer-events-none fixed inset-0 overflow-hidden">
       <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-unac-gold/15 blur-3xl"></div>
@@ -465,9 +781,19 @@
               <input id="globalQuickSearch" type="text" placeholder="Buscar CUI, hito u oficio..." class="w-52 lg:w-64 pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none transition" />
             </div>
 
+            <button id="btnToggleTheme" type="button" title="Cambiar entre modo claro y oscuro" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+              <span id="themeIconWrap" class="inline-flex"><i data-lucide="moon" class="w-3.5 h-3.5"></i></span>
+              <span id="themeBtnLabel" class="hidden sm:inline">Oscuro</span>
+            </button>
+
             <button id="btnPrintTab" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline">Imprimir vista</span>
+            </button>
+
+            <button id="btnExportExcel" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Exportar Excel</span>
             </button>
 
             <button id="btnNewTramite" class="px-3.5 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 border-b-2 border-unac-gold">
@@ -939,6 +1265,7 @@
                 <thead>
                   <tr class="bg-unac-dark text-white text-[11px] uppercase tracking-wider">
                     <th class="py-3 px-4 font-semibold">Usuario</th>
+                    <th class="py-3 px-4 font-semibold">Correo Electrónico</th>
                     <th class="py-3 px-4 font-semibold">Contraseña</th>
                     <th class="py-3 px-4 font-semibold">Rol</th>
                     <th class="py-3 px-4 font-semibold">CUI Asignados / Alcance</th>
@@ -948,6 +1275,44 @@
                 <tbody id="usersTableBody" class="divide-y divide-slate-100 text-xs bg-white"></tbody>
               </table>
             </div>
+          </div>
+
+          <!-- Panel de Notificaciones Automáticas por Correo (Google Apps Script) -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-unac-goldLight border border-unac-gold/40 text-unac-dark flex items-center justify-center shrink-0">
+                  <i data-lucide="mail-warning" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-unac-dark">
+                    Notificaciones Automáticas por Correo (Hitos Críticos y ≤ 7 días)
+                  </h3>
+                  <p id="emailAlertsSummary" class="text-xs text-slate-500 mt-0.5">
+                    Asigna un correo a cada usuario para enviarle automáticamente sus hitos vencidos o próximos a vencer.
+                  </p>
+                </div>
+              </div>
+              <button id="btnOpenEmailAlertsModal" type="button" class="no-print px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 border-b-2 border-unac-gold">
+                <i data-lucide="send" class="w-3.5 h-3.5 text-unac-gold"></i>
+                <span>Vista previa y enviar alertas</span>
+              </button>
+            </div>
+
+            <details class="rounded-xl bg-slate-50 border border-slate-200 group">
+              <summary class="px-4 py-3 cursor-pointer list-none flex items-center justify-between text-xs font-bold text-unac-dark select-none">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="clock" class="w-4 h-4 text-unac-gold"></i>
+                  <span>Cómo activar el envío diario automático a las 8:00 a. m. en Google Sheets (Code.gs)</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <ol class="px-4 pb-3.5 pt-2 border-t border-slate-200 list-decimal list-inside space-y-1.5 text-xs text-slate-600 leading-relaxed">
+                <li>Abre tu hoja de Google Sheets y entra a <strong>Extensiones → Apps Script</strong>.</li>
+                <li>Reemplaza el contenido por el archivo <strong>Code.gs</strong> actualizado, guarda y pulsa <strong>Implementar → Administrar implementaciones → Editar → Nueva versión → Implementar</strong>.</li>
+                <li>En el menú izquierdo de Apps Script, entra a <strong>Activadores</strong> (ícono de reloj) → <strong>Añadir activador</strong>: elige la función <code>enviarAlertasPMO</code>, fuente <em>Según tiempo</em>, tipo <em>Temporizador por días</em> y horario <em>8:00 a 9:00 a. m.</em></li>
+              </ol>
+            </details>
           </div>
         </section>
 
@@ -962,7 +1327,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL: CREAR / EDITAR HITO (OBRA / INVERSIÓN O TRÁMITE DOCUMENTARIO)  -->
   <!-- ===================================================================== -->
-  <div id="hitoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+  <div id="hitoModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
         <div>
@@ -1136,7 +1501,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL: VALORIZACIONES POR CUI                                         -->
   <!-- ===================================================================== -->
-  <div id="valModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+  <div id="valModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
         <div>
@@ -1236,7 +1601,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL: COMPRAS POR CUI (EQUIPAMIENTO)                                 -->
   <!-- ===================================================================== -->
-  <div id="comprasModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+  <div id="comprasModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
         <div>
@@ -1327,7 +1692,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL: NUEVA / EDITAR INVERSIÓN (CUI)                                 -->
   <!-- ===================================================================== -->
-  <div id="inversionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+  <div id="inversionModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
       <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
         <h3 id="invModalTitle" class="text-base font-bold flex items-center gap-2">
@@ -1392,7 +1757,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL: CREAR / EDITAR USUARIO                                         -->
   <!-- ===================================================================== -->
-  <div id="userModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+  <div id="userModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden">
       <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
         <h3 id="userModalTitle" class="text-base font-bold">Nuevo Operador</h3>
@@ -1410,6 +1775,11 @@
         <div>
           <label class="block text-[11px] font-semibold text-slate-600 mb-1">Contraseña *</label>
           <input id="uPassword" required type="text" placeholder="Contraseña de acceso" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
+        </div>
+        <div>
+          <label for="uEmail" class="block text-[11px] font-semibold text-slate-600 mb-1">Correo electrónico <span class="text-slate-400 font-normal">(alertas automáticas)</span></label>
+          <input id="uEmail" type="email" placeholder="Ej. usuario@unac.edu.pe" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
+          <p class="text-[10px] text-slate-400 mt-1">Recibirá alertas automáticas de hitos vencidos o próximos a vencer (≤ 7 días).</p>
         </div>
         <div>
           <label class="block text-[11px] font-semibold text-slate-600 mb-1">Rol *</label>
@@ -1430,6 +1800,41 @@
           <button type="submit" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold">Guardar usuario</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: VISTA PREVIA Y ENVÍO DE ALERTAS POR CORREO                     -->
+  <!-- ===================================================================== -->
+  <div id="emailAlertsModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
+        <div>
+          <h3 class="text-base font-bold flex items-center gap-2">
+            <i data-lucide="mail-warning" class="w-4 h-4 text-unac-gold"></i>
+            Vista previa de Alertas por Correo (≤ 7 días y Críticos)
+          </h3>
+          <p class="text-[11px] text-blue-100">Cada usuario con correo registrado recibe únicamente los hitos urgentes de su alcance.</p>
+        </div>
+        <button id="btnCloseEmailAlertsModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm custom-scroll">
+        <div id="emailAlertsModalList" class="space-y-3"></div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-500">El botón dorado dispara el envío masivo vía Google Apps Script (<code>Code.gs</code>).</span>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="btnCancelEmailAlertsModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Cerrar</button>
+          <button type="button" id="btnSendEmailAlertsNow" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold flex items-center gap-1.5 transition">
+            <i data-lucide="send" class="w-3.5 h-3.5 text-unac-gold"></i>
+            <span>Enviar alertas ahora (Apps Script)</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1461,7 +1866,7 @@
     // SIN PROYECTOS NI HITOS DE PRUEBA: TODO VIENE 100% DE GOOGLE SHEETS
     // =========================================================================
     const DEFAULT_USERS = [
-      { username: "UEI", password: "UEI2026", role: "ADMINISTRADOR", cuis: ["*"] }
+      { username: "UEI", password: "UEI2026", role: "ADMINISTRADOR", cuis: ["*"], email: "" }
     ];
 
     // =========================================================================
@@ -1679,6 +2084,7 @@
           username: String(u.username).trim().toUpperCase(),
           password: String(u.password ?? "").trim(),
           role: String(u.role || "REVISOR").trim().toUpperCase(),
+          email: String(u.email || "").trim().toLowerCase(),
           cuis: Array.isArray(u.cuis)
             ? u.cuis.map(c => String(c).trim()).filter(Boolean)
             : String(u.cuis || "*").split(",").map(c => c.trim()).filter(Boolean)
@@ -2066,8 +2472,8 @@
             ? "REVISOR · Solo lectura"
             : formatUserScopeLabel(currentUser.cuis);
 
-      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización)
-      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive"].forEach(id => {
+      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización ni Exportar Excel)
+      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
         if (el(id)) el(id).classList.toggle("hidden", isVisitor);
       });
       document.querySelectorAll(".kpi-jump-hint").forEach(node => {
@@ -2691,6 +3097,12 @@
       renderAlertsPanel();
 
       // Gráfico Donut interactivo (clic filtra por Semáforo)
+      const isDark = isDarkMode();
+      const legendColor = isDark ? "#CBD5E1" : "#334155";
+      const tickColor = isDark ? "#94A3B8" : "#475569";
+      const gridColor = isDark ? "rgba(148,163,184,0.14)" : "#E2E8F0";
+      const donutBorder = isDark ? "#152033" : "#FFFFFF";
+
       const semMap = ["ROJO", "ÁMBAR", "VERDE"];
       const dCtx = el("donutChart").getContext("2d");
       if (donutChart) donutChart.destroy();
@@ -2702,7 +3114,7 @@
             data: [rojos, ambares, verdes],
             backgroundColor: ["#DC2626", "#D97706", "#059669"],
             borderWidth: 2,
-            borderColor: "#FFFFFF",
+            borderColor: donutBorder,
             hoverOffset: 6
           }]
         },
@@ -2720,7 +3132,7 @@
             evt.native.target.style.cursor = (!isVisitorUser() && elements.length) ? "pointer" : "default";
           },
           plugins: {
-            legend: { position: "bottom", labels: { font: { family: "Inter", size: 11, weight: "600" }, boxWidth: 12 } }
+            legend: { position: "bottom", labels: { color: legendColor, font: { family: "Inter", size: 11, weight: "600" }, boxWidth: 12 } }
           }
         }
       });
@@ -2758,11 +3170,11 @@
             evt.native.target.style.cursor = (!isVisitorUser() && elements.length) ? "pointer" : "default";
           },
           scales: {
-            x: { stacked: true, grid: { display: false }, ticks: { font: { family: "Inter", size: 11, weight: "600" } } },
-            y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1, font: { family: "Inter", size: 11 } } }
+            x: { stacked: true, grid: { display: false }, ticks: { color: tickColor, font: { family: "Inter", size: 11, weight: "600" } } },
+            y: { stacked: true, beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, stepSize: 1, font: { family: "Inter", size: 11 } } }
           },
           plugins: {
-            legend: { position: "bottom", labels: { font: { family: "Inter", size: 11, weight: "600" }, boxWidth: 12 } }
+            legend: { position: "bottom", labels: { color: legendColor, font: { family: "Inter", size: 11, weight: "600" }, boxWidth: 12 } }
           }
         }
       });
@@ -3021,9 +3433,14 @@
             ? "bg-slate-100 text-slate-700 border-slate-200"
             : "bg-amber-100 text-amber-800 border-amber-200";
 
+        const emailHtml = u.email
+          ? `<span class="inline-flex items-center gap-1.5 text-slate-700 font-medium"><i data-lucide="mail" class="w-3.5 h-3.5 text-unac-mid shrink-0"></i>${escapeHtml(u.email)}</span>`
+          : `<span class="text-[11px] text-slate-400 italic">Sin correo</span>`;
+
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4 font-bold text-unac-dark">${escapeHtml(u.username)}</td>
+            <td class="py-3 px-4">${emailHtml}</td>
             <td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(u.password)}</td>
             <td class="py-3 px-4">
               <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${roleBadge}">${escapeHtml(u.role)}</span>
@@ -3051,6 +3468,8 @@
           showToast(`Usuario ${btn.dataset.du} eliminado`);
         });
       });
+
+      updateEmailAlertsSummary();
     }
 
     function renderAll() {
@@ -3661,6 +4080,7 @@
         el("uUsername").value = u.username;
         el("uUsername").disabled = (u.username === "UEI");
         el("uPassword").value = u.password;
+        el("uEmail").value = u.email || "";
         el("uRole").value = u.role;
         renderUserCuiCheckboxes(u.cuis || []);
       } else {
@@ -3668,6 +4088,7 @@
         el("uUsername").value = "";
         el("uUsername").disabled = false;
         el("uPassword").value = "";
+        el("uEmail").value = "";
         el("uRole").value = "USUARIO";
         renderUserCuiCheckboxes(inversiones.length ? [GENERAL_TRAMITE_CUI, String(inversiones[0].cui)] : [GENERAL_TRAMITE_CUI]);
       }
@@ -3693,6 +4114,7 @@
       const orig = el("editUserOriginal").value;
       const username = el("uUsername").value.trim().toUpperCase();
       const password = el("uPassword").value.trim();
+      const email = el("uEmail").value.trim().toLowerCase();
       const role = el("uRole").value;
       let cuis = ["*"];
 
@@ -3707,9 +4129,9 @@
 
       if (orig) {
         const idx = users.findIndex(x => x.username === orig);
-        if (idx >= 0) users[idx] = { username, password, role, cuis };
+        if (idx >= 0) users[idx] = { username, password, role, cuis, email };
         if (currentUser && currentUser.username === orig) {
-          currentUser = { username, password, role, cuis };
+          currentUser = { username, password, role, cuis, email };
           saveSession(currentUser, currentTabName);
           applyUserRoleUI();
         }
@@ -3719,12 +4141,339 @@
           showToast("Ese nombre de usuario ya existe");
           return;
         }
-        users.push({ username, password, role, cuis });
+        users.push({ username, password, role, cuis, email });
         showToast(`Usuario ${username} creado`);
       }
       await saveUsers();
       closeUserModal();
       renderUsersTable();
+      lucide.createIcons();
+    });
+
+    // =========================================================================
+    // MODO OSCURO / CLARO (PERSISTENTE EN LOCALSTORAGE)
+    // =========================================================================
+    const THEME_KEY = "pmo_uei_theme_v1";
+
+    function isDarkMode() {
+      return document.documentElement.classList.contains("dark");
+    }
+
+    function applyThemeUI() {
+      const dark = isDarkMode();
+      const iconName = dark ? "sun" : "moon";
+      const themeIconWrap = el("themeIconWrap");
+      if (themeIconWrap) {
+        themeIconWrap.innerHTML = `<i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>`;
+      }
+      const themeBtnLabel = el("themeBtnLabel");
+      if (themeBtnLabel) themeBtnLabel.textContent = dark ? "Claro" : "Oscuro";
+
+      const loginThemeIconWrap = el("loginThemeIconWrap");
+      if (loginThemeIconWrap) {
+        loginThemeIconWrap.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
+      }
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      const willBeDark = !isDarkMode();
+      document.documentElement.classList.toggle("dark", willBeDark);
+      try { localStorage.setItem(THEME_KEY, willBeDark ? "dark" : "light"); } catch (_e) {}
+      applyThemeUI();
+      if (currentUser) {
+        renderDashboard();
+      }
+    }
+
+    el("btnToggleTheme").addEventListener("click", toggleTheme);
+    el("btnLoginThemeToggle").addEventListener("click", toggleTheme);
+
+    // =========================================================================
+    // EXPORTACIÓN A EXCEL (.XLSX MULTI-HOJA OFFLINE + RESPALDO CSV UTF-8)
+    // =========================================================================
+    function downloadCsvFallback(headers, rows, fileName) {
+      const escapeCsv = (val) => {
+        const s = String(val ?? "").replace(/\r?\n/g, " ");
+        return (s.includes(";") || s.includes('"') || s.includes(","))
+          ? `"${s.replace(/"/g, '""')}"`
+          : s;
+      };
+      const lines = [headers.map(escapeCsv).join(";")];
+      rows.forEach(r => lines.push(r.map(escapeCsv).join(";")));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportToExcel() {
+      if (isVisitorUser()) {
+        showToast("La exportación a Excel no está disponible en modo Visitante");
+        return;
+      }
+      enrichHitos();
+      const sourceHitos = currentTabName === "tablero" ? getFilteredHitos() : hitos;
+      const fechaIso = new Date().toISOString().split("T")[0];
+
+      const hitoHeaders = [
+        "Semáforo", "Tipo", "Vinculación / CUI", "Proyecto", "Tipo Doc. SGD",
+        "N.° Documento", "Oficina Destino/Origen", "Hito / Asunto", "Frente",
+        "Responsable", "Estado", "Avance (%)", "Monto Ref. (S/)", "Fecha Inicio",
+        "Fecha Límite", "Días al Venc.", "Sustento / Observación", "Próxima Acción",
+        "Plataformas", "Actualizado por", "Última Actualización"
+      ];
+
+      const hitoRows = sourceHitos.map(h => {
+        const tMeta = h._isTramite ? parseTramiteMeta(h) : { tipoDoc: "", nroDoc: "", oficinaDestino: "" };
+        return [
+          h._semaforo,
+          h._isTramite ? "Trámite Doc. SGD" : "Hito Obra / Inv.",
+          isGeneralTramiteCui(h.cui) ? "Gestión General UEI" : String(h.cui),
+          getInvName(h.cui),
+          h._isTramite ? tMeta.tipoDoc : "",
+          h._isTramite ? tMeta.nroDoc : "",
+          h._isTramite ? tMeta.oficinaDestino : "",
+          h.hito || "",
+          h.frente || "",
+          h.responsable || "",
+          h.estado || "",
+          Number(h.avance || 0),
+          Number(h.monto || 0),
+          formatDatePE(h.fechaInicio),
+          formatDatePE(h.fechaLimite),
+          h._dias !== null ? h._dias : "",
+          h.sustento || "",
+          h.accion || "",
+          h.plataformas || "",
+          h.updatedBy || "",
+          formatDateTimePE(h.updatedAt)
+        ];
+      });
+
+      if (typeof XLSX === "undefined") {
+        downloadCsvFallback(hitoHeaders, hitoRows, `Tablero_PMO_UEI_UNAC_${fechaIso}.csv`);
+        showToast("Descargado en CSV compatible con Excel (sin acceso al CDN XLSX)");
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+
+      // Hoja 1: Matriz de Hitos
+      const wsHitos = XLSX.utils.aoa_to_sheet([hitoHeaders, ...hitoRows]);
+      wsHitos["!cols"] = [
+        { wch: 11 }, { wch: 17 }, { wch: 18 }, { wch: 30 }, { wch: 14 },
+        { wch: 18 }, { wch: 22 }, { wch: 34 }, { wch: 22 }, { wch: 20 },
+        { wch: 22 }, { wch: 11 }, { wch: 14 }, { wch: 12 }, { wch: 12 },
+        { wch: 12 }, { wch: 36 }, { wch: 34 }, { wch: 22 }, { wch: 20 }, { wch: 18 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsHitos, "Matriz_Hitos");
+
+      // Hoja 2: Cartera de Inversiones (CUI)
+      const carteraHeaders = [
+        "CUI", "Tipo", "Proyecto", "Estado Operativo", "Avance Físico (%)",
+        "Fuente Avance", "Total Hitos", "Críticos (Rojo)", "Alertas (Ámbar)",
+        "Conformes (Verde)", "Semáforo General", "Acción Inmediata PMO"
+      ];
+      const carteraRows = inversiones.map(inv => {
+        const list = hitos.filter(h => String(h.cui).trim() === String(inv.cui).trim());
+        const rojo = list.filter(h => h._semaforo === "ROJO").length;
+        const ambar = list.filter(h => h._semaforo === "ÁMBAR").length;
+        const verde = list.filter(h => h._semaforo === "VERDE").length;
+        const semGral = rojo > 0 ? "ROJO" : ambar > 0 ? "ÁMBAR" : "VERDE";
+        const avInfo = getAvanceRealInversion(inv);
+        return [
+          String(inv.cui), getInvTipo(inv), inv.nombre || "", inv.estadoOperativo || "",
+          Number(avInfo.pct.toFixed(2)), avInfo.source, list.length, rojo, ambar, verde,
+          semGral, inv.accionPMO || ""
+        ];
+      });
+      const wsCartera = XLSX.utils.aoa_to_sheet([carteraHeaders, ...carteraRows]);
+      wsCartera["!cols"] = [
+        { wch: 12 }, { wch: 14 }, { wch: 36 }, { wch: 26 }, { wch: 15 },
+        { wch: 22 }, { wch: 11 }, { wch: 13 }, { wch: 13 }, { wch: 15 },
+        { wch: 16 }, { wch: 44 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsCartera, "Cartera_CUI");
+
+      // Hoja 3: Valorizaciones
+      const valHeaders = [
+        "CUI", "Proyecto", "Categoría", "N.° Val.", "Periodo", "Fecha",
+        "Monto (S/)", "Avance Acum. (%)", "Estado", "Observación", "Registrado por"
+      ];
+      const valRows = valorizaciones.map(v => [
+        String(v.cui), getInvName(v.cui), v.categoria || "OBRA", v.numero ?? "",
+        v.periodo || "", formatDatePE(v.fecha), Number(v.monto || 0),
+        Number(v.avanceAcumulado || 0), v.estado || "", v.observacion || "", v.updatedBy || ""
+      ]);
+      const wsVal = XLSX.utils.aoa_to_sheet([valHeaders, ...valRows]);
+      wsVal["!cols"] = [
+        { wch: 12 }, { wch: 32 }, { wch: 13 }, { wch: 9 }, { wch: 18 }, { wch: 12 },
+        { wch: 14 }, { wch: 15 }, { wch: 14 }, { wch: 34 }, { wch: 20 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsVal, "Valorizaciones");
+
+      // Hoja 4: Compras de Equipamiento
+      const compHeaders = [
+        "CUI", "Proyecto", "N.° O/C", "Proveedor / Bien", "Fecha",
+        "Monto (S/)", "Avance Acum. (%)", "Estado", "Observación", "Registrado por"
+      ];
+      const compRows = compras.map(c => [
+        String(c.cui), getInvName(c.cui), c.numero || "", c.proveedor || "",
+        formatDatePE(c.fecha), Number(c.monto || 0), Number(c.avanceAcumulado || 0),
+        c.estado || "", c.observacion || "", c.updatedBy || ""
+      ]);
+      const wsComp = XLSX.utils.aoa_to_sheet([compHeaders, ...compRows]);
+      wsComp["!cols"] = [
+        { wch: 12 }, { wch: 32 }, { wch: 15 }, { wch: 28 }, { wch: 12 },
+        { wch: 14 }, { wch: 15 }, { wch: 14 }, { wch: 34 }, { wch: 20 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsComp, "Compras_Equipamiento");
+
+      const fileName = `Tablero_PMO_UEI_UNAC_${fechaIso}.xlsx`;
+      XLSX.writeFile(wb, fileName);
+      showToast(`Excel generado: ${fileName}`);
+    }
+
+    el("btnExportExcel").addEventListener("click", exportToExcel);
+
+    // =========================================================================
+    // ALERTAS POR CORREO (VISTA PREVIA, MAILTO Y DISPARO APPS SCRIPT)
+    // =========================================================================
+    function getUrgentHitosForUser(userObj, thresholdDays = 7) {
+      const closedStates = ["Conforme UEI", "Pagado", "Cerrado", "Atendido / Archivado"];
+      const userCuis = (userObj.cuis || []).map(c => String(c).trim());
+      const hasAllAccess = userObj.role === "ADMINISTRADOR" || userObj.role === "REVISOR" || userCuis.includes("*");
+
+      return hitos.filter(h => {
+        if (closedStates.includes(h.estado)) return false;
+        const isCritical = h._semaforo === "ROJO" || h.estado === "Paralizado / Resuelto";
+        const isDueSoon = h._dias !== null && h._dias <= thresholdDays;
+        if (!isCritical && !isDueSoon) return false;
+
+        if (hasAllAccess) return true;
+        return isGeneralTramiteCui(h.cui) || userCuis.includes(String(h.cui).trim());
+      });
+    }
+
+    function updateEmailAlertsSummary() {
+      const summaryEl = el("emailAlertsSummary");
+      if (!summaryEl) return;
+      const usersWithEmail = users.filter(u => u.email && u.email.includes("@"));
+      const closedStates = ["Conforme UEI", "Pagado", "Cerrado", "Atendido / Archivado"];
+      const urgentCount = hitos.filter(h =>
+        !closedStates.includes(h.estado) &&
+        (h._semaforo === "ROJO" || (h._dias !== null && h._dias <= 7))
+      ).length;
+      summaryEl.textContent = `${usersWithEmail.length} de ${users.length} usuario(s) con correo registrado · ${urgentCount} hito(s) crítico(s) o próximo(s) a vencer (≤ 7 días) hoy.`;
+    }
+
+    function openEmailAlertsModal() {
+      enrichHitos();
+      const listEl = el("emailAlertsModalList");
+      const usersWithEmail = users.filter(u => u.email && u.email.includes("@"));
+
+      if (!usersWithEmail.length) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5 text-center text-xs text-amber-800 space-y-1">
+            <strong class="block text-sm font-bold">Aún no hay correos electrónicos registrados</strong>
+            <p>Edita un usuario en la tabla superior y agrega su correo para habilitar las alertas automáticas.</p>
+          </div>
+        `;
+      } else {
+        const recipients = usersWithEmail.map(u => ({
+          user: u,
+          urgent: getUrgentHitosForUser(u, 7)
+        }));
+
+        listEl.innerHTML = recipients.map(({ user, urgent }) => {
+          const subject = encodeURIComponent(`[PMO UEI UNAC] Alerta: ${urgent.length} hito(s) crítico(s) o próximos a vencer`);
+          const bodyLines = [
+            `Hola ${user.username},`,
+            "",
+            `Se registran ${urgent.length} hito(s) crítico(s) o con vencimiento en los próximos 7 días:`,
+            "",
+            ...urgent.slice(0, 15).map(h => {
+              const labelCui = isGeneralTramiteCui(h.cui) ? "Gestión General UEI" : `CUI ${h.cui}`;
+              const plazo = h._dias === null ? "Sin fecha" : h._dias < 0 ? `Vencido hace ${Math.abs(h._dias)}d` : h._dias === 0 ? "Vence hoy" : `Vence en ${h._dias}d`;
+              return `- [${h._semaforo} | ${plazo}] ${labelCui}: ${h.hito} (Límite: ${formatDatePE(h.fechaLimite)})`;
+            }),
+            "",
+            "Ingresa al Tablero de Control PMO UEI – UNAC para actualizar su estado."
+          ];
+          const mailtoHref = `mailto:${encodeURIComponent(user.email)}?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
+          const badgeCls = urgent.length > 0
+            ? "bg-red-100 text-red-700 border-red-200"
+            : "bg-emerald-100 text-emerald-700 border-emerald-200";
+
+          const previewItems = urgent.length > 0
+            ? `<ul class="mt-2.5 space-y-1.5 text-[11px] text-slate-600 border-t border-slate-100 pt-2.5">
+                ${urgent.slice(0, 5).map(h => `
+                  <li class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded font-bold text-[9px] border ${h._semaforo === "ROJO" ? "bg-red-50 text-red-700 border-red-200" : "bg-amber-50 text-amber-800 border-amber-200"}">${h._semaforo}</span>
+                    <span class="font-bold text-unac-dark">${escapeHtml(isGeneralTramiteCui(h.cui) ? "UEI" : "CUI " + h.cui)}:</span>
+                    <span class="truncate max-w-md">${escapeHtml(h.hito)}</span>
+                    <span class="text-slate-400">(${formatDatePE(h.fechaLimite)})</span>
+                  </li>
+                `).join("")}
+                ${urgent.length > 5 ? `<li class="text-slate-400 italic">...y ${urgent.length - 5} hito(s) más.</li>` : ""}
+              </ul>`
+            : `<p class="mt-2 text-[11px] text-slate-400 italic">Sin hitos urgentes dentro de su alcance hoy (no recibirá correo).</p>`;
+
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-unac-dark">${escapeHtml(user.username)}</span>
+                    <span class="text-xs text-slate-500">${escapeHtml(user.email)}</span>
+                    <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${badgeCls}">${urgent.length} alerta(s)</span>
+                  </div>
+                </div>
+                ${urgent.length > 0
+                  ? `<a href="${mailtoHref}" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold inline-flex items-center gap-1.5 transition shrink-0">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                      <span>Abrir en correo</span>
+                    </a>`
+                  : ``
+                }
+              </div>
+              ${previewItems}
+            </div>
+          `;
+        }).join("");
+      }
+
+      el("emailAlertsModal").classList.remove("hidden");
+      el("emailAlertsModal").classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeEmailAlertsModal() {
+      el("emailAlertsModal").classList.add("hidden");
+      el("emailAlertsModal").classList.remove("flex");
+    }
+
+    el("btnOpenEmailAlertsModal").addEventListener("click", openEmailAlertsModal);
+    el("btnCloseEmailAlertsModal").addEventListener("click", closeEmailAlertsModal);
+    el("btnCancelEmailAlertsModal").addEventListener("click", closeEmailAlertsModal);
+    el("btnSendEmailAlertsNow").addEventListener("click", async () => {
+      const usersWithEmail = users.filter(u => u.email && u.email.includes("@"));
+      if (!usersWithEmail.length) {
+        showToast("Agrega al menos un correo en Usuarios antes de enviar alertas");
+        return;
+      }
+      await syncToSheets("send_alerts", {
+        thresholdDays: 7,
+        requestedBy: currentUser ? currentUser.username : "UEI"
+      });
+      showToast("Solicitud de envío de alertas enviada a Google Apps Script");
     });
 
     // Cerrar modales con tecla Escape para mayor fluidez
@@ -3735,11 +4484,13 @@
         closeComprasModal();
         closeInvModal();
         closeUserModal();
+        closeEmailAlertsModal();
       }
     });
 
     // Restaurar sesión activa y caché de datos reales al cargar o presionar F5
     (function initSessionAndData() {
+      applyThemeUI();
       loadDataCache();
       const saved = readSession();
       if (saved && saved.user) {
