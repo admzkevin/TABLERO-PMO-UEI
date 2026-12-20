@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TABLERO DE CONTROL PMO UEI – UNAC</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -44,10 +44,22 @@
     } catch (_e) {}
   </script>
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: 'Inter', sans-serif;
       background-color: #F1F5F9;
       color: #1E293B;
+    }
+    @media (max-width: 639px) {
+      input:not([type="checkbox"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
     }
     .table-scroll::-webkit-scrollbar,
     .custom-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
@@ -111,6 +123,7 @@
       html.dark #inversionModal .bg-white,
       html.dark #userModal .bg-white,
       html.dark #profileModal .bg-white,
+      html.dark #sugReplyModal .bg-white,
       html.dark #loginScreen .lg\:col-span-7,
       html.dark #loginScreen .lg\:col-span-7 .bg-white {
         background-color: #152033 !important;
@@ -133,6 +146,7 @@
       html.dark #comprasModal .bg-slate-50,
       html.dark #userModal .bg-slate-50,
       html.dark #profileModal .bg-slate-50,
+      html.dark #sugReplyModal .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50\/60 {
         background-color: #0F172A !important;
@@ -147,6 +161,7 @@
       html.dark #inversionModal .bg-slate-100,
       html.dark #userModal .bg-slate-100,
       html.dark #profileModal .bg-slate-100,
+      html.dark #sugReplyModal .bg-slate-100,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-100,
       html.dark main .bg-slate-200,
       html.dark main .bg-slate-200\/70,
@@ -193,6 +208,9 @@
       html.dark #profileModal .border-slate-100,
       html.dark #profileModal .border-slate-200,
       html.dark #profileModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+      html.dark #sugReplyModal .border-slate-100,
+      html.dark #sugReplyModal .border-slate-200,
+      html.dark #sugReplyModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
       html.dark #loginScreen .lg\:col-span-7 .border-slate-100,
       html.dark #loginScreen .lg\:col-span-7 .border-slate-200,
       html.dark #loginScreen .lg\:col-span-7 .border-slate-200\/70 {
@@ -361,6 +379,7 @@
       /* Mantener pestañas activas blancas dentro de grupos segmentados */
       html.dark main .alert-filter-btn.bg-white,
       html.dark main .cartera-tipo-btn.bg-white,
+      html.dark main .cartera-view-btn.bg-white,
       html.dark main .tipo-hito-chip.bg-white {
         background-color: #263A59 !important;
         color: #FFFFFF !important;
@@ -397,6 +416,7 @@
       #inversionModal,
       #userModal,
       #profileModal,
+      #sugReplyModal,
       .no-print {
         display: none !important;
       }
@@ -434,7 +454,7 @@
   <!-- ===================================================================== -->
   <!-- PANTALLA DE INICIO DE SESIÓN (LOGIN) AMIGABLE E INSTITUCIONAL UNAC     -->
   <!-- ===================================================================== -->
-  <div id="loginScreen" class="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-br from-[#061224] via-[#0F294A] to-[#1A436E] flex items-center justify-center p-4 sm:p-6">
+  <div id="loginScreen" class="fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#061224] via-[#0F294A] to-[#1A436E] flex items-start sm:items-center justify-center p-3 sm:p-6">
     <!-- Botón flotante Modo Oscuro / Claro en Login -->
     <button id="btnLoginThemeToggle" type="button" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar tema" class="fixed top-4 right-4 z-50 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white backdrop-blur-sm transition cursor-pointer flex items-center gap-1.5 text-xs font-semibold">
       <span id="loginThemeIconWrap" class="inline-flex"><i data-lucide="moon" class="w-4 h-4"></i></span>
@@ -448,14 +468,14 @@
     <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20 grid grid-cols-1 lg:grid-cols-12 my-auto">
 
       <!-- Panel Izquierdo: Identidad Institucional UNAC y Bienvenida -->
-      <div class="lg:col-span-5 bg-gradient-to-b from-[#0C223F] via-[#0F294A] to-[#163B68] text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border-b-4 lg:border-b-0 lg:border-r-4 border-unac-gold">
+      <div class="lg:col-span-5 bg-gradient-to-b from-[#0C223F] via-[#0F294A] to-[#163B68] text-white p-4 sm:p-8 flex flex-col justify-between relative overflow-hidden border-b-4 lg:border-b-0 lg:border-r-4 border-unac-gold">
         <div class="pointer-events-none absolute -right-14 -top-14 w-48 h-48 rounded-full border border-white/10"></div>
         <div class="pointer-events-none absolute -left-16 -bottom-16 w-56 h-56 rounded-full bg-unac-gold/10 blur-2xl"></div>
 
         <div class="relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left">
           <!-- Escudo Oficial UNAC -->
-          <div class="flex items-center gap-3.5 mb-5">
-            <div class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl bg-white/95 p-2 shadow-xl border-2 border-unac-gold flex items-center justify-center shrink-0">
+          <div class="flex items-center gap-3.5 mb-3 sm:mb-5">
+            <div class="w-16 h-20 sm:w-28 sm:h-32 rounded-2xl bg-white/95 p-1.5 sm:p-2 shadow-xl border-2 border-unac-gold flex items-center justify-center shrink-0">
               <img alt="Escudo Universidad Nacional del Callao" class="unac-crest-img max-h-full max-w-full object-contain drop-shadow-sm" />
             </div>
             <div class="text-left hidden sm:block lg:hidden">
@@ -511,7 +531,7 @@
       </div>
 
       <!-- Panel Derecho: Formulario de Ingreso Amigable -->
-      <div class="lg:col-span-7 p-6 sm:p-9 lg:p-10 flex flex-col justify-center bg-white">
+      <div class="lg:col-span-7 p-5 sm:p-9 lg:p-10 flex flex-col justify-center bg-white">
         <div class="max-w-md mx-auto w-full space-y-5">
           <!-- Saludo dinámico cercano -->
           <div>
@@ -612,7 +632,7 @@
   <!-- ===================================================================== -->
   <!-- APLICACIÓN PRINCIPAL CON MENÚ LATERAL (SIDEBAR)                       -->
   <!-- ===================================================================== -->
-  <div id="appShell" class="hidden min-h-screen flex bg-slate-100">
+  <div id="appShell" class="hidden min-h-screen w-full max-w-full overflow-x-hidden flex bg-slate-100">
 
     <!-- Fondo oscuro móvil para cerrar el Sidebar -->
     <div id="mobileSidebarBackdrop" class="fixed inset-0 z-30 bg-slate-900/60 backdrop-blur-sm hidden lg:hidden"></div>
@@ -675,6 +695,14 @@
           <button id="navProfileBtn" type="button" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
             <i data-lucide="user-cog" class="w-4 h-4 shrink-0"></i>
             <span>Mi Perfil</span>
+          </button>
+
+          <button id="navSugerenciasBtn" data-tab="sugerencias" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="message-square-plus" class="w-4 h-4 shrink-0"></i>
+              <span>Buzón de Pedidos</span>
+            </span>
+            <span id="navBadgeSugerencias" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-unac-gold text-unac-dark">0</span>
           </button>
 
           <button id="navUsersBtn" data-tab="usuarios" class="tab-btn hidden w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
@@ -762,11 +790,11 @@
     </aside>
 
     <!-- CONTENEDOR DERECHO (CABECERA LIMPIA + CONTENIDO PRINCIPAL) -->
-    <div id="appContentWrap" class="flex-1 flex flex-col min-w-0 lg:ml-[270px]">
+    <div id="appContentWrap" class="flex-1 flex flex-col min-w-0 w-full max-w-full overflow-x-hidden lg:ml-[270px]">
 
       <!-- Cabecera Superior Limpia -->
       <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-20">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <!-- Izquierda: Botón menú móvil + Título dinámico de sección -->
           <div class="flex items-center gap-3 min-w-0">
             <button id="btnOpenSidebarMobile" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-unac-dark transition" aria-label="Abrir menú">
@@ -785,34 +813,34 @@
           </div>
 
           <!-- Derecha: Buscador rápido + Acciones principales -->
-          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 ml-auto">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 ml-auto">
             <div id="globalSearchWrap" class="relative hidden md:block">
               <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input id="globalQuickSearch" type="text" placeholder="Buscar CUI, hito u oficio..." class="w-52 lg:w-64 pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none transition" />
             </div>
 
-            <button id="btnToggleTheme" type="button" title="Cambiar entre modo claro y oscuro" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+            <button id="btnToggleTheme" type="button" title="Cambiar entre modo claro y oscuro" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
               <span id="themeIconWrap" class="inline-flex"><i data-lucide="moon" class="w-3.5 h-3.5"></i></span>
               <span id="themeBtnLabel" class="hidden sm:inline">Oscuro</span>
             </button>
 
-            <button id="btnPrintTab" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+            <button id="btnPrintTab" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline">Imprimir vista</span>
             </button>
 
-            <button id="btnExportExcel" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <button id="btnExportExcel" type="button" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
               <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline">Exportar Excel</span>
             </button>
 
-            <button id="btnNewTramite" class="px-3.5 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 border-b-2 border-unac-gold">
-              <i data-lucide="file-text" class="w-4 h-4 text-unac-gold"></i>
+            <button id="btnNewTramite" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] sm:text-xs font-bold shadow-sm transition flex items-center gap-1 sm:gap-1.5 border-b-2 border-unac-gold">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-unac-gold"></i>
               <span>+ Trámite Doc.</span>
             </button>
 
-            <button id="btnNewHito" class="px-3.5 py-2 rounded-xl bg-unac-gold hover:brightness-105 text-unac-dark text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <button id="btnNewHito" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-unac-gold hover:brightness-105 text-unac-dark text-[11px] sm:text-xs font-extrabold shadow-sm transition flex items-center gap-1 sm:gap-1.5">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
               <span>+ Hito Obra</span>
             </button>
           </div>
@@ -820,7 +848,7 @@
       </header>
 
       <!-- Área Principal de Contenido -->
-      <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 flex-1 space-y-5">
+      <main class="max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 flex-1 space-y-4 sm:space-y-5 overflow-x-hidden">
 
         <!-- Encabezado visible solo al imprimir -->
         <div class="print-header hidden border-b-2 border-unac-dark pb-2 mb-4">
@@ -837,15 +865,15 @@
         <section id="tab-dashboard" class="space-y-5">
 
           <!-- Tarjetas KPI Interactivas (Clic para filtrar al instante) -->
-          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
-            <button type="button" id="kpiCardTotal" class="kpi-card text-left bg-white rounded-2xl p-4 shadow-sm border border-slate-200 hover:border-unac-mid flex flex-col justify-between group">
+          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-4">
+            <button type="button" id="kpiCardTotal" class="kpi-card text-left bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200 hover:border-unac-mid flex flex-col justify-between group">
               <div class="flex items-start justify-between w-full gap-2">
                 <div>
                   <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total de Hitos</p>
-                  <p id="kpiTotal" class="text-2xl sm:text-3xl font-extrabold text-unac-dark mt-1">0</p>
+                  <p id="kpiTotal" class="text-xl sm:text-3xl font-extrabold text-unac-dark mt-1">0</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-unac-light text-unac-dark flex items-center justify-center shrink-0">
-                  <i data-lucide="list-checks" class="w-5 h-5"></i>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-unac-light text-unac-dark flex items-center justify-center shrink-0">
+                  <i data-lucide="list-checks" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 w-full">
@@ -854,14 +882,14 @@
               </div>
             </button>
 
-            <button type="button" id="kpiCardRojo" class="kpi-card text-left bg-white rounded-2xl p-4 shadow-sm border border-red-200 hover:border-red-400 flex flex-col justify-between group">
+            <button type="button" id="kpiCardRojo" class="kpi-card text-left bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-red-200 hover:border-red-400 flex flex-col justify-between group">
               <div class="flex items-start justify-between w-full gap-2">
                 <div>
                   <p class="text-[11px] font-bold uppercase tracking-wider text-red-700">ROJO · Crítico</p>
-                  <p id="kpiRojo" class="text-2xl sm:text-3xl font-extrabold text-red-600 mt-1">0</p>
+                  <p id="kpiRojo" class="text-xl sm:text-3xl font-extrabold text-red-600 mt-1">0</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="alert-octagon" class="w-5 h-5"></i>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="alert-octagon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
               </div>
               <div class="mt-3 pt-2 border-t border-red-100 flex items-center justify-between text-[11px] text-red-600 w-full">
@@ -870,14 +898,14 @@
               </div>
             </button>
 
-            <button type="button" id="kpiCardAmbar" class="kpi-card text-left bg-white rounded-2xl p-4 shadow-sm border border-amber-200 hover:border-amber-400 flex flex-col justify-between group">
+            <button type="button" id="kpiCardAmbar" class="kpi-card text-left bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-amber-200 hover:border-amber-400 flex flex-col justify-between group">
               <div class="flex items-start justify-between w-full gap-2">
                 <div>
                   <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">ÁMBAR · Alerta</p>
-                  <p id="kpiAmbar" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                  <p id="kpiAmbar" class="text-xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
               </div>
               <div class="mt-3 pt-2 border-t border-amber-100 flex items-center justify-between text-[11px] text-amber-700 w-full">
@@ -886,14 +914,14 @@
               </div>
             </button>
 
-            <button type="button" id="kpiCardVerde" class="kpi-card text-left bg-white rounded-2xl p-4 shadow-sm border border-emerald-200 hover:border-emerald-400 flex flex-col justify-between group">
+            <button type="button" id="kpiCardVerde" class="kpi-card text-left bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-emerald-200 hover:border-emerald-400 flex flex-col justify-between group">
               <div class="flex items-start justify-between w-full gap-2">
                 <div>
                   <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">VERDE · Conforme</p>
-                  <p id="kpiVerde" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                  <p id="kpiVerde" class="text-xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
               </div>
               <div class="mt-3 pt-2 border-t border-emerald-100 flex items-center justify-between text-[11px] text-emerald-700 w-full">
@@ -902,17 +930,17 @@
               </div>
             </button>
 
-            <button type="button" id="kpiCardCartera" class="kpi-card text-left bg-white rounded-2xl p-4 shadow-sm border border-unac-gold/50 hover:border-unac-gold flex flex-col justify-between col-span-2 md:col-span-1 group">
+            <button type="button" id="kpiCardCartera" class="kpi-card text-left bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-unac-gold/50 hover:border-unac-gold flex flex-col justify-between col-span-2 md:col-span-1 group">
               <div class="flex items-start justify-between w-full gap-2">
                 <div>
                   <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cartera Activa</p>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <p id="kpiCui" class="text-2xl sm:text-3xl font-extrabold text-unac-mid">0</p>
+                    <p id="kpiCui" class="text-xl sm:text-3xl font-extrabold text-unac-mid">0</p>
                     <span class="text-xs font-semibold text-slate-400">CUI</span>
                   </div>
                 </div>
-                <div class="w-10 h-10 rounded-xl bg-unac-goldLight text-unac-gold flex items-center justify-center shrink-0">
-                  <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-unac-goldLight text-unac-gold flex items-center justify-center shrink-0">
+                  <i data-lucide="folder-kanban" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600 w-full">
@@ -980,6 +1008,22 @@
             </div>
           </div>
 
+          <!-- Resumen de Inversiones: Acción Inmediata PMO (Último Hito Registrado) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-start sm:items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-unac-goldLight border border-unac-gold/40 text-unac-dark flex items-center justify-center shrink-0">
+                  <i data-lucide="activity" class="w-4 h-4 text-unac-gold"></i>
+                </div>
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Resumen de Inversiones · Acción Inmediata PMO</h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Muestra automáticamente el último hito registrado en cada inversión de la cartera.</p>
+                </div>
+              </div>
+            </div>
+            <div id="dashboardInvSummaryList" class="divide-y divide-slate-100"></div>
+          </div>
+
           <!-- Leyenda Desplegable / Compacta del Semáforo -->
           <details class="bg-white rounded-2xl shadow-sm border border-slate-200 group">
             <summary class="px-5 py-3.5 cursor-pointer list-none flex items-center justify-between text-xs font-bold text-unac-dark select-none">
@@ -1024,6 +1068,16 @@
                   <button type="button" data-cartera-tipo="OBRA" class="cartera-tipo-btn px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-unac-dark">Obras</button>
                   <button type="button" data-cartera-tipo="EQUIPAMIENTO" class="cartera-tipo-btn px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-unac-dark">Equipamiento</button>
                 </div>
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs">
+                  <button type="button" id="btnCarteraViewGrid" data-cartera-view="GRID" class="cartera-view-btn px-2.5 py-1 rounded-lg font-bold bg-white text-unac-dark shadow-sm inline-flex items-center gap-1 transition">
+                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                    <span>Tarjetas</span>
+                  </button>
+                  <button type="button" id="btnCarteraViewList" data-cartera-view="LIST" class="cartera-view-btn px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-unac-dark inline-flex items-center gap-1 transition">
+                    <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                    <span>Lista</span>
+                  </button>
+                </div>
                 <button id="btnNewInversion" class="hidden px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 border-b-2 border-unac-gold">
                   <i data-lucide="folder-plus" class="w-4 h-4 text-unac-gold"></i>
                   + Nueva Inversión (CUI)
@@ -1032,6 +1086,7 @@
             </div>
 
             <div id="carteraGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+            <div id="carteraListWrap" class="hidden space-y-2.5"></div>
           </div>
         </section>
 
@@ -1083,7 +1138,7 @@
             </div>
 
             <!-- Controles de filtrado detallado -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 no-print">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 no-print">
               <div>
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Buscar texto</label>
                 <div class="relative">
@@ -1127,6 +1182,13 @@
                 </select>
               </div>
 
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Usuario Asignado</label>
+                <select id="filterAssignedUser" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:border-unac-mid focus:outline-none">
+                  <option value="ALL">Todos los usuarios</option>
+                </select>
+              </div>
+
               <!-- Select oculto sincronizado con los chips para mantener compatibilidad -->
               <select id="filterSemaforo" class="hidden">
                 <option value="ALL">Todos</option>
@@ -1136,25 +1198,25 @@
               </select>
             </div>
 
-            <!-- Tabla optimizada y fácil de escanear -->
-            <div class="table-scroll overflow-x-auto border border-slate-200 rounded-xl">
-              <table class="w-full text-left border-collapse min-w-[1080px]">
+            <!-- Tabla ajustada a una sola pantalla (sin desplazamiento horizontal en escritorio) -->
+            <div class="hidden md:block border border-slate-200 rounded-xl overflow-hidden">
+              <table class="w-full table-fixed text-left border-collapse">
                 <thead>
-                  <tr class="bg-unac-dark text-white text-[11px] uppercase tracking-wider">
-                    <th class="py-3 px-3 font-semibold">Estado / Plazo</th>
-                    <th class="py-3 px-3 font-semibold">CUI / Proyecto</th>
-                    <th class="py-3 px-3 font-semibold">Hito / Entregable</th>
-                    <th class="py-3 px-3 font-semibold">Frente y Responsable</th>
-                    <th class="py-3 px-3 font-semibold text-right">Avance</th>
-                    <th class="py-3 px-3 font-semibold text-center">Fechas</th>
-                    <th class="py-3 px-3 font-semibold">Sustento y Próxima Acción</th>
-                    <th class="py-3 px-3 font-semibold">Plataformas</th>
-                    <th class="py-3 px-3 font-semibold text-center no-print">Acción</th>
+                  <tr class="bg-unac-dark text-white text-[10.5px] uppercase tracking-wider">
+                    <th class="w-[13%] py-2.5 px-2.5 font-semibold">Estado / Plazo</th>
+                    <th class="w-[17%] py-2.5 px-2.5 font-semibold">CUI / Proyecto</th>
+                    <th class="w-[22%] py-2.5 px-2.5 font-semibold">Hito / Entregable</th>
+                    <th class="w-[15%] py-2.5 px-2.5 font-semibold">Frente / Asignado</th>
+                    <th class="w-[25%] py-2.5 px-2.5 font-semibold">Sustento y Próx. Acción</th>
+                    <th class="w-[8%] py-2.5 px-2 font-semibold text-center no-print">Acción</th>
                   </tr>
                 </thead>
-                <tbody id="tableBody" class="divide-y divide-slate-100 text-xs bg-white"></tbody>
+                <tbody id="tableBody" class="divide-y divide-slate-100 text-[11px] bg-white"></tbody>
               </table>
             </div>
+
+            <!-- Vista de tarjetas apiladas en celular (cero scroll horizontal) -->
+            <div id="tableMobileBody" class="md:hidden space-y-2.5"></div>
           </div>
         </section>
 
@@ -1284,6 +1346,109 @@
                 </thead>
                 <tbody id="usersTableBody" class="divide-y divide-slate-100 text-xs bg-white"></tbody>
               </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PESTAÑA 6: BUZÓN DE PEDIDOS, CONSULTAS, QUEJAS Y SUGERENCIAS      -->
+        <!-- ================================================================= -->
+        <section id="tab-sugerencias" class="hidden space-y-4">
+          <!-- KPIs visibles solo para Administrador -->
+          <div id="sugAdminKpis" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total recibidos</div>
+              <div id="sugCountTotal" class="text-xl sm:text-2xl font-extrabold text-unac-dark mt-0.5">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 border border-amber-200 shadow-sm">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Pendientes</div>
+              <div id="sugCountPendiente" class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-0.5">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 border border-blue-200 shadow-sm">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-unac-mid">En revisión</div>
+              <div id="sugCountRevision" class="text-xl sm:text-2xl font-extrabold text-unac-mid mt-0.5">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 border border-emerald-200 shadow-sm">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Atendidos</div>
+              <div id="sugCountAtendido" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Formulario para enviar pedido / consulta / queja / duda / sugerencia -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 h-fit">
+              <div class="flex items-start gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-unac-goldLight border border-unac-gold/40 text-unac-dark flex items-center justify-center shrink-0">
+                  <i data-lucide="message-square-plus" class="w-5 h-5 text-unac-gold"></i>
+                </div>
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Enviar Pedido, Consulta o Sugerencia</h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Déjanos tus consultas, dudas, quejas, pedidos o sugerencias para la administración UEI.</p>
+                </div>
+              </div>
+
+              <form id="sugerenciaForm" class="space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="sugTipo" class="block text-[11px] font-semibold text-slate-600 mb-1">Tipo *</label>
+                    <select id="sugTipo" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
+                      <option value="Consulta">Consulta</option>
+                      <option value="Pedido / Requerimiento">Pedido / Requerimiento</option>
+                      <option value="Duda">Duda</option>
+                      <option value="Sugerencia">Sugerencia</option>
+                      <option value="Queja / Reclamo">Queja / Reclamo</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="sugCui" class="block text-[11px] font-semibold text-slate-600 mb-1">Inversión / CUI <span class="text-slate-400 font-normal">(opc.)</span></label>
+                    <select id="sugCui" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
+                      <option value="">General / Sin CUI específico</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="sugAsunto" class="block text-[11px] font-semibold text-slate-600 mb-1">Asunto *</label>
+                  <input id="sugAsunto" type="text" required placeholder="Ej. Consulta sobre plazo o pedido de acceso a CUI" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+                </div>
+
+                <div>
+                  <label for="sugMensaje" class="block text-[11px] font-semibold text-slate-600 mb-1">Detalle / Mensaje *</label>
+                  <textarea id="sugMensaje" required rows="4" placeholder="Describe claramente tu consulta, pedido, duda, queja o sugerencia..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" id="btnSubmitSugerencia" class="w-full py-2.5 px-4 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold inline-flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="send" class="w-3.5 h-3.5 text-unac-gold"></i>
+                  <span>Enviar al Buzón UEI</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Historial / Bandeja de mensajes -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+              <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex flex-wrap items-center justify-between gap-2.5">
+                <div>
+                  <h3 id="sugListTitle" class="text-sm sm:text-base font-extrabold text-unac-dark">Mis envíos realizados</h3>
+                  <p id="sugListSubtitle" class="text-[11px] text-slate-500 mt-0.5">Consulta el estado y las respuestas registradas por la administración UEI.</p>
+                </div>
+                <div id="sugFiltersWrap" class="hidden flex flex-wrap items-center gap-2 no-print">
+                  <select id="filterSugTipo" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-semibold text-slate-700 focus:border-unac-mid focus:outline-none">
+                    <option value="ALL">Todos los tipos</option>
+                    <option value="Consulta">Consulta</option>
+                    <option value="Pedido / Requerimiento">Pedido / Requerimiento</option>
+                    <option value="Duda">Duda</option>
+                    <option value="Sugerencia">Sugerencia</option>
+                    <option value="Queja / Reclamo">Queja / Reclamo</option>
+                  </select>
+                  <select id="filterSugEstado" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-semibold text-slate-700 focus:border-unac-mid focus:outline-none">
+                    <option value="ALL">Todos los estados</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En revisión">En revisión</option>
+                    <option value="Atendido">Atendido</option>
+                  </select>
+                </div>
+              </div>
+              <div id="sugerenciasListContainer" class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto custom-scroll"></div>
             </div>
           </div>
         </section>
@@ -1432,13 +1597,20 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
+            <label for="fieldAssignedUser" class="block text-[11px] font-semibold text-slate-600 mb-1">Asignar a usuario <span class="text-slate-400 font-normal">(opc.)</span></label>
+            <select id="fieldAssignedUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
+              <option value="">Sin asignar</option>
+            </select>
+          </div>
+          <div>
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Responsable directo</label>
             <input id="fieldResponsable" type="text" placeholder="Ej. Secretaría UEI / Esp. Ejecución" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
           </div>
-          <div id="plataformasFieldWrap">
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Plataformas</label>
-            <input id="fieldPlataformas" type="text" placeholder="BI / PLADICOP / INFOBRAS" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
-          </div>
+        </div>
+
+        <div id="plataformasFieldWrap">
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Plataformas</label>
+          <input id="fieldPlataformas" type="text" placeholder="BI / PLADICOP / INFOBRAS" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
         </div>
 
         <div>
@@ -1708,8 +1880,8 @@
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Acción inmediata PMO *</label>
-          <textarea id="invAccion" required rows="2" placeholder="Ej. Aprobar expediente técnico y registrar en el Banco de Inversiones" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none"></textarea>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Acción inmediata PMO <span class="text-slate-400 font-normal">(opcional: se reemplaza automáticamente por el último hito registrado)</span></label>
+          <textarea id="invAccion" rows="2" placeholder="Referencia inicial si la inversión aún no tiene hitos registrados" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none"></textarea>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
@@ -1827,11 +1999,65 @@
 
         <div id="profileError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-3 py-2 text-xs font-semibold"></div>
 
+        <div class="rounded-xl bg-unac-goldLight/60 border border-unac-gold/40 p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-unac-dark">Caja de Pedidos, Consultas y Sugerencias</div>
+            <div class="text-[10px] text-slate-600">Envía consultas, dudas, quejas o sugerencias a la administración UEI.</div>
+          </div>
+          <button type="button" id="btnProfileOpenSugerencias" class="px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition inline-flex items-center gap-1.5 shrink-0">
+            <i data-lucide="message-square-plus" class="w-3.5 h-3.5 text-unac-gold"></i>
+            <span>Abrir Buzón</span>
+          </button>
+        </div>
+
         <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
           <button type="button" id="btnCancelProfileModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Cancelar</button>
           <button type="submit" id="btnSaveProfile" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold inline-flex items-center gap-1.5 transition">
             <i data-lucide="save" class="w-3.5 h-3.5 text-unac-gold"></i>
             <span>Guardar cambios</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: RESPONDER PEDIDO / SUGERENCIA (SOLO ADMINISTRADOR)             -->
+  <!-- ===================================================================== -->
+  <div id="sugReplyModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
+        <div>
+          <h3 class="text-base font-bold flex items-center gap-2">
+            <i data-lucide="reply" class="w-4 h-4 text-unac-gold"></i>
+            Responder Pedido / Sugerencia
+          </h3>
+          <p class="text-[11px] text-blue-100">Actualiza el estado y registra la respuesta oficial de la UEI.</p>
+        </div>
+        <button id="btnCloseSugReplyModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="sugReplyForm" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm custom-scroll">
+        <input type="hidden" id="sugReplyId" />
+        <div id="sugReplySummary" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1"></div>
+        <div>
+          <label for="sugReplyEstado" class="block text-[11px] font-semibold text-slate-600 mb-1">Estado *</label>
+          <select id="sugReplyEstado" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
+            <option value="Pendiente">Pendiente</option>
+            <option value="En revisión">En revisión</option>
+            <option value="Atendido">Atendido</option>
+          </select>
+        </div>
+        <div>
+          <label for="sugReplyText" class="block text-[11px] font-semibold text-slate-600 mb-1">Respuesta de la administración UEI</label>
+          <textarea id="sugReplyText" rows="4" placeholder="Escribe la respuesta o seguimiento para el usuario..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="btnCancelSugReplyModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Cancelar</button>
+          <button type="submit" id="btnSaveSugReply" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="save" class="w-3.5 h-3.5 text-unac-gold"></i>
+            <span>Guardar respuesta</span>
           </button>
         </div>
       </form>
@@ -1879,6 +2105,7 @@
     let hitos = [];
     let valorizaciones = [];
     let compras = [];
+    let sugerencias = [];
     let hasCachedData = false;
     let sheetsReady = false;
     let cloudSyncedOk = false;
@@ -1886,6 +2113,10 @@
     let currentTabName = "dashboard";
     let activeAlertFilter = "URGENT";
     let activeCarteraTipo = "ALL";
+    const CARTERA_VIEW_KEY = "pmo_uei_cartera_view_v1";
+    let activeCarteraView = (function () {
+      try { return localStorage.getItem(CARTERA_VIEW_KEY) === "LIST" ? "LIST" : "GRID"; } catch (_e) { return "GRID"; }
+    })();
     let donutChart = null;
     let barChart = null;
 
@@ -1945,6 +2176,7 @@
           hitos,
           valorizaciones,
           compras,
+          sugerencias,
           cachedAt: Date.now()
         });
         localStorage.setItem(DATA_CACHE_KEY, snapshot);
@@ -1961,6 +2193,7 @@
         hitos = Array.isArray(parsed.hitos) ? parsed.hitos : [];
         valorizaciones = Array.isArray(parsed.valorizaciones) ? parsed.valorizaciones : [];
         compras = Array.isArray(parsed.compras) ? parsed.compras : [];
+        sugerencias = Array.isArray(parsed.sugerencias) ? parsed.sugerencias : [];
         hasCachedData = true;
         return true;
       } catch (_e) {
@@ -2123,7 +2356,11 @@
         hitos = rawHitos
           .filter(h => h && String(h.cui || "").trim() !== "" && String(h.hito || "").trim() !== "")
           .filter(h => String(h.updatedBy || "").trim() !== "UEI (Carga inicial)")
-          .map(h => ({ ...h, cui: String(h.cui).trim() }));
+          .map(h => ({
+            ...h,
+            cui: String(h.cui).trim(),
+            assignedUser: String(h.assignedUser || "").trim().toUpperCase()
+          }));
 
         valorizaciones = Array.isArray(data.valorizaciones)
           ? data.valorizaciones
@@ -2136,6 +2373,11 @@
               .filter(c => c && String(c.cui || "").trim() !== "")
               .map(c => ({ ...c, cui: String(c.cui).trim() }))
           : [];
+
+        // Solo sobrescribir sugerencias si la API remota incluye el arreglo (compatible con versiones previas de Code.gs)
+        if (Array.isArray(data.sugerencias)) {
+          sugerencias = normalizeSugerenciasList(data.sugerencias);
+        }
 
         saveDataCache();
         sheetsReady = true;
@@ -2171,6 +2413,38 @@
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (submitTxt) submitTxt.textContent = "Ingresar al Tablero UEI";
+      }
+    }
+
+    function normalizeSugerenciasList(list) {
+      if (!Array.isArray(list)) return [];
+      return list
+        .filter(s => s && String(s.asunto || s.mensaje || "").trim() !== "")
+        .map(s => ({
+          id: String(s.id || ("sug-" + Math.random().toString(36).slice(2, 8))),
+          fecha: String(s.fecha || ""),
+          usuario: String(s.usuario || "").trim().toUpperCase(),
+          rol: String(s.rol || "USUARIO").trim().toUpperCase(),
+          email: String(s.email || "").trim().toLowerCase(),
+          tipo: String(s.tipo || "Consulta").trim(),
+          cui: String(s.cui || "").trim(),
+          asunto: String(s.asunto || "").trim(),
+          mensaje: String(s.mensaje || "").trim(),
+          estado: String(s.estado || "Pendiente").trim(),
+          respuesta: String(s.respuesta || "").trim(),
+          respondidoPor: String(s.respondidoPor || "").trim(),
+          respondidoAt: String(s.respondidoAt || "").trim()
+        }));
+    }
+
+    async function fetchLatestSugerenciasFromCloud() {
+      try {
+        const res = await fetch(`${SHEETS_API_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return Array.isArray(data.sugerencias) ? normalizeSugerenciasList(data.sugerencias) : null;
+      } catch (_e) {
+        return null;
       }
     }
 
@@ -2224,6 +2498,7 @@
     function saveHitos() { saveDataCache(); return syncToSheets("hitos", hitos); }
     function saveValorizaciones() { saveDataCache(); return syncToSheets("valorizaciones", valorizaciones); }
     function saveCompras() { saveDataCache(); return syncToSheets("compras", compras); }
+    function saveSugerencias() { saveDataCache(); return syncToSheets("sugerencias", sugerencias); }
 
     el("btnRefreshSheets").addEventListener("click", () => loadFromSheets(true));
 
@@ -2370,7 +2645,14 @@
     }
 
     function canEditHito(hito) {
-      return canEditCui(hito.cui);
+      if (!currentUser || !hito) return false;
+      if (canEditCui(hito.cui)) return true;
+      if (currentUser.role === "USUARIO") {
+        const assigned = String(hito.assignedUser || "").trim().toUpperCase();
+        const me = String(currentUser.username || "").trim().toUpperCase();
+        if (assigned && assigned === me) return true;
+      }
+      return false;
     }
 
     function isVisitorUser() {
@@ -2497,8 +2779,8 @@
             ? "REVISOR · Solo lectura"
             : formatUserScopeLabel(currentUser.cuis);
 
-      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización, Mi Perfil ni Exportar Excel)
-      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "navProfileBtn", "btnSidebarProfile", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
+      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización, Mi Perfil, Buzón ni Exportar Excel)
+      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "navProfileBtn", "navSugerenciasBtn", "btnSidebarProfile", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
         if (el(id)) el(id).classList.toggle("hidden", isVisitor);
       });
       document.querySelectorAll(".kpi-jump-hint").forEach(node => {
@@ -2563,6 +2845,10 @@
       usuarios: {
         title: "Administración de Usuarios y Accesos",
         subtitle: "Gestión de operadores, contraseñas y asignación de códigos CUI"
+      },
+      sugerencias: {
+        title: "Buzón de Pedidos, Consultas y Sugerencias",
+        subtitle: "Envía consultas, dudas, quejas o pedidos a la administración UEI y haz seguimiento a las respuestas"
       }
     };
 
@@ -2588,13 +2874,14 @@
         btn.classList.toggle("text-blue-100", !active);
       });
 
-      ["dashboard", "cartera", "tablero", "guia", "usuarios"].forEach(t => {
+      ["dashboard", "cartera", "tablero", "guia", "usuarios", "sugerencias"].forEach(t => {
         el(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
 
       const meta = TAB_META[tabName] || TAB_META.dashboard;
       el("pageHeaderTitle").textContent = meta.title;
       el("pageHeaderSubtitle").textContent = meta.subtitle;
+      if (tabName === "sugerencias") renderSugerencias();
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -2722,6 +3009,26 @@
       });
     });
 
+    // Selector vista Tarjetas / Lista en Cartera
+    function applyCarteraViewToggleUI() {
+      document.querySelectorAll(".cartera-view-btn").forEach(b => {
+        const active = b.dataset.carteraView === activeCarteraView;
+        b.className = active
+          ? "cartera-view-btn px-2.5 py-1 rounded-lg font-bold bg-white text-unac-dark shadow-sm inline-flex items-center gap-1 transition"
+          : "cartera-view-btn px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-unac-dark inline-flex items-center gap-1 transition";
+      });
+    }
+
+    document.querySelectorAll(".cartera-view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCarteraView = btn.dataset.carteraView === "LIST" ? "LIST" : "GRID";
+        try { localStorage.setItem(CARTERA_VIEW_KEY, activeCarteraView); } catch (_e) {}
+        applyCarteraViewToggleUI();
+        renderCartera();
+        lucide.createIcons();
+      });
+    });
+
     // =========================================================================
     // IMPRIMIR VISTA ABIERTA (COMPATIBLE CON GOOGLE SITES / IFRAMES / APPS SCRIPT)
     // =========================================================================
@@ -2765,7 +3072,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Imprimir · ${escapeHtml(tabTitle)}</title>
   <script src="https://cdn.tailwindcss.com"><\/script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2892,6 +3199,106 @@
 
       const validFilterValues = ["ALL", GENERAL_TRAMITE_CUI, ...inversiones.map(x => String(x.cui))];
       filterCui.value = validFilterValues.includes(String(prevFilter)) ? prevFilter : "ALL";
+
+      const sugCui = el("sugCui");
+      if (sugCui) {
+        const prevSugCui = sugCui.value || "";
+        sugCui.innerHTML =
+          `<option value="">General / Sin CUI específico</option>` +
+          inversiones.map(inv => `<option value="${escapeHtml(inv.cui)}">CUI ${escapeHtml(inv.cui)} – ${escapeHtml(inv.nombre)}</option>`).join("");
+        const validSugValues = ["", ...inversiones.map(x => String(x.cui))];
+        sugCui.value = validSugValues.includes(String(prevSugCui)) ? prevSugCui : "";
+      }
+    }
+
+    function populateAssignedUserSelectors() {
+      const userList = Array.isArray(users) ? users : [];
+      const uniqueNames = [];
+      userList.forEach(u => {
+        const name = String(u && u.username || "").trim().toUpperCase();
+        if (name && !uniqueNames.some(x => x.username === name)) {
+          uniqueNames.push({ username: name, role: String(u.role || "USUARIO").trim().toUpperCase() });
+        }
+      });
+
+      const filterEl = el("filterAssignedUser");
+      if (filterEl) {
+        const prevFilter = filterEl.value || "ALL";
+        let html = `<option value="ALL">Todos los usuarios</option>`;
+        if (currentUser && !isVisitorUser()) {
+          html += `<option value="__MINE__">Mis hitos asignados</option>`;
+        }
+        html += `<option value="__NONE__">Sin asignar</option>`;
+        html += uniqueNames.map(u => `<option value="${escapeHtml(u.username)}">${escapeHtml(u.username)} (${escapeHtml(u.role)})</option>`).join("");
+        filterEl.innerHTML = html;
+        const valid = Array.from(filterEl.options).map(o => o.value);
+        filterEl.value = valid.includes(prevFilter) ? prevFilter : "ALL";
+      }
+
+      const fieldEl = el("fieldAssignedUser");
+      if (fieldEl) {
+        const prevField = fieldEl.value || "";
+        fieldEl.innerHTML =
+          `<option value="">Sin asignar</option>` +
+          uniqueNames.map(u => `<option value="${escapeHtml(u.username)}">${escapeHtml(u.username)} (${escapeHtml(u.role)})</option>`).join("");
+        const validField = Array.from(fieldEl.options).map(o => o.value);
+        fieldEl.value = validField.includes(prevField) ? prevField : "";
+      }
+    }
+
+    function getHitoRecencyTimestamp(h) {
+      if (!h) return 0;
+      const upd = h.updatedAt ? Date.parse(h.updatedAt) : NaN;
+      if (!isNaN(upd)) return upd;
+      const idMatch = String(h.id || "").match(/^h-(\d+)/);
+      if (idMatch) {
+        const num = Number(idMatch[1]);
+        if (!isNaN(num) && num > 0) return num;
+      }
+      const fDate = Date.parse(h.fechaInicio || h.fechaLimite || "");
+      return isNaN(fDate) ? 0 : fDate;
+    }
+
+    function getLatestHitoForCui(cui) {
+      const target = String(cui || "").trim();
+      const matching = hitos.filter(h => String(h.cui || "").trim() === target);
+      if (!matching.length) return null;
+      let latest = matching[0];
+      let latestTs = getHitoRecencyTimestamp(latest);
+      for (let i = 1; i < matching.length; i++) {
+        const ts = getHitoRecencyTimestamp(matching[i]);
+        if (ts >= latestTs) {
+          latest = matching[i];
+          latestTs = ts;
+        }
+      }
+      return latest;
+    }
+
+    function getInversionImmediateAction(inv) {
+      const latest = getLatestHitoForCui(inv.cui);
+      if (latest) {
+        return {
+          text: String(latest.hito || "").trim() || "Hito registrado",
+          accion: String(latest.accion || "").trim(),
+          estado: String(latest.estado || "").trim(),
+          semaforo: latest._semaforo || calcSemaforo(latest.estado, latest.fechaLimite),
+          fecha: latest.updatedAt || latest.fechaLimite || latest.fechaInicio || "",
+          assignedUser: String(latest.assignedUser || "").trim().toUpperCase(),
+          isFromHito: true,
+          hito: latest
+        };
+      }
+      return {
+        text: String(inv.accionPMO || "").trim() || "Sin hitos registrados aún",
+        accion: "",
+        estado: String(inv.estadoOperativo || "").trim(),
+        semaforo: "",
+        fecha: "",
+        assignedUser: "",
+        isFromHito: false,
+        hito: null
+      };
     }
 
     function getAllowedInversionesForUser() {
@@ -2948,6 +3355,8 @@
       const frente = el("filterFrente").value;
       const estado = el("filterEstado").value;
       const sem = el("filterSemaforo").value;
+      const assignedFilter = el("filterAssignedUser") ? el("filterAssignedUser").value : "ALL";
+      const myUsername = currentUser ? String(currentUser.username || "").trim().toUpperCase() : "";
 
       return hitos.filter(h => {
         if (activeHitoTipoFilter === "TRAMITE" && !h._isTramite) return false;
@@ -2956,10 +3365,14 @@
         if (frente !== "ALL" && h.frente !== frente) return false;
         if (estado !== "ALL" && h.estado !== estado) return false;
         if (sem !== "ALL" && h._semaforo !== sem) return false;
+        const hAssigned = String(h.assignedUser || "").trim().toUpperCase();
+        if (assignedFilter === "__MINE__" && hAssigned !== myUsername) return false;
+        if (assignedFilter === "__NONE__" && hAssigned !== "") return false;
+        if (assignedFilter !== "ALL" && assignedFilter !== "__MINE__" && assignedFilter !== "__NONE__" && hAssigned !== assignedFilter) return false;
         if (q) {
           const hay = [
             h.cui, getInvName(h.cui), h.hito, h.frente, h.estado,
-            h.responsable, h.sustento, h.accion, h.plataformas,
+            h.responsable, h.assignedUser || "", h.sustento, h.accion, h.plataformas,
             h.tipoDoc || "", h.nroDoc || "", h.oficinaDestino || ""
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
@@ -3046,6 +3459,10 @@
                   : ``
                 }
                 <span><strong class="text-slate-700">Próxima acción:</strong> ${escapeHtml(h.accion || "Por definir")}</span>
+                ${h.assignedUser
+                  ? `<span class="px-2 py-0.5 rounded-md bg-blue-50 text-unac-mid border border-blue-200 text-[10px] font-bold">Asignado: ${escapeHtml(h.assignedUser)}</span>`
+                  : ``
+                }
                 <span class="text-slate-400">Límite: <strong class="text-slate-700">${formatDatePE(h.fechaLimite)}</strong> · Resp.: ${escapeHtml(h.responsable || h.frente)}</span>
               </div>
             </div>
@@ -3096,6 +3513,89 @@
       } else {
         urgentBadge.classList.add("hidden");
       }
+
+      const sugBadge = el("navBadgeSugerencias");
+      if (sugBadge) {
+        if (currentUser && currentUser.role === "ADMINISTRADOR") {
+          const pendCount = sugerencias.filter(s => String(s.estado || "Pendiente") === "Pendiente").length;
+          if (pendCount > 0) {
+            sugBadge.textContent = pendCount;
+            sugBadge.classList.remove("hidden");
+          } else {
+            sugBadge.classList.add("hidden");
+          }
+        } else {
+          sugBadge.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderDashboardInvSummary() {
+      const container = el("dashboardInvSummaryList");
+      if (!container) return;
+      if (!inversiones.length) {
+        container.innerHTML = `<div class="py-8 px-4 text-center text-xs text-slate-400">Aún no hay inversiones registradas en la cartera.</div>`;
+        return;
+      }
+
+      container.innerHTML = inversiones.map(inv => {
+        const list = hitos.filter(h => String(h.cui).trim() === String(inv.cui).trim());
+        const rojo = list.filter(h => h._semaforo === "ROJO").length;
+        const ambar = list.filter(h => h._semaforo === "ÁMBAR").length;
+        const estGral = rojo > 0 ? "ROJO" : ambar > 0 ? "ÁMBAR" : "VERDE";
+        const semCls = estGral === "ROJO"
+          ? "bg-red-100 text-red-700 border-red-200"
+          : estGral === "ÁMBAR"
+            ? "bg-amber-100 text-amber-800 border-amber-200"
+            : "bg-emerald-100 text-emerald-700 border-emerald-200";
+        const avInfo = getAvanceRealInversion(inv);
+        const imm = getInversionImmediateAction(inv);
+        const immBadge = imm.isFromHito
+          ? `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-unac-dark text-[9px] font-bold">Último hito</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-semibold">Inicial</span>`;
+
+        return `
+          <div class="p-3.5 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 hover:bg-slate-50/90 transition">
+            <div class="min-w-0 lg:w-[38%] space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full border text-[9px] font-extrabold ${semCls}">${estGral}</span>
+                <span class="text-[11px] font-extrabold text-unac-mid">CUI ${escapeHtml(inv.cui)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${getInvTipo(inv) === "OBRA" ? "bg-blue-100 text-unac-dark" : "bg-purple-100 text-purple-800"}">${getInvTipo(inv)}</span>
+              </div>
+              <div class="text-xs font-bold text-unac-dark leading-snug break-words">${escapeHtml(inv.nombre)}</div>
+              <div class="flex items-center gap-2 text-[10px] text-slate-500">
+                <div class="w-20 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-unac-mid rounded-full" style="width:${avInfo.pct}%"></div>
+                </div>
+                <span class="font-bold text-unac-dark">${avInfo.pct.toFixed(1)}%</span>
+                <span>· ${escapeHtml(inv.estadoOperativo || "—")}</span>
+              </div>
+            </div>
+
+            <div class="min-w-0 flex-1 rounded-xl bg-unac-goldLight/50 border border-unac-gold/30 p-2.5 text-[11px] leading-snug space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <strong class="text-unac-dark">Acción inmediata PMO:</strong>
+                ${immBadge}
+                ${imm.estado && imm.isFromHito ? `<span class="text-[9.5px] font-semibold text-slate-500">· ${escapeHtml(imm.estado)}</span>` : ``}
+                ${imm.assignedUser ? `<span class="text-[9.5px] font-bold text-unac-mid">· @${escapeHtml(imm.assignedUser)}</span>` : ``}
+              </div>
+              <div class="font-semibold text-slate-800 break-words">${escapeHtml(imm.text)}</div>
+              ${imm.accion ? `<div class="text-[10.5px] text-slate-600 break-words"><strong>Próx. acción:</strong> ${escapeHtml(imm.accion)}</div>` : ``}
+            </div>
+
+            ${isVisitorUser()
+              ? ``
+              : `<button type="button" data-dash-goto="${escapeHtml(inv.cui)}" class="btn-dash-inv-goto px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-unac-dark text-[11px] font-bold transition shrink-0 self-start lg:self-center no-print">
+                  Ver hitos →
+                </button>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".btn-dash-inv-goto").forEach(btn => {
+        btn.addEventListener("click", () => jumpToHitosWithFilter({ cui: btn.dataset.dashGoto }));
+      });
     }
 
     function renderDashboard() {
@@ -3120,6 +3620,7 @@
       el("kpiCarteraAvg").textContent = `Avance prom.: ${avgCartera.toFixed(1)}%`;
 
       renderAlertsPanel();
+      renderDashboardInvSummary();
 
       // Gráfico Donut interactivo (clic filtra por Semáforo)
       const isDark = isDarkMode();
@@ -3206,19 +3707,27 @@
     }
 
     function renderCartera() {
+      applyCarteraViewToggleUI();
       const visibleInvs = activeCarteraTipo === "ALL"
         ? inversiones
         : inversiones.filter(inv => getInvTipo(inv) === activeCarteraTipo);
 
       el("carteraCountLabel").textContent = visibleInvs.length;
       const grid = el("carteraGrid");
+      const listWrap = el("carteraListWrap");
+      const isList = activeCarteraView === "LIST";
+
+      grid.classList.toggle("hidden", isList);
+      if (listWrap) listWrap.classList.toggle("hidden", !isList);
 
       if (!visibleInvs.length) {
-        grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-slate-400">No hay inversiones registradas en esta categoría.</div>`;
+        const emptyHtml = `<div class="col-span-full py-10 text-center text-xs text-slate-400">No hay inversiones registradas en esta categoría.</div>`;
+        grid.innerHTML = emptyHtml;
+        if (listWrap) listWrap.innerHTML = emptyHtml;
         return;
       }
 
-      grid.innerHTML = visibleInvs.map(inv => {
+      const itemsData = visibleInvs.map(inv => {
         const list = hitos.filter(h => String(h.cui).trim() === String(inv.cui).trim());
         const rojo = list.filter(h => h._semaforo === "ROJO").length;
         const ambar = list.filter(h => h._semaforo === "ÁMBAR").length;
@@ -3229,214 +3738,376 @@
           : estGral === "ÁMBAR"
             ? "bg-amber-100 text-amber-800 border-amber-200"
             : "bg-emerald-100 text-emerald-700 border-emerald-200";
-
         const avInfo = getAvanceRealInversion(inv);
         const avBadgeCls = avInfo.count > 0
           ? "bg-emerald-50 text-emerald-700 border-emerald-200"
           : "bg-slate-100 text-slate-500 border-slate-200";
         const editable = canEditCui(inv.cui);
+        const imm = getInversionImmediateAction(inv);
+        return { inv, list, rojo, ambar, verde, estGral, badgeCls, avInfo, avBadgeCls, editable, imm };
+      });
 
-        return `
-          <div class="border border-slate-200 rounded-2xl p-4 bg-white flex flex-col justify-between gap-3.5 hover:border-unac-mid/50 hover:shadow-md transition">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-unac-mid">CUI ${escapeHtml(inv.cui)}</span>
-                  <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${getInvTipo(inv) === 'OBRA' ? 'bg-blue-100 text-unac-dark' : 'bg-purple-100 text-purple-800'}">${getInvTipo(inv)}</span>
+      const bindCarteraEvents = (scopeEl) => {
+        if (!scopeEl) return;
+        scopeEl.querySelectorAll(".btn-goto").forEach(btn => {
+          btn.addEventListener("click", () => jumpToHitosWithFilter({ cui: btn.dataset.goto }));
+        });
+        scopeEl.querySelectorAll(".btn-cui-sem").forEach(btn => {
+          btn.addEventListener("click", () => jumpToHitosWithFilter({
+            cui: btn.dataset.cuiJump,
+            semaforo: btn.dataset.semJump
+          }));
+        });
+        scopeEl.querySelectorAll(".btn-open-val").forEach(btn => {
+          btn.addEventListener("click", () => openValModal(btn.dataset.val));
+        });
+        scopeEl.querySelectorAll(".btn-open-compras").forEach(btn => {
+          btn.addEventListener("click", () => openComprasModal(btn.dataset.compras));
+        });
+        scopeEl.querySelectorAll(".btn-edit-inv").forEach(btn => {
+          btn.addEventListener("click", () => openEditInvModal(btn.dataset.editInv));
+        });
+      };
+
+      if (!isList) {
+        grid.innerHTML = itemsData.map(({ inv, list, rojo, ambar, verde, estGral, badgeCls, avInfo, avBadgeCls, editable, imm }) => {
+          const immTag = imm.isFromHito
+            ? `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-unac-dark text-[9px] font-bold">Último hito</span>`
+            : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-semibold">Referencial</span>`;
+          return `
+            <div class="border border-slate-200 rounded-2xl p-4 bg-white flex flex-col justify-between gap-3.5 hover:border-unac-mid/50 hover:shadow-md transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-unac-mid">CUI ${escapeHtml(inv.cui)}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${getInvTipo(inv) === 'OBRA' ? 'bg-blue-100 text-unac-dark' : 'bg-purple-100 text-purple-800'}">${getInvTipo(inv)}</span>
+                  </div>
+                  <h3 class="text-sm font-bold text-unac-dark mt-1 leading-snug break-words">${escapeHtml(inv.nombre)}</h3>
+                  <span class="inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
+                    ${escapeHtml(inv.estadoOperativo)}
+                  </span>
                 </div>
-                <h3 class="text-sm font-bold text-unac-dark mt-1 leading-snug">${escapeHtml(inv.nombre)}</h3>
-                <span class="inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
-                  ${escapeHtml(inv.estadoOperativo)}
-                </span>
+                <span class="px-2.5 py-1 rounded-full border text-[10px] font-bold shrink-0 ${badgeCls}">${estGral}</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full border text-[10px] font-bold shrink-0 ${badgeCls}">${estGral}</span>
-            </div>
 
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <div class="flex items-center justify-between text-xs mb-1.5 gap-2">
-                <span class="text-slate-600 font-medium flex items-center gap-1.5">
-                  Avance físico
-                  <span class="px-1.5 py-0.5 rounded border text-[9px] font-semibold ${avBadgeCls}">${escapeHtml(avInfo.source)}</span>
-                </span>
-                <span class="font-extrabold text-unac-dark">${avInfo.pct.toFixed(2)}%</span>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <div class="flex items-center justify-between text-xs mb-1.5 gap-2">
+                  <span class="text-slate-600 font-medium flex items-center gap-1.5">
+                    Avance físico
+                    <span class="px-1.5 py-0.5 rounded border text-[9px] font-semibold ${avBadgeCls}">${escapeHtml(avInfo.source)}</span>
+                  </span>
+                  <span class="font-extrabold text-unac-dark">${avInfo.pct.toFixed(2)}%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-unac-mid rounded-full transition-all" style="width:${avInfo.pct}%"></div>
+                </div>
               </div>
-              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full bg-unac-mid rounded-full transition-all" style="width:${avInfo.pct}%"></div>
+
+              <div class="text-[11px] text-slate-700 bg-unac-goldLight/50 border border-unac-gold/30 rounded-xl p-3 leading-snug space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <strong class="text-unac-dark">Acción inmediata PMO:</strong>
+                  ${immTag}
+                  ${imm.assignedUser ? `<span class="text-[9.5px] font-bold text-unac-mid">@${escapeHtml(imm.assignedUser)}</span>` : ``}
+                </div>
+                <div class="font-semibold break-words">${escapeHtml(imm.text)}</div>
+                ${imm.accion ? `<div class="text-[10.5px] text-slate-600 break-words"><strong>Próx. acción:</strong> ${escapeHtml(imm.accion)}</div>` : ``}
+              </div>
+
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="ALL" class="btn-cui-sem bg-slate-50 hover:bg-slate-100 rounded-xl p-2 border border-slate-200 transition">
+                  <div class="text-base font-extrabold text-unac-dark">${list.length}</div>
+                  <div class="text-[10px] text-slate-500 font-medium">Hitos</div>
+                </button>
+                <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="ROJO" class="btn-cui-sem bg-red-50 hover:bg-red-100 rounded-xl p-2 border border-red-200 transition">
+                  <div class="text-base font-extrabold text-red-600">${rojo}</div>
+                  <div class="text-[10px] text-red-700 font-medium">Rojo</div>
+                </button>
+                <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="ÁMBAR" class="btn-cui-sem bg-amber-50 hover:bg-amber-100 rounded-xl p-2 border border-amber-200 transition">
+                  <div class="text-base font-extrabold text-amber-600">${ambar}</div>
+                  <div class="text-[10px] text-amber-700 font-medium">Ámbar</div>
+                </button>
+                <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="VERDE" class="btn-cui-sem bg-emerald-50 hover:bg-emerald-100 rounded-xl p-2 border border-emerald-200 transition">
+                  <div class="text-base font-extrabold text-emerald-600">${verde}</div>
+                  <div class="text-[10px] text-emerald-700 font-medium">Verde</div>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 no-print">
+                <div class="flex items-center gap-1.5">
+                  ${getInvTipo(inv) === "EQUIPAMIENTO"
+                    ? `<button data-compras="${escapeHtml(inv.cui)}" class="btn-open-compras px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-unac-gold"></i>
+                        Compras (${avInfo.count})
+                      </button>`
+                    : `<button data-val="${escapeHtml(inv.cui)}" class="btn-open-val px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-unac-gold"></i>
+                        Valorizaciones (${avInfo.count})
+                      </button>`
+                  }
+                  ${editable
+                    ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-unac-dark text-[11px] font-bold transition flex items-center gap-1">
+                        <i data-lucide="pencil" class="w-3 h-3"></i>
+                        Editar
+                      </button>`
+                    : ``
+                  }
+                </div>
+                <button data-goto="${escapeHtml(inv.cui)}" class="btn-goto text-xs font-bold text-unac-mid hover:text-unac-dark transition">
+                  Ver hitos →
+                </button>
               </div>
             </div>
-
-            <div class="text-[11px] text-slate-600 bg-unac-goldLight/50 border border-unac-gold/30 rounded-xl p-3 leading-snug">
-              <strong class="text-unac-dark block mb-0.5">Acción inmediata PMO:</strong>
-              ${escapeHtml(inv.accionPMO)}
-            </div>
-
-            <!-- Contadores clicables para ir directo a los hitos de ese CUI -->
-            <div class="grid grid-cols-4 gap-2 text-center">
-              <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="ALL" class="btn-cui-sem bg-slate-50 hover:bg-slate-100 rounded-xl p-2 border border-slate-200 transition">
-                <div class="text-base font-extrabold text-unac-dark">${list.length}</div>
-                <div class="text-[10px] text-slate-500 font-medium">Hitos</div>
-              </button>
-              <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="ROJO" class="btn-cui-sem bg-red-50 hover:bg-red-100 rounded-xl p-2 border border-red-200 transition">
-                <div class="text-base font-extrabold text-red-600">${rojo}</div>
-                <div class="text-[10px] text-red-700 font-medium">Rojo</div>
-              </button>
-              <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="ÁMBAR" class="btn-cui-sem bg-amber-50 hover:bg-amber-100 rounded-xl p-2 border border-amber-200 transition">
-                <div class="text-base font-extrabold text-amber-600">${ambar}</div>
-                <div class="text-[10px] text-amber-700 font-medium">Ámbar</div>
-              </button>
-              <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="VERDE" class="btn-cui-sem bg-emerald-50 hover:bg-emerald-100 rounded-xl p-2 border border-emerald-200 transition">
-                <div class="text-base font-extrabold text-emerald-600">${verde}</div>
-                <div class="text-[10px] text-emerald-700 font-medium">Verde</div>
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 no-print">
-              <div class="flex items-center gap-1.5">
+          `;
+        }).join("");
+        bindCarteraEvents(grid);
+      } else if (listWrap) {
+        const tableRows = itemsData.map(({ inv, list, rojo, ambar, verde, estGral, badgeCls, avInfo, editable, imm }) => `
+          <tr class="hover:bg-blue-50/40 transition align-top">
+            <td class="py-3 px-2.5 break-words space-y-1">
+              <div class="font-extrabold text-unac-mid">CUI ${escapeHtml(inv.cui)}</div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${getInvTipo(inv) === "OBRA" ? "bg-blue-100 text-unac-dark" : "bg-purple-100 text-purple-800"}">${getInvTipo(inv)}</span>
+                <span class="px-1.5 py-0.5 rounded-full border text-[9px] font-bold ${badgeCls}">${estGral}</span>
+              </div>
+            </td>
+            <td class="py-3 px-2.5 break-words space-y-1">
+              <div class="font-bold text-unac-dark leading-snug">${escapeHtml(inv.nombre)}</div>
+              <span class="inline-block text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(inv.estadoOperativo || "—")}</span>
+            </td>
+            <td class="py-3 px-2.5">
+              <div class="font-extrabold text-unac-dark">${avInfo.pct.toFixed(1)}%</div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+                <div class="h-full bg-unac-mid rounded-full" style="width:${avInfo.pct}%"></div>
+              </div>
+              <div class="text-[9.5px] text-slate-400 mt-1">${escapeHtml(avInfo.source)}</div>
+            </td>
+            <td class="py-3 px-2.5 break-words space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="px-1.5 py-0.5 rounded ${imm.isFromHito ? "bg-blue-100 text-unac-dark" : "bg-slate-100 text-slate-500"} text-[9px] font-bold">${imm.isFromHito ? "Último hito" : "Inicial"}</span>
+                ${imm.assignedUser ? `<span class="text-[9px] font-bold text-unac-mid">@${escapeHtml(imm.assignedUser)}</span>` : ``}
+              </div>
+              <div class="font-semibold text-slate-800 leading-snug">${escapeHtml(imm.text)}</div>
+              ${imm.accion ? `<div class="text-[10px] text-slate-500 leading-snug">${escapeHtml(imm.accion)}</div>` : ``}
+            </td>
+            <td class="py-3 px-2.5">
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="ROJO" class="btn-cui-sem px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold">R:${rojo}</button>
+                <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="ÁMBAR" class="btn-cui-sem px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">A:${ambar}</button>
+                <button type="button" data-cui-jump="${escapeHtml(inv.cui)}" data-sem-jump="VERDE" class="btn-cui-sem px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">V:${verde}</button>
+              </div>
+              <div class="text-[9.5px] text-slate-400 mt-1">Total: ${list.length}</div>
+            </td>
+            <td class="py-3 px-2 text-center no-print">
+              <div class="flex flex-col gap-1 items-center">
                 ${getInvTipo(inv) === "EQUIPAMIENTO"
-                  ? `<button data-compras="${escapeHtml(inv.cui)}" class="btn-open-compras px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition flex items-center gap-1.5">
-                      <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-unac-gold"></i>
-                      Compras (${avInfo.count})
-                    </button>`
-                  : `<button data-val="${escapeHtml(inv.cui)}" class="btn-open-val px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition flex items-center gap-1.5">
-                      <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-unac-gold"></i>
-                      Valorizaciones (${avInfo.count})
-                    </button>`
+                  ? `<button data-compras="${escapeHtml(inv.cui)}" class="btn-open-compras w-full px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Compras (${avInfo.count})</button>`
+                  : `<button data-val="${escapeHtml(inv.cui)}" class="btn-open-val w-full px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Val. (${avInfo.count})</button>`
                 }
-                ${editable
-                  ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-unac-dark text-[11px] font-bold transition flex items-center gap-1">
-                      <i data-lucide="pencil" class="w-3 h-3"></i>
-                      Editar
-                    </button>`
-                  : ``
-                }
+                <div class="flex items-center gap-1 w-full justify-center">
+                  ${editable ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-unac-dark text-[10px] font-bold">Editar</button>` : ``}
+                  <button data-goto="${escapeHtml(inv.cui)}" class="btn-goto px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-unac-mid text-[10px] font-bold">Hitos</button>
+                </div>
               </div>
-              <button data-goto="${escapeHtml(inv.cui)}" class="btn-goto text-xs font-bold text-unac-mid hover:text-unac-dark transition">
-                Ver hitos →
-              </button>
+            </td>
+          </tr>
+        `).join("");
+
+        const mobileCards = itemsData.map(({ inv, rojo, ambar, verde, estGral, badgeCls, avInfo, editable, imm }) => `
+          <div class="border border-slate-200 rounded-2xl p-3 bg-white space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-extrabold text-unac-mid">CUI ${escapeHtml(inv.cui)}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${getInvTipo(inv) === "OBRA" ? "bg-blue-100 text-unac-dark" : "bg-purple-100 text-purple-800"}">${getInvTipo(inv)}</span>
+                </div>
+                <div class="text-xs font-bold text-unac-dark leading-snug mt-0.5 break-words">${escapeHtml(inv.nombre)}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold shrink-0 ${badgeCls}">${estGral}</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-unac-mid rounded-full" style="width:${avInfo.pct}%"></div>
+              </div>
+              <span class="font-extrabold text-unac-dark shrink-0">${avInfo.pct.toFixed(1)}%</span>
+            </div>
+            <div class="text-[11px] bg-unac-goldLight/50 border border-unac-gold/30 rounded-xl p-2 break-words">
+              <strong class="text-unac-dark">Último hito:</strong> ${escapeHtml(imm.text)}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100 no-print">
+              <div class="flex items-center gap-1 text-[10px] font-bold">
+                <span class="px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">R:${rojo}</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">A:${ambar}</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">V:${verde}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${editable ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2.5 py-1 rounded-lg bg-slate-100 text-unac-dark text-[10px] font-bold">Editar</button>` : ``}
+                <button data-goto="${escapeHtml(inv.cui)}" class="btn-goto px-2.5 py-1 rounded-lg bg-unac-dark text-white text-[10px] font-bold">Ver hitos →</button>
+              </div>
             </div>
           </div>
-        `;
-      }).join("");
+        `).join("");
 
-      grid.querySelectorAll(".btn-goto").forEach(btn => {
-        btn.addEventListener("click", () => jumpToHitosWithFilter({ cui: btn.dataset.goto }));
-      });
-      grid.querySelectorAll(".btn-cui-sem").forEach(btn => {
-        btn.addEventListener("click", () => jumpToHitosWithFilter({
-          cui: btn.dataset.cuiJump,
-          semaforo: btn.dataset.semJump
-        }));
-      });
-      grid.querySelectorAll(".btn-open-val").forEach(btn => {
-        btn.addEventListener("click", () => openValModal(btn.dataset.val));
-      });
-      grid.querySelectorAll(".btn-open-compras").forEach(btn => {
-        btn.addEventListener("click", () => openComprasModal(btn.dataset.compras));
-      });
-      grid.querySelectorAll(".btn-edit-inv").forEach(btn => {
-        btn.addEventListener("click", () => openEditInvModal(btn.dataset.editInv));
-      });
+        listWrap.innerHTML = `
+          <div class="hidden md:block border border-slate-200 rounded-xl overflow-hidden">
+            <table class="w-full table-fixed text-left border-collapse">
+              <thead>
+                <tr class="bg-unac-dark text-white text-[10.5px] uppercase tracking-wider">
+                  <th class="w-[13%] py-2.5 px-2.5 font-semibold">CUI / Estado</th>
+                  <th class="w-[22%] py-2.5 px-2.5 font-semibold">Inversión</th>
+                  <th class="w-[12%] py-2.5 px-2.5 font-semibold">Avance</th>
+                  <th class="w-[26%] py-2.5 px-2.5 font-semibold">Acción inmediata PMO (Último hito)</th>
+                  <th class="w-[13%] py-2.5 px-2.5 font-semibold">Hitos</th>
+                  <th class="w-[14%] py-2.5 px-2 font-semibold text-center no-print">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-[11px] bg-white">${tableRows}</tbody>
+            </table>
+          </div>
+          <div class="md:hidden space-y-2.5">${mobileCards}</div>
+        `;
+        bindCarteraEvents(listWrap);
+      }
     }
 
     function renderTable() {
       const filtered = getFilteredHitos();
       el("filteredCount").textContent = `Mostrando ${filtered.length} de ${hitos.length} hitos`;
       const tbody = el("tableBody");
+      const mobileBody = el("tableMobileBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-12 text-center text-slate-400">No hay hitos que coincidan con los filtros seleccionados.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-12 text-center text-slate-400">No hay hitos que coincidan con los filtros seleccionados.</td></tr>`;
+        if (mobileBody) mobileBody.innerHTML = `<div class="py-10 text-center text-xs text-slate-400 border border-slate-200 rounded-xl bg-white">No hay hitos que coincidan con los filtros seleccionados.</div>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(h => {
+      const mapped = filtered.map(h => {
         const semCls = h._semaforo === "ROJO"
           ? "bg-red-100 text-red-700 border-red-200"
           : h._semaforo === "ÁMBAR"
             ? "bg-amber-100 text-amber-800 border-amber-200"
             : "bg-emerald-100 text-emerald-700 border-emerald-200";
-
         const editable = canEditHito(h);
         const pct = Math.min(100, Math.max(0, Number(h.avance || 0)));
         const montoHtml = h.monto && Number(h.monto) > 0
-          ? `<div class="text-[10px] font-bold text-unac-mid mt-1">S/ ${Number(h.monto).toLocaleString("es-PE", { minimumFractionDigits: 2 })}</div>`
+          ? `<div class="text-[10px] font-bold text-unac-mid mt-0.5">S/ ${Number(h.monto).toLocaleString("es-PE", { minimumFractionDigits: 2 })}</div>`
           : "";
-
-        const cuiCellHtml = isGeneralTramiteCui(h.cui)
-          ? `<span class="inline-block px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-extrabold">Gestión General UEI</span>
-             <div class="text-[11px] text-slate-500 leading-snug mt-1">Trámite administrativo sin CUI</div>
-             ${montoHtml}`
-          : `<div class="font-extrabold text-unac-dark">CUI ${escapeHtml(h.cui)}</div>
-             <div class="text-[11px] text-slate-500 leading-snug mt-0.5">${escapeHtml(getInvName(h.cui))}</div>
-             ${montoHtml}`;
-
+        const assignedBadge = h.assignedUser
+          ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 text-unac-mid border border-blue-200 text-[9.5px] font-bold mt-1">@${escapeHtml(h.assignedUser)}</span>`
+          : `<span class="inline-block text-[9.5px] text-slate-400 italic mt-1">Sin asignar</span>`;
         const tipoTagHtml = h._isTramite
           ? `<div class="mb-1 flex flex-wrap items-center gap-1">
-               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-bold">
-                 Trámite SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)}
-               </span>
-               <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-unac-dark text-[10px] font-extrabold border border-slate-200">
-                 ${escapeHtml(h._tramiteMeta.nroDoc)}
-               </span>
+               <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9.5px] font-bold">SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)}</span>
+               <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-unac-dark text-[9.5px] font-extrabold border border-slate-200">${escapeHtml(h._tramiteMeta.nroDoc)}</span>
              </div>`
           : ``;
-
-        const avanceCellHtml = h._isTramite
-          ? (h._semaforo === "VERDE"
-              ? `<span class="inline-block px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Atendido</span>`
-              : `<span class="inline-block px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">Doc. SGD</span>`)
-          : `<div class="font-extrabold text-unac-dark">${pct.toFixed(2)}%</div>
-             <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden ml-auto mt-1">
-               <div class="h-full bg-unac-mid rounded-full" style="width:${pct}%"></div>
+        const avanceMiniHtml = h._isTramite
+          ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[9.5px] font-bold border ${h._semaforo === "VERDE" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-indigo-50 text-indigo-700 border-indigo-200"}">${h._semaforo === "VERDE" ? "Atendido" : "Doc. SGD"}</span>`
+          : `<div class="mt-1.5 flex items-center gap-1.5">
+               <div class="w-12 h-1.5 bg-slate-200 rounded-full overflow-hidden shrink-0">
+                 <div class="h-full bg-unac-mid rounded-full" style="width:${pct}%"></div>
+               </div>
+               <span class="font-extrabold text-unac-dark text-[10px]">${pct.toFixed(1)}%</span>
              </div>`;
+        const platInlineHtml = h._isTramite
+          ? `<div class="text-[9.5px] text-indigo-700 font-semibold mt-1 break-words">→ ${escapeHtml(h._tramiteMeta.oficinaDestino)}</div>`
+          : (h.plataformas ? `<div class="mt-1"><span class="text-[9px] font-semibold text-unac-mid bg-unac-light px-1.5 py-0.5 rounded inline-block break-words">${escapeHtml(h.plataformas)}</span></div>` : ``);
 
-        const platCellHtml = h._isTramite
-          ? `<div class="space-y-1">
-               <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-lg inline-block">SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)}</span>
-               <div class="text-[10px] text-slate-600 font-semibold">→ ${escapeHtml(h._tramiteMeta.oficinaDestino)}</div>
-             </div>`
-          : `<span class="text-[10px] font-semibold text-unac-mid bg-unac-light px-2 py-1 rounded-lg inline-block">${escapeHtml(h.plataformas || "—")}</span>`;
+        return { h, semCls, editable, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml };
+      });
+
+      tbody.innerHTML = mapped.map(({ h, semCls, editable, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => {
+        const cuiCellHtml = isGeneralTramiteCui(h.cui)
+          ? `<span class="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9.5px] font-extrabold">Gestión UEI</span>
+             <div class="text-[10px] text-slate-500 leading-snug mt-0.5">Trámite sin CUI</div>
+             ${avanceMiniHtml}${montoHtml}`
+          : `<div class="font-extrabold text-unac-dark text-[11px]">CUI ${escapeHtml(h.cui)}</div>
+             <div class="text-[10px] text-slate-500 leading-snug mt-0.5 break-words">${escapeHtml(getInvName(h.cui))}</div>
+             ${avanceMiniHtml}${montoHtml}`;
 
         return `
           <tr class="hover:bg-blue-50/40 transition align-top">
-            <td class="py-3.5 px-3 whitespace-nowrap space-y-1.5">
-              <div><span class="inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold ${semCls}">${h._semaforo}</span></div>
-              <div><span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold text-[10px]">${escapeHtml(h.estado)}</span></div>
+            <td class="py-2.5 px-2.5 space-y-1 break-words">
+              <div><span class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${semCls}">${h._semaforo}</span></div>
+              <div><span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[9.5px] leading-tight">${escapeHtml(h.estado)}</span></div>
               <div>${formatDaysBadge(h._dias, h._semaforo)}</div>
+              <div class="text-[9.5px] text-slate-500 leading-tight pt-0.5">
+                <div>Ini: ${formatDatePE(h.fechaInicio)}</div>
+                <div class="font-bold text-slate-700">Lím: ${formatDatePE(h.fechaLimite)}</div>
+              </div>
             </td>
-            <td class="py-3.5 px-3 min-w-[160px]">
+            <td class="py-2.5 px-2.5 break-words">
               ${cuiCellHtml}
             </td>
-            <td class="py-3.5 px-3 min-w-[200px]">
+            <td class="py-2.5 px-2.5 break-words">
               ${tipoTagHtml}
               <div class="font-bold text-slate-800 leading-snug">${escapeHtml(h.hito)}</div>
-              <div class="text-[10px] text-slate-400 mt-1.5">Act.: ${escapeHtml(h.updatedBy || "—")} · ${formatDateTimePE(h.updatedAt)}</div>
+              ${platInlineHtml}
+              <div class="text-[9.5px] text-slate-400 mt-1 break-words">Act.: ${escapeHtml(h.updatedBy || "—")} · ${formatDateTimePE(h.updatedAt)}</div>
             </td>
-            <td class="py-3.5 px-3 min-w-[140px]">
-              <div class="font-semibold text-slate-700">${escapeHtml(h.frente)}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(h.responsable || "—")}</div>
+            <td class="py-2.5 px-2.5 break-words">
+              <div class="font-semibold text-slate-700 leading-snug">${escapeHtml(h.frente)}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 break-words">${escapeHtml(h.responsable || "—")}</div>
+              <div>${assignedBadge}</div>
             </td>
-            <td class="py-3.5 px-3 text-right whitespace-nowrap min-w-[95px]">
-              ${avanceCellHtml}
+            <td class="py-2.5 px-2.5 space-y-1 leading-snug break-words">
+              <div class="text-[10.5px] text-slate-600"><span class="font-semibold text-slate-500">Sustento:</span> ${escapeHtml(h.sustento || "—")}</div>
+              <div class="text-[10.5px] text-unac-dark bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-1"><span class="font-bold">Próx.:</span> ${escapeHtml(h.accion || "—")}</div>
             </td>
-            <td class="py-3.5 px-3 text-center whitespace-nowrap text-[11px] text-slate-600">
-              <div class="text-[10px] text-slate-400">Ini: ${formatDatePE(h.fechaInicio)}</div>
-              <div class="font-bold text-slate-800 mt-0.5">Lím: ${formatDatePE(h.fechaLimite)}</div>
-            </td>
-            <td class="py-3.5 px-3 min-w-[260px] space-y-1.5 leading-snug">
-              <div class="text-[11px] text-slate-600"><span class="font-semibold text-slate-500">Sustento:</span> ${escapeHtml(h.sustento || "—")}</div>
-              <div class="text-[11px] text-unac-dark bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1.5"><span class="font-bold">Próx. acción:</span> ${escapeHtml(h.accion || "—")}</div>
-            </td>
-            <td class="py-3.5 px-3 min-w-[115px]">
-              ${platCellHtml}
-            </td>
-            <td class="py-3.5 px-3 text-center whitespace-nowrap no-print">
+            <td class="py-2.5 px-1.5 text-center no-print">
               ${editable
-                ? `<button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition">Editar</button>`
-                : `<span class="text-[10px] text-slate-400 font-medium">Lectura</span>`
+                ? `<button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Editar</button>`
+                : `<span class="text-[9.5px] text-slate-400 font-medium">Lectura</span>`
               }
             </td>
           </tr>
         `;
       }).join("");
+
+      if (mobileBody) {
+        mobileBody.innerHTML = mapped.map(({ h, semCls, editable, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => `
+          <div class="border border-slate-200 rounded-2xl p-3 bg-white space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${semCls}">${h._semaforo}</span>
+                ${formatDaysBadge(h._dias, h._semaforo)}
+              </div>
+              <span class="text-[10px] font-bold text-slate-600 shrink-0">${formatDatePE(h.fechaLimite)}</span>
+            </div>
+            <div>
+              ${tipoTagHtml}
+              <div class="text-xs font-bold text-unac-dark leading-snug break-words">${escapeHtml(h.hito)}</div>
+              <div class="text-[10.5px] font-semibold text-unac-mid mt-0.5">${isGeneralTramiteCui(h.cui) ? "Gestión General UEI (Sin CUI)" : `CUI ${escapeHtml(h.cui)} · ${escapeHtml(getInvName(h.cui))}`}</div>
+              ${platInlineHtml}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+              <div><span class="text-slate-500">Estado:</span> <strong class="text-slate-700">${escapeHtml(h.estado)}</strong></div>
+              <div>${avanceMiniHtml}${montoHtml}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-600">
+              <span class="font-semibold">${escapeHtml(h.frente)}</span>
+              ${h.responsable ? `<span>· ${escapeHtml(h.responsable)}</span>` : ``}
+              ${assignedBadge}
+            </div>
+            ${(h.sustento || h.accion)
+              ? `<div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2 text-[10.5px] space-y-1 break-words">
+                  ${h.sustento ? `<div class="text-slate-600"><strong>Sustento:</strong> ${escapeHtml(h.sustento)}</div>` : ``}
+                  ${h.accion ? `<div class="text-unac-dark"><strong>Próx. acción:</strong> ${escapeHtml(h.accion)}</div>` : ``}
+                </div>`
+              : ``
+            }
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 no-print">
+              <span class="text-[9.5px] text-slate-400">Act.: ${escapeHtml(h.updatedBy || "—")}</span>
+              ${editable
+                ? `<button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-3 py-1 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[10.5px] font-bold transition">Editar</button>`
+                : `<span class="text-[10px] text-slate-400 font-medium">Lectura</span>`
+              }
+            </div>
+          </div>
+        `).join("");
+        mobileBody.querySelectorAll(".btn-edit-hito").forEach(btn => {
+          btn.addEventListener("click", () => openEditHitoModal(btn.dataset.edit));
+        });
+      }
 
       tbody.querySelectorAll(".btn-edit-hito").forEach(btn => {
         btn.addEventListener("click", () => openEditHitoModal(btn.dataset.edit));
@@ -3514,16 +4185,19 @@
 
     function renderAll() {
       populateCuiSelectors();
+      populateAssignedUserSelectors();
       enrichHitos();
       renderSidebarBadges();
       renderDashboard();
       renderCartera();
       renderTable();
+      if (currentUser && !isVisitorUser()) renderSugerencias();
       if (currentUser && currentUser.role === "ADMINISTRADOR") renderUsersTable();
       lucide.createIcons();
     }
 
-    ["filterSearch", "filterCui", "filterFrente", "filterEstado"].forEach(id => {
+    ["filterSearch", "filterCui", "filterFrente", "filterEstado", "filterAssignedUser"].forEach(id => {
+      if (!el(id)) return;
       el(id).addEventListener("input", renderTable);
       el(id).addEventListener("change", renderTable);
     });
@@ -3533,6 +4207,7 @@
       el("filterCui").value = "ALL";
       el("filterFrente").value = "ALL";
       el("filterEstado").value = "ALL";
+      if (el("filterAssignedUser")) el("filterAssignedUser").value = "ALL";
       setTipoHitoFilter("ALL", false);
       setSemaforoFilter("ALL", true);
     });
@@ -3614,6 +4289,8 @@
       el("fieldMonto").value = "0";
       el("fieldFechaInicio").value = new Date().toISOString().split("T")[0];
       el("fieldFechaLimite").value = new Date().toISOString().split("T")[0];
+      populateAssignedUserSelectors();
+      el("fieldAssignedUser").value = (currentUser && currentUser.role === "USUARIO") ? String(currentUser.username || "").toUpperCase() : "";
       el("fieldResponsable").value = "";
       el("fieldPlataformas").value = "BI / PLADICOP / INFOBRAS";
       el("fieldSustento").value = "";
@@ -3649,6 +4326,8 @@
       el("fieldMonto").value = h.monto ?? 0;
       el("fieldFechaInicio").value = h.fechaInicio || "";
       el("fieldFechaLimite").value = h.fechaLimite || "";
+      populateAssignedUserSelectors();
+      el("fieldAssignedUser").value = String(h.assignedUser || "").trim().toUpperCase();
       el("fieldResponsable").value = h.responsable || "";
       el("fieldPlataformas").value = isTramite ? "SGD" : (h.plataformas || "");
       el("fieldSustento").value = h.sustento || "";
@@ -3705,6 +4384,7 @@
         monto: parseFloat(el("fieldMonto").value) || 0,
         fechaInicio: el("fieldFechaInicio").value,
         fechaLimite: el("fieldFechaLimite").value,
+        assignedUser: el("fieldAssignedUser") ? String(el("fieldAssignedUser").value || "").trim().toUpperCase() : "",
         responsable: el("fieldResponsable").value.trim(),
         plataformas: plataformasFinal,
         sustento: el("fieldSustento").value.trim(),
@@ -4286,7 +4966,7 @@
       const hitoHeaders = [
         "Semáforo", "Tipo", "Vinculación / CUI", "Proyecto", "Tipo Doc. SGD",
         "N.° Documento", "Oficina Destino/Origen", "Hito / Asunto", "Frente",
-        "Responsable", "Estado", "Avance (%)", "Monto Ref. (S/)", "Fecha Inicio",
+        "Usuario Asignado", "Responsable", "Estado", "Avance (%)", "Monto Ref. (S/)", "Fecha Inicio",
         "Fecha Límite", "Días al Venc.", "Sustento / Observación", "Próxima Acción",
         "Plataformas", "Actualizado por", "Última Actualización"
       ];
@@ -4303,6 +4983,7 @@
           h._isTramite ? tMeta.oficinaDestino : "",
           h.hito || "",
           h.frente || "",
+          h.assignedUser || "",
           h.responsable || "",
           h.estado || "",
           Number(h.avance || 0),
@@ -4330,7 +5011,7 @@
       const wsHitos = XLSX.utils.aoa_to_sheet([hitoHeaders, ...hitoRows]);
       wsHitos["!cols"] = [
         { wch: 11 }, { wch: 17 }, { wch: 18 }, { wch: 30 }, { wch: 14 },
-        { wch: 18 }, { wch: 22 }, { wch: 34 }, { wch: 22 }, { wch: 20 },
+        { wch: 18 }, { wch: 22 }, { wch: 34 }, { wch: 22 }, { wch: 18 }, { wch: 20 },
         { wch: 22 }, { wch: 11 }, { wch: 14 }, { wch: 12 }, { wch: 12 },
         { wch: 12 }, { wch: 36 }, { wch: 34 }, { wch: 22 }, { wch: 20 }, { wch: 18 }
       ];
@@ -4349,10 +5030,11 @@
         const verde = list.filter(h => h._semaforo === "VERDE").length;
         const semGral = rojo > 0 ? "ROJO" : ambar > 0 ? "ÁMBAR" : "VERDE";
         const avInfo = getAvanceRealInversion(inv);
+        const imm = getInversionImmediateAction(inv);
         return [
           String(inv.cui), getInvTipo(inv), inv.nombre || "", inv.estadoOperativo || "",
           Number(avInfo.pct.toFixed(2)), avInfo.source, list.length, rojo, ambar, verde,
-          semGral, inv.accionPMO || ""
+          semGral, imm.text
         ];
       });
       const wsCartera = XLSX.utils.aoa_to_sheet([carteraHeaders, ...carteraRows]);
@@ -4440,6 +5122,11 @@
     el("btnSidebarProfile").addEventListener("click", openProfileModal);
     el("btnCloseProfileModal").addEventListener("click", closeProfileModal);
     el("btnCancelProfileModal").addEventListener("click", closeProfileModal);
+    el("btnProfileOpenSugerencias").addEventListener("click", () => {
+      closeProfileModal();
+      switchTab("sugerencias");
+      setTimeout(() => { if (el("sugAsunto")) el("sugAsunto").focus(); }, 100);
+    });
 
     el("toggleProfilePassBtn").addEventListener("click", () => {
       const p1 = el("profileNewPass");
@@ -4524,6 +5211,236 @@
       }
     });
 
+    // =========================================================================
+    // BUZÓN DE PEDIDOS, CONSULTAS, DUDAS, QUEJAS Y SUGERENCIAS
+    // =========================================================================
+    function getSugStatusClass(estado) {
+      if (estado === "Atendido") return "bg-emerald-100 text-emerald-700 border-emerald-200";
+      if (estado === "En revisión") return "bg-blue-100 text-unac-mid border-blue-200";
+      return "bg-amber-100 text-amber-800 border-amber-200";
+    }
+
+    function getSugTipoClass(tipo) {
+      const t = String(tipo || "");
+      if (t.includes("Queja")) return "bg-red-50 text-red-700 border-red-200";
+      if (t.includes("Pedido")) return "bg-indigo-50 text-indigo-700 border-indigo-200";
+      if (t.includes("Sugerencia")) return "bg-emerald-50 text-emerald-700 border-emerald-200";
+      if (t.includes("Duda")) return "bg-amber-50 text-amber-800 border-amber-200";
+      return "bg-slate-100 text-slate-700 border-slate-200";
+    }
+
+    function renderSugerencias() {
+      const container = el("sugerenciasListContainer");
+      if (!container || !currentUser || isVisitorUser()) return;
+      const isAdmin = currentUser.role === "ADMINISTRADOR";
+      const myUser = String(currentUser.username || "").trim().toUpperCase();
+
+      if (el("sugAdminKpis")) el("sugAdminKpis").classList.toggle("hidden", !isAdmin);
+      if (el("sugFiltersWrap")) el("sugFiltersWrap").classList.toggle("hidden", !isAdmin);
+      if (el("sugListTitle")) {
+        el("sugListTitle").textContent = isAdmin
+          ? "Bandeja de Pedidos y Sugerencias (Todos)"
+          : "Mis envíos realizados";
+      }
+      if (el("sugListSubtitle")) {
+        el("sugListSubtitle").textContent = isAdmin
+          ? "Revisa, clasifica y responde consultas, dudas, quejas o pedidos de los usuarios."
+          : "Consulta el estado y las respuestas registradas por la administración UEI.";
+      }
+
+      const sorted = [...sugerencias].sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")));
+
+      if (isAdmin) {
+        el("sugCountTotal").textContent = sorted.length;
+        el("sugCountPendiente").textContent = sorted.filter(s => (s.estado || "Pendiente") === "Pendiente").length;
+        el("sugCountRevision").textContent = sorted.filter(s => s.estado === "En revisión").length;
+        el("sugCountAtendido").textContent = sorted.filter(s => s.estado === "Atendido").length;
+      }
+
+      let visible = isAdmin ? sorted : sorted.filter(s => String(s.usuario || "").trim().toUpperCase() === myUser);
+      if (isAdmin) {
+        const fTipo = el("filterSugTipo") ? el("filterSugTipo").value : "ALL";
+        const fEst = el("filterSugEstado") ? el("filterSugEstado").value : "ALL";
+        if (fTipo !== "ALL") visible = visible.filter(s => s.tipo === fTipo);
+        if (fEst !== "ALL") visible = visible.filter(s => (s.estado || "Pendiente") === fEst);
+      }
+
+      if (!visible.length) {
+        container.innerHTML = `
+          <div class="py-12 px-4 text-center text-xs text-slate-400">
+            ${isAdmin ? "No hay pedidos ni sugerencias que coincidan con el filtro." : "Aún no has enviado consultas, pedidos ni sugerencias."}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = visible.map(s => {
+        const est = s.estado || "Pendiente";
+        const cuiTag = s.cui
+          ? `<span class="px-1.5 py-0.5 rounded bg-blue-50 text-unac-mid border border-blue-200 text-[9.5px] font-bold">CUI ${escapeHtml(s.cui)}</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9.5px] font-semibold">General UEI</span>`;
+        const replyBlock = s.respuesta
+          ? `<div class="mt-2 rounded-xl bg-emerald-50/70 border border-emerald-200 p-2.5 text-[11px] text-slate-700 leading-snug">
+               <div class="font-bold text-emerald-800 text-[10.5px] mb-0.5">Respuesta UEI (${escapeHtml(s.respondidoPor || "ADMIN")} · ${formatDateTimePE(s.respondidoAt)}):</div>
+               <div class="break-words whitespace-pre-line">${escapeHtml(s.respuesta)}</div>
+             </div>`
+          : ``;
+        const adminActions = isAdmin
+          ? `<div class="flex items-center gap-1.5 shrink-0 no-print">
+               <button type="button" data-reply-sug="${escapeHtml(s.id)}" class="btn-reply-sug px-2.5 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10.5px] font-bold transition">Responder</button>
+               <button type="button" data-del-sug="${escapeHtml(s.id)}" class="btn-del-sug px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-[10.5px] font-bold transition">Eliminar</button>
+             </div>`
+          : ``;
+
+        return `
+          <div class="p-4 hover:bg-slate-50/80 transition space-y-2">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${getSugStatusClass(est)}">${escapeHtml(est)}</span>
+                <span class="px-2 py-0.5 rounded-md border text-[9.5px] font-bold ${getSugTipoClass(s.tipo)}">${escapeHtml(s.tipo)}</span>
+                ${cuiTag}
+              </div>
+              ${adminActions}
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-unac-dark leading-snug break-words">${escapeHtml(s.asunto)}</div>
+            <div class="text-[11.5px] text-slate-600 leading-relaxed break-words whitespace-pre-line">${escapeHtml(s.mensaje)}</div>
+            <div class="text-[10px] text-slate-400">
+              Enviado por <strong class="text-slate-600">${escapeHtml(s.usuario)}</strong> (${escapeHtml(s.rol)}) · ${formatDateTimePE(s.fecha)}
+              ${s.email ? `· ${escapeHtml(s.email)}` : ``}
+            </div>
+            ${replyBlock}
+          </div>
+        `;
+      }).join("");
+
+      if (isAdmin) {
+        container.querySelectorAll(".btn-reply-sug").forEach(btn => {
+          btn.addEventListener("click", () => openSugReplyModal(btn.dataset.replySug));
+        });
+        container.querySelectorAll(".btn-del-sug").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const targetId = btn.dataset.delSug;
+            const cloudList = cloudSyncedOk ? await fetchLatestSugerenciasFromCloud() : null;
+            const baseList = cloudList !== null ? cloudList : sugerencias;
+            sugerencias = baseList.filter(x => x.id !== targetId);
+            saveDataCache();
+            if (cloudSyncedOk) await saveSugerencias();
+            renderSugerencias();
+            renderSidebarBadges();
+            lucide.createIcons();
+            showToast("Registro eliminado del Buzón");
+          });
+        });
+      }
+    }
+
+    function openSugReplyModal(id) {
+      if (!currentUser || currentUser.role !== "ADMINISTRADOR") return;
+      const item = sugerencias.find(x => x.id === id);
+      if (!item) return;
+      el("sugReplyId").value = item.id;
+      el("sugReplyEstado").value = item.estado || "Pendiente";
+      el("sugReplyText").value = item.respuesta || "";
+      el("sugReplySummary").innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+          <span class="px-2 py-0.5 rounded border text-[9.5px] font-bold ${getSugTipoClass(item.tipo)}">${escapeHtml(item.tipo)}</span>
+          <span class="font-bold text-unac-dark">${escapeHtml(item.usuario)}</span>
+          <span class="text-slate-400">· ${formatDateTimePE(item.fecha)}</span>
+        </div>
+        <div class="font-bold text-unac-dark">${escapeHtml(item.asunto)}</div>
+        <div class="text-slate-600 whitespace-pre-line">${escapeHtml(item.mensaje)}</div>
+      `;
+      el("sugReplyModal").classList.remove("hidden");
+      el("sugReplyModal").classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeSugReplyModal() {
+      el("sugReplyModal").classList.add("hidden");
+      el("sugReplyModal").classList.remove("flex");
+    }
+
+    el("btnCloseSugReplyModal").addEventListener("click", closeSugReplyModal);
+    el("btnCancelSugReplyModal").addEventListener("click", closeSugReplyModal);
+    ["filterSugTipo", "filterSugEstado"].forEach(id => {
+      if (el(id)) el(id).addEventListener("change", renderSugerencias);
+    });
+
+    el("sugerenciaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || isVisitorUser()) return;
+      const btn = el("btnSubmitSugerencia");
+      btn.disabled = true;
+      try {
+        const newItem = {
+          id: "sug-" + Date.now(),
+          fecha: new Date().toISOString(),
+          usuario: String(currentUser.username || "").trim().toUpperCase(),
+          rol: String(currentUser.role || "USUARIO").trim().toUpperCase(),
+          email: String(currentUser.email || "").trim().toLowerCase(),
+          tipo: el("sugTipo").value,
+          cui: String(el("sugCui").value || "").trim(),
+          asunto: el("sugAsunto").value.trim(),
+          mensaje: el("sugMensaje").value.trim(),
+          estado: "Pendiente",
+          respuesta: "",
+          respondidoPor: "",
+          respondidoAt: ""
+        };
+        const cloudList = cloudSyncedOk ? await fetchLatestSugerenciasFromCloud() : null;
+        const baseList = cloudList !== null ? cloudList : sugerencias;
+        sugerencias = [newItem, ...baseList];
+        saveDataCache();
+        if (cloudSyncedOk) {
+          await saveSugerencias();
+        }
+        el("sugAsunto").value = "";
+        el("sugMensaje").value = "";
+        renderSugerencias();
+        renderSidebarBadges();
+        lucide.createIcons();
+        showToast(cloudSyncedOk ? "Tu envío se registró en el Buzón UEI" : "Guardado localmente (actualiza Code.gs y sincroniza para subirlo)");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    el("sugReplyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== "ADMINISTRADOR") return;
+      const id = el("sugReplyId").value;
+      const btn = el("btnSaveSugReply");
+      btn.disabled = true;
+      try {
+        const cloudList = cloudSyncedOk ? await fetchLatestSugerenciasFromCloud() : null;
+        const baseList = cloudList !== null ? cloudList : sugerencias;
+        const idx = baseList.findIndex(x => x.id === id);
+        if (idx === -1) {
+          showToast("No se encontró el registro en el Buzón");
+          return;
+        }
+        const updated = {
+          ...baseList[idx],
+          estado: el("sugReplyEstado").value,
+          respuesta: el("sugReplyText").value.trim(),
+          respondidoPor: String(currentUser.username || "UEI").trim().toUpperCase(),
+          respondidoAt: new Date().toISOString()
+        };
+        sugerencias = baseList.map((item, i) => (i === idx ? updated : item));
+        saveDataCache();
+        if (cloudSyncedOk) {
+          await saveSugerencias();
+        }
+        closeSugReplyModal();
+        renderSugerencias();
+        renderSidebarBadges();
+        lucide.createIcons();
+        showToast("Respuesta guardada correctamente");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     // Cerrar modales con tecla Escape para mayor fluidez
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -4533,6 +5450,7 @@
         closeInvModal();
         closeUserModal();
         closeProfileModal();
+        closeSugReplyModal();
       }
     });
 
