@@ -110,7 +110,7 @@
       html.dark #comprasModal .bg-white,
       html.dark #inversionModal .bg-white,
       html.dark #userModal .bg-white,
-      html.dark #emailAlertsModal .bg-white,
+      html.dark #profileModal .bg-white,
       html.dark #loginScreen .lg\:col-span-7,
       html.dark #loginScreen .lg\:col-span-7 .bg-white {
         background-color: #152033 !important;
@@ -132,7 +132,7 @@
       html.dark #valModal .bg-slate-50,
       html.dark #comprasModal .bg-slate-50,
       html.dark #userModal .bg-slate-50,
-      html.dark #emailAlertsModal .bg-slate-50,
+      html.dark #profileModal .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50\/60 {
         background-color: #0F172A !important;
@@ -146,7 +146,7 @@
       html.dark #comprasModal .bg-slate-100,
       html.dark #inversionModal .bg-slate-100,
       html.dark #userModal .bg-slate-100,
-      html.dark #emailAlertsModal .bg-slate-100,
+      html.dark #profileModal .bg-slate-100,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-100,
       html.dark main .bg-slate-200,
       html.dark main .bg-slate-200\/70,
@@ -190,9 +190,9 @@
       html.dark #inversionModal .border-slate-200,
       html.dark #userModal .border-slate-100,
       html.dark #userModal .border-slate-200,
-      html.dark #emailAlertsModal .border-slate-100,
-      html.dark #emailAlertsModal .border-slate-200,
-      html.dark #emailAlertsModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+      html.dark #profileModal .border-slate-100,
+      html.dark #profileModal .border-slate-200,
+      html.dark #profileModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
       html.dark #loginScreen .lg\:col-span-7 .border-slate-100,
       html.dark #loginScreen .lg\:col-span-7 .border-slate-200,
       html.dark #loginScreen .lg\:col-span-7 .border-slate-200\/70 {
@@ -396,7 +396,7 @@
       #comprasModal,
       #inversionModal,
       #userModal,
-      #emailAlertsModal,
+      #profileModal,
       .no-print {
         display: none !important;
       }
@@ -672,6 +672,11 @@
             <span>Guía de Uso PMO</span>
           </button>
 
+          <button id="navProfileBtn" type="button" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
+            <i data-lucide="user-cog" class="w-4 h-4 shrink-0"></i>
+            <span>Mi Perfil</span>
+          </button>
+
           <button id="navUsersBtn" data-tab="usuarios" class="tab-btn hidden w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
             <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
             <span>Usuarios y Accesos</span>
@@ -743,10 +748,15 @@
               <div class="text-[10px] text-blue-200 truncate" id="activeRoleLabel">—</div>
             </div>
           </div>
-          <button id="btnLogout" title="Cerrar sesión" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-red-500/80 text-xs font-semibold transition shrink-0">
-            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-            <span>Salir</span>
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnSidebarProfile" type="button" title="Editar mi correo y contraseña" class="p-1.5 rounded-lg bg-white/10 hover:bg-unac-gold/30 text-blue-100 hover:text-unac-gold transition shrink-0">
+              <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="btnLogout" title="Cerrar sesión" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-red-500/80 text-xs font-semibold transition shrink-0">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <span>Salir</span>
+            </button>
+          </div>
         </div>
       </div>
     </aside>
@@ -1276,44 +1286,6 @@
               </table>
             </div>
           </div>
-
-          <!-- Panel de Notificaciones Automáticas por Correo (Google Apps Script) -->
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-xl bg-unac-goldLight border border-unac-gold/40 text-unac-dark flex items-center justify-center shrink-0">
-                  <i data-lucide="mail-warning" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold text-unac-dark">
-                    Notificaciones Automáticas por Correo (Hitos Críticos y ≤ 7 días)
-                  </h3>
-                  <p id="emailAlertsSummary" class="text-xs text-slate-500 mt-0.5">
-                    Asigna un correo a cada usuario para enviarle automáticamente sus hitos vencidos o próximos a vencer.
-                  </p>
-                </div>
-              </div>
-              <button id="btnOpenEmailAlertsModal" type="button" class="no-print px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 border-b-2 border-unac-gold">
-                <i data-lucide="send" class="w-3.5 h-3.5 text-unac-gold"></i>
-                <span>Vista previa y enviar alertas</span>
-              </button>
-            </div>
-
-            <details class="rounded-xl bg-slate-50 border border-slate-200 group">
-              <summary class="px-4 py-3 cursor-pointer list-none flex items-center justify-between text-xs font-bold text-unac-dark select-none">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="clock" class="w-4 h-4 text-unac-gold"></i>
-                  <span>Cómo activar el envío diario automático a las 8:00 a. m. en Google Sheets (Code.gs)</span>
-                </span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
-              </summary>
-              <ol class="px-4 pb-3.5 pt-2 border-t border-slate-200 list-decimal list-inside space-y-1.5 text-xs text-slate-600 leading-relaxed">
-                <li>Abre tu hoja de Google Sheets y entra a <strong>Extensiones → Apps Script</strong>.</li>
-                <li>Reemplaza el contenido por el archivo <strong>Code.gs</strong> actualizado, guarda y pulsa <strong>Implementar → Administrar implementaciones → Editar → Nueva versión → Implementar</strong>.</li>
-                <li>En el menú izquierdo de Apps Script, entra a <strong>Activadores</strong> (ícono de reloj) → <strong>Añadir activador</strong>: elige la función <code>enviarAlertasPMO</code>, fuente <em>Según tiempo</em>, tipo <em>Temporizador por días</em> y horario <em>8:00 a 9:00 a. m.</em></li>
-              </ol>
-            </details>
-          </div>
         </section>
 
       </main>
@@ -1777,9 +1749,8 @@
           <input id="uPassword" required type="text" placeholder="Contraseña de acceso" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
         </div>
         <div>
-          <label for="uEmail" class="block text-[11px] font-semibold text-slate-600 mb-1">Correo electrónico <span class="text-slate-400 font-normal">(alertas automáticas)</span></label>
+          <label for="uEmail" class="block text-[11px] font-semibold text-slate-600 mb-1">Correo electrónico <span class="text-slate-400 font-normal">(opcional)</span></label>
           <input id="uEmail" type="email" placeholder="Ej. usuario@unac.edu.pe" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
-          <p class="text-[10px] text-slate-400 mt-1">Recibirá alertas automáticas de hitos vencidos o próximos a vencer (≤ 7 días).</p>
         </div>
         <div>
           <label class="block text-[11px] font-semibold text-slate-600 mb-1">Rol *</label>
@@ -1804,37 +1775,66 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: VISTA PREVIA Y ENVÍO DE ALERTAS POR CORREO                     -->
+  <!-- MODAL: MI PERFIL · DATOS DE ACCESO DEL USUARIO                        -->
   <!-- ===================================================================== -->
-  <div id="emailAlertsModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+  <div id="profileModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
       <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
         <div>
           <h3 class="text-base font-bold flex items-center gap-2">
-            <i data-lucide="mail-warning" class="w-4 h-4 text-unac-gold"></i>
-            Vista previa de Alertas por Correo (≤ 7 días y Críticos)
+            <i data-lucide="user-cog" class="w-4 h-4 text-unac-gold"></i>
+            Mi Perfil · Datos de Acceso
           </h3>
-          <p class="text-[11px] text-blue-100">Cada usuario con correo registrado recibe únicamente los hitos urgentes de su alcance.</p>
+          <p class="text-[11px] text-blue-100">Actualiza tu correo electrónico y contraseña de acceso de forma segura.</p>
         </div>
-        <button id="btnCloseEmailAlertsModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+        <button id="btnCloseProfileModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm custom-scroll">
-        <div id="emailAlertsModalList" class="space-y-3"></div>
-      </div>
+      <form id="profileForm" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm custom-scroll">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Usuario activo</div>
+            <div id="profileUserBadge" class="text-sm font-extrabold text-unac-dark">—</div>
+          </div>
+          <span id="profileRoleBadge" class="px-2.5 py-1 rounded-full bg-blue-100 text-unac-dark border border-blue-200 text-[10px] font-bold uppercase tracking-wide">—</span>
+        </div>
 
-      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[11px] text-slate-500">El botón dorado dispara el envío masivo vía Google Apps Script (<code>Code.gs</code>).</span>
-        <div class="flex items-center gap-2 ml-auto">
-          <button type="button" id="btnCancelEmailAlertsModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Cerrar</button>
-          <button type="button" id="btnSendEmailAlertsNow" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold flex items-center gap-1.5 transition">
-            <i data-lucide="send" class="w-3.5 h-3.5 text-unac-gold"></i>
-            <span>Enviar alertas ahora (Apps Script)</span>
+        <div>
+          <label for="profileEmail" class="block text-[11px] font-semibold text-slate-600 mb-1">Correo electrónico</label>
+          <input id="profileEmail" type="email" placeholder="Ej. usuario@unac.edu.pe" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
+          <p class="text-[10px] text-slate-400 mt-1">Se guarda como dato de contacto en tu perfil de usuario.</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-unac-dark">Cambiar contraseña (opcional)</span>
+            <button id="toggleProfilePassBtn" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold text-unac-mid hover:text-unac-dark transition">
+              <span id="toggleProfilePassIconWrap"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span id="toggleProfilePassLabel">Mostrar</span>
+            </button>
+          </div>
+          <div>
+            <label for="profileNewPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Nueva contraseña</label>
+            <input id="profileNewPass" type="password" autocomplete="new-password" placeholder="Dejar vacío para mantener la contraseña actual" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+          </div>
+          <div>
+            <label for="profileConfirmPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Confirmar nueva contraseña</label>
+            <input id="profileConfirmPass" type="password" autocomplete="new-password" placeholder="Repite la nueva contraseña" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="profileError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-3 py-2 text-xs font-semibold"></div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="btnCancelProfileModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Cancelar</button>
+          <button type="submit" id="btnSaveProfile" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="save" class="w-3.5 h-3.5 text-unac-gold"></i>
+            <span>Guardar cambios</span>
           </button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 
@@ -1881,6 +1881,7 @@
     let compras = [];
     let hasCachedData = false;
     let sheetsReady = false;
+    let cloudSyncedOk = false;
     let currentUser = null;
     let currentTabName = "dashboard";
     let activeAlertFilter = "URGENT";
@@ -2077,7 +2078,7 @@
     }
 
     function normalizeUsersList(list) {
-      if (!Array.isArray(list) || list.length === 0) return [...DEFAULT_USERS];
+      if (!Array.isArray(list) || list.length === 0) return [];
       return list
         .filter(u => u && String(u.username || "").trim() !== "")
         .map(u => ({
@@ -2103,10 +2104,12 @@
         if (!res.ok) throw new Error("Error HTTP " + res.status);
         const data = await res.json();
 
+        // Protección: loadFromSheets es 100% de SOLO LECTURA (nunca sobrescribe Google Sheets)
         const loadedUsers = normalizeUsersList(data.users);
-        users = loadedUsers.length > 0 ? loadedUsers : [...DEFAULT_USERS];
-        if (!Array.isArray(data.users) || data.users.length === 0) {
-          await syncToSheets("users", users);
+        if (loadedUsers.length > 0) {
+          users = loadedUsers;
+        } else if (!Array.isArray(users) || users.length === 0) {
+          users = [...DEFAULT_USERS];
         }
 
         // Cargar estrictamente lo que exista en Google Sheets (incluso si está vacío: 0 registros)
@@ -2117,18 +2120,10 @@
           : [];
 
         const rawHitos = Array.isArray(data.hitos) ? data.hitos : [];
-        const hadDemoGhostHitos = rawHitos.some(
-          h => h && String(h.updatedBy || "").trim() === "UEI (Carga inicial)"
-        );
         hitos = rawHitos
           .filter(h => h && String(h.cui || "").trim() !== "" && String(h.hito || "").trim() !== "")
           .filter(h => String(h.updatedBy || "").trim() !== "UEI (Carga inicial)")
           .map(h => ({ ...h, cui: String(h.cui).trim() }));
-
-        // Si en una recarga anterior se habían autograbado los 10 hitos demo de "Carga inicial", limpiarlos de Sheets
-        if (hadDemoGhostHitos) {
-          await syncToSheets("hitos", hitos);
-        }
 
         valorizaciones = Array.isArray(data.valorizaciones)
           ? data.valorizaciones
@@ -2144,6 +2139,7 @@
 
         saveDataCache();
         sheetsReady = true;
+        cloudSyncedOk = true;
         setSyncStatus("online");
         if (currentUser) {
           if (isVisitorUser()) {
@@ -2167,17 +2163,44 @@
         if (isManualRefresh) showToast("Datos sincronizados desde Google Sheets");
       } catch (e) {
         console.error("Error cargando desde Google Sheets:", e);
-        if (!sheetsReady) users = normalizeUsersList(DEFAULT_USERS);
+        cloudSyncedOk = false;
+        if (!Array.isArray(users) || users.length === 0) users = [...DEFAULT_USERS];
         sheetsReady = true;
         setSyncStatus("offline");
-        showToast("Sin conexión a Sheets: usando datos locales");
+        showToast("Sin conexión a Sheets: usando datos locales (escritura protegida)");
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (submitTxt) submitTxt.textContent = "Ingresar al Tablero UEI";
       }
     }
 
+    async function fetchLatestUsersFromCloud() {
+      try {
+        const res = await fetch(`${SHEETS_API_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const fresh = normalizeUsersList(data.users);
+        return fresh.length > 0 ? fresh : null;
+      } catch (_e) {
+        return null;
+      }
+    }
+
     async function syncToSheets(type, payload) {
+      if (!cloudSyncedOk) {
+        showToast("Protección activa: sincroniza con Google Sheets antes de guardar cambios");
+        return false;
+      }
+      if (type === "users") {
+        if (!Array.isArray(payload) || payload.length === 0) {
+          showToast("Protección activa: no se permite guardar una lista vacía de usuarios");
+          return false;
+        }
+        if (!payload.some(u => String(u.role || "").trim().toUpperCase() === "ADMINISTRADOR")) {
+          showToast("Protección activa: debe existir al menos un ADMINISTRADOR");
+          return false;
+        }
+      }
       setSyncStatus("loading", "Guardando cambios...");
       try {
         await fetch(SHEETS_API_URL, {
@@ -2187,10 +2210,12 @@
           body: JSON.stringify({ type, data: payload })
         });
         setSyncStatus("online");
+        return true;
       } catch (e) {
         console.error("Error guardando en Google Sheets:", e);
         setSyncStatus("offline", "Error al sincronizar");
         showToast("Error al sincronizar con Google Sheets");
+        return false;
       }
     }
 
@@ -2472,8 +2497,8 @@
             ? "REVISOR · Solo lectura"
             : formatUserScopeLabel(currentUser.cuis);
 
-      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización ni Exportar Excel)
-      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
+      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización, Mi Perfil ni Exportar Excel)
+      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "navProfileBtn", "btnSidebarProfile", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
         if (el(id)) el(id).classList.toggle("hidden", isVisitor);
       });
       document.querySelectorAll(".kpi-jump-hint").forEach(node => {
@@ -3461,15 +3486,30 @@
         btn.addEventListener("click", () => openUserModal(btn.dataset.eu));
       });
       tbody.querySelectorAll(".btn-del-user").forEach(btn => {
-        btn.addEventListener("click", () => {
-          users = users.filter(x => x.username !== btn.dataset.du);
-          saveUsers();
+        btn.addEventListener("click", async () => {
+          if (!cloudSyncedOk) {
+            showToast("Protección activa: sincroniza con Google Sheets antes de eliminar");
+            return;
+          }
+          const targetUsername = String(btn.dataset.du || "").trim().toUpperCase();
+          const cloudUsers = await fetchLatestUsersFromCloud();
+          const baseUsers = (cloudUsers && cloudUsers.length > 0) ? cloudUsers : users;
+          const nextUsers = baseUsers.filter(x => x.username !== targetUsername);
+          if (!nextUsers.some(u => String(u.role || "").trim().toUpperCase() === "ADMINISTRADOR")) {
+            showToast("Protección activa: debe existir al menos un ADMINISTRADOR");
+            return;
+          }
+          users = nextUsers;
+          const ok = await saveUsers();
+          if (!ok) {
+            users = baseUsers;
+            return;
+          }
           renderUsersTable();
-          showToast(`Usuario ${btn.dataset.du} eliminado`);
+          lucide.createIcons();
+          showToast(`Usuario ${targetUsername} eliminado`);
         });
       });
-
-      updateEmailAlertsSummary();
     }
 
     function renderAll() {
@@ -4127,24 +4167,46 @@
         }
       }
 
+      if (!cloudSyncedOk) {
+        showToast("Protección activa: sincroniza con Google Sheets antes de guardar");
+        return;
+      }
+
+      const cloudUsers = await fetchLatestUsersFromCloud();
+      const baseUsers = (cloudUsers && cloudUsers.length > 0) ? cloudUsers : users;
+      const nextUsers = baseUsers.map(u => ({ ...u }));
+
+      let toastMsg = "";
       if (orig) {
-        const idx = users.findIndex(x => x.username === orig);
-        if (idx >= 0) users[idx] = { username, password, role, cuis, email };
-        if (currentUser && currentUser.username === orig) {
-          currentUser = { username, password, role, cuis, email };
-          saveSession(currentUser, currentTabName);
-          applyUserRoleUI();
+        const idx = nextUsers.findIndex(x => x.username === orig);
+        if (idx >= 0) {
+          nextUsers[idx] = { username, password, role, cuis, email };
+        } else {
+          showToast("El usuario ya no existe en la base de datos. Actualiza la lista.");
+          return;
         }
-        showToast(`Usuario ${username} actualizado`);
+        toastMsg = `Usuario ${username} actualizado`;
       } else {
-        if (users.some(x => x.username === username)) {
+        if (nextUsers.some(x => x.username === username)) {
           showToast("Ese nombre de usuario ya existe");
           return;
         }
-        users.push({ username, password, role, cuis, email });
-        showToast(`Usuario ${username} creado`);
+        nextUsers.push({ username, password, role, cuis, email });
+        toastMsg = `Usuario ${username} creado`;
       }
-      await saveUsers();
+
+      users = nextUsers;
+      const ok = await saveUsers();
+      if (!ok) {
+        users = baseUsers;
+        return;
+      }
+      if (orig && currentUser && currentUser.username === orig) {
+        currentUser = { username, password, role, cuis, email };
+        saveSession(currentUser, currentTabName);
+        applyUserRoleUI();
+      }
+      showToast(toastMsg);
       closeUserModal();
       renderUsersTable();
       lucide.createIcons();
@@ -4343,137 +4405,123 @@
     el("btnExportExcel").addEventListener("click", exportToExcel);
 
     // =========================================================================
-    // ALERTAS POR CORREO (VISTA PREVIA, MAILTO Y DISPARO APPS SCRIPT)
+    // MODAL: MI PERFIL (EDITAR CORREO Y CONTRASEÑA PROPIA)
     // =========================================================================
-    function getUrgentHitosForUser(userObj, thresholdDays = 7) {
-      const closedStates = ["Conforme UEI", "Pagado", "Cerrado", "Atendido / Archivado"];
-      const userCuis = (userObj.cuis || []).map(c => String(c).trim());
-      const hasAllAccess = userObj.role === "ADMINISTRADOR" || userObj.role === "REVISOR" || userCuis.includes("*");
-
-      return hitos.filter(h => {
-        if (closedStates.includes(h.estado)) return false;
-        const isCritical = h._semaforo === "ROJO" || h.estado === "Paralizado / Resuelto";
-        const isDueSoon = h._dias !== null && h._dias <= thresholdDays;
-        if (!isCritical && !isDueSoon) return false;
-
-        if (hasAllAccess) return true;
-        return isGeneralTramiteCui(h.cui) || userCuis.includes(String(h.cui).trim());
-      });
-    }
-
-    function updateEmailAlertsSummary() {
-      const summaryEl = el("emailAlertsSummary");
-      if (!summaryEl) return;
-      const usersWithEmail = users.filter(u => u.email && u.email.includes("@"));
-      const closedStates = ["Conforme UEI", "Pagado", "Cerrado", "Atendido / Archivado"];
-      const urgentCount = hitos.filter(h =>
-        !closedStates.includes(h.estado) &&
-        (h._semaforo === "ROJO" || (h._dias !== null && h._dias <= 7))
-      ).length;
-      summaryEl.textContent = `${usersWithEmail.length} de ${users.length} usuario(s) con correo registrado · ${urgentCount} hito(s) crítico(s) o próximo(s) a vencer (≤ 7 días) hoy.`;
-    }
-
-    function openEmailAlertsModal() {
-      enrichHitos();
-      const listEl = el("emailAlertsModalList");
-      const usersWithEmail = users.filter(u => u.email && u.email.includes("@"));
-
-      if (!usersWithEmail.length) {
-        listEl.innerHTML = `
-          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5 text-center text-xs text-amber-800 space-y-1">
-            <strong class="block text-sm font-bold">Aún no hay correos electrónicos registrados</strong>
-            <p>Edita un usuario en la tabla superior y agrega su correo para habilitar las alertas automáticas.</p>
-          </div>
-        `;
-      } else {
-        const recipients = usersWithEmail.map(u => ({
-          user: u,
-          urgent: getUrgentHitosForUser(u, 7)
-        }));
-
-        listEl.innerHTML = recipients.map(({ user, urgent }) => {
-          const subject = encodeURIComponent(`[PMO UEI UNAC] Alerta: ${urgent.length} hito(s) crítico(s) o próximos a vencer`);
-          const bodyLines = [
-            `Hola ${user.username},`,
-            "",
-            `Se registran ${urgent.length} hito(s) crítico(s) o con vencimiento en los próximos 7 días:`,
-            "",
-            ...urgent.slice(0, 15).map(h => {
-              const labelCui = isGeneralTramiteCui(h.cui) ? "Gestión General UEI" : `CUI ${h.cui}`;
-              const plazo = h._dias === null ? "Sin fecha" : h._dias < 0 ? `Vencido hace ${Math.abs(h._dias)}d` : h._dias === 0 ? "Vence hoy" : `Vence en ${h._dias}d`;
-              return `- [${h._semaforo} | ${plazo}] ${labelCui}: ${h.hito} (Límite: ${formatDatePE(h.fechaLimite)})`;
-            }),
-            "",
-            "Ingresa al Tablero de Control PMO UEI – UNAC para actualizar su estado."
-          ];
-          const mailtoHref = `mailto:${encodeURIComponent(user.email)}?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-
-          const badgeCls = urgent.length > 0
-            ? "bg-red-100 text-red-700 border-red-200"
-            : "bg-emerald-100 text-emerald-700 border-emerald-200";
-
-          const previewItems = urgent.length > 0
-            ? `<ul class="mt-2.5 space-y-1.5 text-[11px] text-slate-600 border-t border-slate-100 pt-2.5">
-                ${urgent.slice(0, 5).map(h => `
-                  <li class="flex flex-wrap items-center gap-1.5">
-                    <span class="px-1.5 py-0.5 rounded font-bold text-[9px] border ${h._semaforo === "ROJO" ? "bg-red-50 text-red-700 border-red-200" : "bg-amber-50 text-amber-800 border-amber-200"}">${h._semaforo}</span>
-                    <span class="font-bold text-unac-dark">${escapeHtml(isGeneralTramiteCui(h.cui) ? "UEI" : "CUI " + h.cui)}:</span>
-                    <span class="truncate max-w-md">${escapeHtml(h.hito)}</span>
-                    <span class="text-slate-400">(${formatDatePE(h.fechaLimite)})</span>
-                  </li>
-                `).join("")}
-                ${urgent.length > 5 ? `<li class="text-slate-400 italic">...y ${urgent.length - 5} hito(s) más.</li>` : ""}
-              </ul>`
-            : `<p class="mt-2 text-[11px] text-slate-400 italic">Sin hitos urgentes dentro de su alcance hoy (no recibirá correo).</p>`;
-
-          return `
-            <div class="rounded-2xl border border-slate-200 bg-white p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-bold text-unac-dark">${escapeHtml(user.username)}</span>
-                    <span class="text-xs text-slate-500">${escapeHtml(user.email)}</span>
-                    <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${badgeCls}">${urgent.length} alerta(s)</span>
-                  </div>
-                </div>
-                ${urgent.length > 0
-                  ? `<a href="${mailtoHref}" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold inline-flex items-center gap-1.5 transition shrink-0">
-                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                      <span>Abrir en correo</span>
-                    </a>`
-                  : ``
-                }
-              </div>
-              ${previewItems}
-            </div>
-          `;
-        }).join("");
-      }
-
-      el("emailAlertsModal").classList.remove("hidden");
-      el("emailAlertsModal").classList.add("flex");
+    function openProfileModal() {
+      if (!currentUser || isVisitorUser()) return;
+      el("profileUserBadge").textContent = currentUser.username || "—";
+      const scopeTxt = currentUser.role === "ADMINISTRADOR"
+        ? "ADMINISTRADOR · Total"
+        : currentUser.role === "REVISOR"
+          ? "REVISOR · Solo lectura"
+          : `${currentUser.role || "USUARIO"} · ${formatUserScopeLabel(currentUser.cuis)}`;
+      el("profileRoleBadge").textContent = scopeTxt;
+      el("profileEmail").value = currentUser.email || "";
+      el("profileNewPass").value = "";
+      el("profileConfirmPass").value = "";
+      el("profileNewPass").type = "password";
+      el("profileConfirmPass").type = "password";
+      el("toggleProfilePassLabel").textContent = "Mostrar";
+      const iconWrap = el("toggleProfilePassIconWrap");
+      if (iconWrap) iconWrap.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5"></i>`;
+      el("profileError").classList.add("hidden");
+      el("profileError").textContent = "";
+      el("profileModal").classList.remove("hidden");
+      el("profileModal").classList.add("flex");
       lucide.createIcons();
     }
 
-    function closeEmailAlertsModal() {
-      el("emailAlertsModal").classList.add("hidden");
-      el("emailAlertsModal").classList.remove("flex");
+    function closeProfileModal() {
+      el("profileModal").classList.add("hidden");
+      el("profileModal").classList.remove("flex");
     }
 
-    el("btnOpenEmailAlertsModal").addEventListener("click", openEmailAlertsModal);
-    el("btnCloseEmailAlertsModal").addEventListener("click", closeEmailAlertsModal);
-    el("btnCancelEmailAlertsModal").addEventListener("click", closeEmailAlertsModal);
-    el("btnSendEmailAlertsNow").addEventListener("click", async () => {
-      const usersWithEmail = users.filter(u => u.email && u.email.includes("@"));
-      if (!usersWithEmail.length) {
-        showToast("Agrega al menos un correo en Usuarios antes de enviar alertas");
+    el("navProfileBtn").addEventListener("click", openProfileModal);
+    el("btnSidebarProfile").addEventListener("click", openProfileModal);
+    el("btnCloseProfileModal").addEventListener("click", closeProfileModal);
+    el("btnCancelProfileModal").addEventListener("click", closeProfileModal);
+
+    el("toggleProfilePassBtn").addEventListener("click", () => {
+      const p1 = el("profileNewPass");
+      const p2 = el("profileConfirmPass");
+      const show = p1.type === "password";
+      p1.type = show ? "text" : "password";
+      p2.type = show ? "text" : "password";
+      el("toggleProfilePassLabel").textContent = show ? "Ocultar" : "Mostrar";
+      const iconWrap = el("toggleProfilePassIconWrap");
+      if (iconWrap) {
+        iconWrap.innerHTML = `<i data-lucide="${show ? "eye-off" : "eye"}" class="w-3.5 h-3.5"></i>`;
+        lucide.createIcons();
+      }
+    });
+
+    el("profileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || isVisitorUser()) return;
+      const errEl = el("profileError");
+      const saveBtn = el("btnSaveProfile");
+      const showErr = (msg) => {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      };
+      errEl.classList.add("hidden");
+
+      const newEmail = el("profileEmail").value.trim().toLowerCase();
+      const newPass = el("profileNewPass").value.trim();
+      const confirmPass = el("profileConfirmPass").value.trim();
+
+      if (newPass.length > 0) {
+        if (newPass.length < 4) {
+          showErr("La nueva contraseña debe tener al menos 4 caracteres.");
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showErr("Las contraseñas no coinciden. Verifica ambos campos.");
+          return;
+        }
+      }
+
+      if (!cloudSyncedOk) {
+        showErr("Protección activa: primero sincroniza con Google Sheets usando el botón de actualizar.");
         return;
       }
-      await syncToSheets("send_alerts", {
-        thresholdDays: 7,
-        requestedBy: currentUser ? currentUser.username : "UEI"
-      });
-      showToast("Solicitud de envío de alertas enviada a Google Apps Script");
+
+      saveBtn.disabled = true;
+      try {
+        const cloudUsers = await fetchLatestUsersFromCloud();
+        const baseUsers = (cloudUsers && cloudUsers.length > 0) ? cloudUsers : users;
+        const myUsername = String(currentUser.username || "").trim().toUpperCase();
+        const idx = baseUsers.findIndex(u => String(u.username || "").trim().toUpperCase() === myUsername);
+        if (idx === -1) {
+          showErr("No se encontró tu usuario en Google Sheets. Vuelve a iniciar sesión.");
+          return;
+        }
+
+        const updatedUser = {
+          ...baseUsers[idx],
+          email: newEmail,
+          password: newPass.length > 0 ? newPass : baseUsers[idx].password
+        };
+        const nextUsers = baseUsers.map((u, i) => (i === idx ? updatedUser : { ...u }));
+        users = nextUsers;
+
+        const ok = await saveUsers();
+        if (!ok) {
+          users = baseUsers;
+          showErr("No se pudo guardar en Google Sheets. Intenta nuevamente.");
+          return;
+        }
+
+        currentUser = updatedUser;
+        saveSession(currentUser, currentTabName);
+        applyUserRoleUI();
+        if (currentUser.role === "ADMINISTRADOR") renderUsersTable();
+        closeProfileModal();
+        lucide.createIcons();
+        showToast("Tus datos de acceso se actualizaron correctamente");
+      } finally {
+        saveBtn.disabled = false;
+      }
     });
 
     // Cerrar modales con tecla Escape para mayor fluidez
@@ -4484,7 +4532,7 @@
         closeComprasModal();
         closeInvModal();
         closeUserModal();
-        closeEmailAlertsModal();
+        closeProfileModal();
       }
     });
 
