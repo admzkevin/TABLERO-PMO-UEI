@@ -390,6 +390,7 @@
       html.dark main .alert-filter-btn.bg-white,
       html.dark main .cartera-tipo-btn.bg-white,
       html.dark main .cartera-view-btn.bg-white,
+      html.dark main .pend-filter-chip.bg-white,
       html.dark main .tipo-hito-chip.bg-white {
         background-color: #263A59 !important;
         color: #FFFFFF !important;
@@ -678,6 +679,14 @@
               <span>Inicio · Dashboard</span>
             </span>
             <span id="navBadgeUrgent" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-white">0</span>
+          </button>
+
+          <button id="navPendientesBtn" data-tab="pendientes" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+              <span>Mis Pendientes</span>
+            </span>
+            <span id="navBadgePendientes" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-unac-gold text-unac-dark">0</span>
           </button>
 
           <button id="navCarteraBtn" data-tab="cartera" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
@@ -1468,6 +1477,78 @@
               <div id="sugerenciasListContainer" class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto custom-scroll"></div>
             </div>
           </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PESTAÑA 7: MIS PENDIENTES (HITOS ASIGNADOS AL USUARIO ACTIVO)     -->
+        <!-- ================================================================= -->
+        <section id="tab-pendientes" class="hidden space-y-4">
+          <!-- KPIs interactivos de pendientes personales -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
+            <button type="button" id="pendKpiAll" class="kpi-card text-left bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 hover:border-unac-mid transition">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Pendientes asignados</div>
+              <div id="pendCountTotal" class="text-xl sm:text-2xl font-extrabold text-unac-dark mt-0.5">0</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Hitos abiertos a tu cargo</div>
+            </button>
+            <button type="button" id="pendKpiRojo" class="kpi-card text-left bg-white rounded-2xl p-3.5 shadow-sm border border-red-200 hover:border-red-400 transition">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-red-700">Vencidos / Críticos</div>
+              <div id="pendCountRojo" class="text-xl sm:text-2xl font-extrabold text-red-600 mt-0.5">0</div>
+              <div class="text-[10px] text-red-600/80 mt-0.5">Requieren acción inmediata</div>
+            </button>
+            <button type="button" id="pendKpiSoon" class="kpi-card text-left bg-white rounded-2xl p-3.5 shadow-sm border border-amber-200 hover:border-amber-400 transition">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Vencen ≤ 7 días</div>
+              <div id="pendCountSoon" class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-0.5">0</div>
+              <div class="text-[10px] text-amber-700/80 mt-0.5">Próximos a vencer</div>
+            </button>
+            <button type="button" id="pendKpiClosed" class="kpi-card text-left bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-200 hover:border-emerald-400 transition">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Asignados cerrados</div>
+              <div id="pendCountClosed" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-0.5">0</div>
+              <div class="text-[10px] text-emerald-700/80 mt-0.5">Ver historial abajo ↓</div>
+            </button>
+          </div>
+
+          <!-- Lista principal de pendientes asignados -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-start sm:items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-unac-goldLight border border-unac-gold/40 text-unac-dark flex items-center justify-center shrink-0">
+                    <i data-lucide="clipboard-check" class="w-4 h-4 text-unac-gold"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Mis Hitos Pendientes Asignados</h2>
+                    <p id="pendSubtitle" class="text-[11px] text-slate-500 mt-0.5">Mostrando únicamente los hitos y trámites abiertos asignados a tu usuario.</p>
+                  </div>
+                </div>
+                <div class="relative w-full sm:w-60 no-print">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input id="pendSearch" type="text" placeholder="Buscar en mis pendientes..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:border-unac-mid focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl w-fit no-print">
+                <button type="button" data-pend-filter="ALL" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-unac-dark shadow-sm transition">Todos</button>
+                <button type="button" data-pend-filter="ROJO" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">Críticos</button>
+                <button type="button" data-pend-filter="SOON" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">Vencen ≤ 7d</button>
+                <button type="button" data-pend-filter="INVERSION" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">Obras</button>
+                <button type="button" data-pend-filter="TRAMITE" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">Trámites SGD</button>
+              </div>
+            </div>
+
+            <div id="pendientesListContainer" class="divide-y divide-slate-100"></div>
+          </div>
+
+          <!-- Historial plegable de hitos asignados ya cerrados -->
+          <details id="pendClosedDetails" class="bg-white rounded-2xl shadow-sm border border-slate-200 group">
+            <summary class="px-4 sm:px-5 py-3.5 cursor-pointer list-none flex items-center justify-between text-xs font-bold text-unac-dark select-none">
+              <span class="flex items-center gap-2">
+                <i data-lucide="check-check" class="w-4 h-4 text-emerald-600"></i>
+                <span>Ver mis hitos asignados ya cerrados (<span id="pendClosedSummaryCount">0</span>)</span>
+              </span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div id="pendClosedRecentList" class="divide-y divide-slate-100 border-t border-slate-100"></div>
+          </details>
         </section>
 
       </main>
@@ -2450,6 +2531,7 @@
     let currentUser = null;
     let currentTabName = "dashboard";
     let activeAlertFilter = "URGENT";
+    let activePendFilter = "ALL";
     let activeCarteraTipo = "ALL";
     const CARTERA_VIEW_KEY = "pmo_uei_cartera_view_v1";
     let activeCarteraView = (function () {
@@ -3238,8 +3320,8 @@
             ? "REVISOR · Solo lectura"
             : formatUserScopeLabel(currentUser.cuis);
 
-      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización, Mi Perfil, Buzón ni Exportar Excel)
-      ["navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "navProfileBtn", "navSugerenciasBtn", "btnSidebarProfile", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
+      // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización, Mi Perfil, Buzón, Mis Pendientes ni Exportar Excel)
+      ["navPendientesBtn", "navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "navProfileBtn", "navSugerenciasBtn", "btnSidebarProfile", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
         if (el(id)) el(id).classList.toggle("hidden", isVisitor);
       });
       document.querySelectorAll(".kpi-jump-hint").forEach(node => {
@@ -3292,6 +3374,10 @@
         title: "Inicio · Dashboard Ejecutivo PMO",
         subtitle: "Resumen en tiempo real, alertas críticas y estado general de inversiones"
       },
+      pendientes: {
+        title: "Mis Pendientes · Hitos Asignados",
+        subtitle: "Hitos y trámites abiertos asignados directamente a tu usuario con acceso rápido para gestionar y cerrar"
+      },
       cartera: {
         title: "Cartera Activa de Inversiones (CUI)",
         subtitle: "Control de avance físico por valorizaciones de obra y compras de equipamiento"
@@ -3336,7 +3422,7 @@
         btn.classList.toggle("text-blue-100", !active);
       });
 
-      ["dashboard", "cartera", "tablero", "guia", "usuarios", "sugerencias"].forEach(t => {
+      ["dashboard", "pendientes", "cartera", "tablero", "guia", "usuarios", "sugerencias"].forEach(t => {
         el(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
 
@@ -3344,6 +3430,7 @@
       el("pageHeaderTitle").textContent = meta.title;
       el("pageHeaderSubtitle").textContent = meta.subtitle;
       if (tabName === "sugerencias") renderSugerencias();
+      if (tabName === "pendientes") renderPendientes();
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -3998,6 +4085,193 @@
           }
         } else {
           sugBadge.classList.add("hidden");
+        }
+      }
+
+      const pendBadge = el("navBadgePendientes");
+      if (pendBadge) {
+        if (currentUser && !isVisitorUser()) {
+          const myUser = String(currentUser.username || "").trim().toUpperCase();
+          const myOpen = hitos.filter(h => !isHitoClosed(h) && String(h.assignedUser || "").trim().toUpperCase() === myUser);
+          if (myOpen.length > 0) {
+            const hasRojo = myOpen.some(h => h._semaforo === "ROJO");
+            pendBadge.textContent = myOpen.length;
+            pendBadge.className = hasRojo
+              ? "px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-white"
+              : "px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-unac-gold text-unac-dark";
+          } else {
+            pendBadge.classList.add("hidden");
+          }
+        } else {
+          pendBadge.classList.add("hidden");
+        }
+      }
+    }
+
+    function setPendFilter(val, shouldRender = true) {
+      activePendFilter = val || "ALL";
+      document.querySelectorAll(".pend-filter-chip").forEach(btn => {
+        const active = btn.dataset.pendFilter === activePendFilter;
+        btn.className = active
+          ? "pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-unac-dark shadow-sm transition"
+          : "pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition";
+      });
+      if (shouldRender) renderPendientes();
+    }
+
+    function renderPendientes() {
+      const container = el("pendientesListContainer");
+      const closedContainer = el("pendClosedRecentList");
+      if (!container || !currentUser || isVisitorUser()) return;
+
+      const myUser = String(currentUser.username || "").trim().toUpperCase();
+      if (el("pendSubtitle")) {
+        el("pendSubtitle").textContent = `Mostrando únicamente los hitos y trámites abiertos asignados a @${myUser}.`;
+      }
+
+      const myAssigned = hitos.filter(h => String(h.assignedUser || "").trim().toUpperCase() === myUser);
+      const myOpen = myAssigned.filter(h => !isHitoClosed(h));
+      const myClosed = myAssigned.filter(h => isHitoClosed(h)).sort((a, b) =>
+        String(b.cerradoAt || b.updatedAt || "").localeCompare(String(a.cerradoAt || a.updatedAt || ""))
+      );
+
+      const rojos = myOpen.filter(h => h._semaforo === "ROJO").length;
+      const soon = myOpen.filter(h => h._dias !== null && h._dias >= 0 && h._dias <= 7).length;
+
+      el("pendCountTotal").textContent = myOpen.length;
+      el("pendCountRojo").textContent = rojos;
+      el("pendCountSoon").textContent = soon;
+      el("pendCountClosed").textContent = myClosed.length;
+      el("pendClosedSummaryCount").textContent = myClosed.length;
+
+      const q = el("pendSearch") ? el("pendSearch").value.trim().toLowerCase() : "";
+      let visible = myOpen;
+      if (activePendFilter === "ROJO") visible = visible.filter(h => h._semaforo === "ROJO");
+      else if (activePendFilter === "SOON") visible = visible.filter(h => h._dias !== null && h._dias >= 0 && h._dias <= 7);
+      else if (activePendFilter === "INVERSION") visible = visible.filter(h => !h._isTramite);
+      else if (activePendFilter === "TRAMITE") visible = visible.filter(h => h._isTramite);
+
+      if (q) {
+        visible = visible.filter(h => {
+          const hay = [
+            h.cui, getInvName(h.cui), h.hito, h.frente, h.estado,
+            h.responsable, h.sustento, h.accion, h.plataformas,
+            h.tipoDoc || "", h.nroDoc || "", h.oficinaDestino || ""
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      if (!visible.length) {
+        container.innerHTML = `
+          <div class="py-12 px-4 text-center space-y-1.5">
+            <div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+              <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-700">
+              ${myOpen.length === 0 ? "¡Todo al día! No tienes hitos pendientes asignados." : "No hay pendientes que coincidan con el filtro actual."}
+            </p>
+            <p class="text-[11px] text-slate-400">
+              ${myOpen.length === 0 ? "Cuando te asignen un hito o trámite en la Matriz de Hitos, aparecerá automáticamente aquí." : "Prueba cambiando el filtro o limpiando el buscador."}
+            </p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = visible.map(h => {
+          const isRojo = h._semaforo === "ROJO";
+          const leftAccent = isRojo ? "border-l-4 border-l-red-500" : "border-l-4 border-l-amber-500";
+          const semPill = isRojo
+            ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-200 text-[10px] font-extrabold">ROJO</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold">ÁMBAR</span>`;
+          const tramiteBadge = h._isTramite
+            ? `<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-bold">SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)} ${escapeHtml(h._tramiteMeta.nroDoc)}</span>`
+            : ``;
+          const cuiLabel = isGeneralTramiteCui(h.cui)
+            ? `<span class="text-[11px] font-extrabold text-indigo-700">Gestión General UEI</span>`
+            : `<span class="text-[11px] font-extrabold text-unac-mid">CUI ${escapeHtml(h.cui)}</span>
+               <span class="text-[11px] text-slate-400 hidden sm:inline">·</span>
+               <span class="text-[11px] text-slate-500 font-medium break-words">${escapeHtml(getInvName(h.cui))}</span>`;
+          const editable = canEditHito(h);
+          const pct = Math.min(100, Math.max(0, Number(h.avance || 0)));
+
+          return `
+            <div class="p-4 hover:bg-slate-50/90 transition flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${leftAccent}">
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${semPill}
+                  ${formatDaysBadge(h._dias, h._semaforo)}
+                  ${tramiteBadge}
+                  <span class="px-2 py-0.5 rounded-md bg-blue-50 text-unac-mid border border-blue-200 text-[10px] font-bold">Asignado a @${escapeHtml(myUser)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold">${escapeHtml(h.estado)}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">${cuiLabel}</div>
+                <div class="text-xs sm:text-sm font-bold text-unac-dark leading-snug break-words">${escapeHtml(h.hito)}</div>
+                ${h.sustento ? `<div class="text-[11px] text-slate-600 break-words"><strong class="text-slate-500">Sustento:</strong> ${escapeHtml(h.sustento)}</div>` : ``}
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-600">
+                  <span><strong class="text-unac-dark">Próx. acción:</strong> ${escapeHtml(h.accion || "Por definir")}</span>
+                  <span class="text-slate-500">Límite: <strong class="text-slate-700">${formatDatePE(h.fechaLimite)}</strong></span>
+                  ${!h._isTramite ? `<span class="font-bold text-unac-mid">Avance: ${pct.toFixed(1)}%</span>` : ``}
+                  <span class="text-slate-400">Frente: ${escapeHtml(h.frente || "—")}</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+                ${editable
+                  ? `<button type="button" data-pend-close="${escapeHtml(h.id)}" class="btn-pend-close px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1">
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                      Cerrar
+                    </button>
+                    <button type="button" data-pend-edit="${escapeHtml(h.id)}" class="btn-pend-edit px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold transition flex items-center gap-1">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5 text-unac-gold"></i>
+                      Editar
+                    </button>`
+                  : ``
+                }
+                <button type="button" data-pend-view="${escapeHtml(h.cui)}" class="btn-pend-view px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                  Ver en matriz
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".btn-pend-close").forEach(btn => {
+          btn.addEventListener("click", () => openCloseHitoModal(btn.dataset.pendClose));
+        });
+        container.querySelectorAll(".btn-pend-edit").forEach(btn => {
+          btn.addEventListener("click", () => openEditHitoModal(btn.dataset.pendEdit));
+        });
+        container.querySelectorAll(".btn-pend-view").forEach(btn => {
+          btn.addEventListener("click", () => jumpToHitosWithFilter({ cui: btn.dataset.pendView }));
+        });
+      }
+
+      if (closedContainer) {
+        if (!myClosed.length) {
+          closedContainer.innerHTML = `<div class="py-6 px-4 text-center text-xs text-slate-400">Aún no tienes hitos asignados cerrados.</div>`;
+        } else {
+          closedContainer.innerHTML = myClosed.map(h => `
+            <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+              <div class="min-w-0 space-y-1 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[9.5px] font-extrabold">${escapeHtml(h.estado)}</span>
+                  <span class="font-bold text-unac-mid text-[11px]">${isGeneralTramiteCui(h.cui) ? "Gestión General UEI" : `CUI ${escapeHtml(h.cui)}`}</span>
+                  ${h.cerradoAt ? `<span class="text-[10px] text-slate-400">· Cerrado: ${formatDateTimePE(h.cerradoAt)}</span>` : ``}
+                </div>
+                <div class="font-bold text-slate-700 break-words">${escapeHtml(h.hito)}</div>
+                ${h.cierreDescripcion
+                  ? `<div class="text-[10.5px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 break-words"><strong>Cierre:</strong> ${escapeHtml(h.cierreDescripcion)}</div>`
+                  : ``
+                }
+              </div>
+              ${canEditHito(h)
+                ? `<button type="button" data-pend-closed-edit="${escapeHtml(h.id)}" class="btn-pend-closed-edit px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-unac-dark text-[11px] font-bold transition shrink-0 no-print">Ver / Editar</button>`
+                : ``
+              }
+            </div>
+          `).join("");
+          closedContainer.querySelectorAll(".btn-pend-closed-edit").forEach(btn => {
+            btn.addEventListener("click", () => openEditHitoModal(btn.dataset.pendClosedEdit));
+          });
         }
       }
     }
@@ -4718,9 +4992,37 @@
       renderDashboard();
       renderCartera();
       renderTable();
-      if (currentUser && !isVisitorUser()) renderSugerencias();
+      if (currentUser && !isVisitorUser()) {
+        renderPendientes();
+        renderSugerencias();
+      }
       if (currentUser && currentUser.role === "ADMINISTRADOR") renderUsersTable();
       lucide.createIcons();
+    }
+
+    document.querySelectorAll(".pend-filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setPendFilter(btn.dataset.pendFilter, true);
+        lucide.createIcons();
+      });
+    });
+    if (el("pendSearch")) {
+      el("pendSearch").addEventListener("input", () => {
+        renderPendientes();
+        lucide.createIcons();
+      });
+    }
+    if (el("pendKpiAll")) el("pendKpiAll").addEventListener("click", () => { setPendFilter("ALL", true); lucide.createIcons(); });
+    if (el("pendKpiRojo")) el("pendKpiRojo").addEventListener("click", () => { setPendFilter("ROJO", true); lucide.createIcons(); });
+    if (el("pendKpiSoon")) el("pendKpiSoon").addEventListener("click", () => { setPendFilter("SOON", true); lucide.createIcons(); });
+    if (el("pendKpiClosed")) {
+      el("pendKpiClosed").addEventListener("click", () => {
+        const det = el("pendClosedDetails");
+        if (det) {
+          det.open = true;
+          det.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
     }
 
     ["filterSearch", "filterCui", "filterFrente", "filterEstado", "filterAssignedUser"].forEach(id => {
