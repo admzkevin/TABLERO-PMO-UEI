@@ -16,6 +16,10 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Firebase Compat SDK (Firestore en tiempo real + Auth seguro) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -1326,10 +1330,16 @@
                   Exclusivo para Administradores. Crea, edita o elimina cuentas y asigna dinámicamente uno o varios CUI activos.
                 </p>
               </div>
-              <button id="btnNewUser" class="no-print px-3.5 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 border-b-2 border-unac-gold">
-                <i data-lucide="user-plus" class="w-4 h-4 text-unac-gold"></i>
-                + Nuevo Operador
-              </button>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <button id="btnMigrateSheetsToFirebase" type="button" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                  <i data-lucide="database" class="w-4 h-4"></i>
+                  <span>Importar desde Google Sheets</span>
+                </button>
+                <button id="btnNewUser" class="px-3.5 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 border-b-2 border-unac-gold">
+                  <i data-lucide="user-plus" class="w-4 h-4 text-unac-gold"></i>
+                  + Nuevo Operador
+                </button>
+              </div>
             </div>
 
             <div class="table-scroll overflow-x-auto border border-slate-200 rounded-xl">
@@ -1916,9 +1926,10 @@
           <label class="block text-[11px] font-semibold text-slate-600 mb-1">Usuario *</label>
           <input id="uUsername" required type="text" placeholder="Ej. OPERADOR5" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none uppercase" />
         </div>
-        <div>
+        <div id="uPasswordWrap">
           <label class="block text-[11px] font-semibold text-slate-600 mb-1">Contraseña *</label>
-          <input id="uPassword" required type="text" placeholder="Contraseña de acceso" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
+          <input id="uPassword" required type="text" placeholder="Contraseña de acceso" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none disabled:bg-slate-100 disabled:text-slate-500" />
+          <p id="uPasswordHint" class="hidden text-[10px] text-slate-400 mt-1"></p>
         </div>
         <div>
           <label for="uEmail" class="block text-[11px] font-semibold text-slate-600 mb-1">Correo electrónico <span class="text-slate-400 font-normal">(opcional)</span></label>
@@ -1986,6 +1997,10 @@
               <span id="toggleProfilePassIconWrap"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
               <span id="toggleProfilePassLabel">Mostrar</span>
             </button>
+          </div>
+          <div id="profileCurrentPassWrap" class="hidden">
+            <label for="profileCurrentPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Contraseña actual <span class="text-slate-400 font-normal">(requerida para cambiar clave)</span></label>
+            <input id="profileCurrentPass" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña actual" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
           </div>
           <div>
             <label for="profileNewPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Nueva contraseña</label>
@@ -2094,6 +2109,234 @@
     const DEFAULT_USERS = [
       { username: "UEI", password: "UEI2026", role: "ADMINISTRADOR", cuis: ["*"], email: "" }
     ];
+
+    // =========================================================================
+    // CONFIGURACIÓN FIREBASE (PEGA AQUÍ TUS 6 CREDENCIALES DE FIREBASE CONSOLE)
+    // Mientras apiKey/projectId estén vacíos, la app sigue operando con Google Sheets.
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAmsT4iEDs1j6U85ZHO5VTnBHHvv3g19_U",
+      authDomain: "tablero-pmo.firebaseapp.com",
+      projectId: "tablero-pmo",
+      storageBucket: "tablero-pmo.firebasestorage.app",
+      messagingSenderId: "602796099228",
+      appId: "1:602796099228:web:6b4a694001794783974f59",
+      measurementId: "G-SR3SZVG2R4"
+    };
+    const FIREBASE_AUTH_DOMAIN_ALIAS = "pmo-uei.unac.pe";
+    const USE_FIREBASE = Boolean(
+      FIREBASE_CONFIG.apiKey &&
+      FIREBASE_CONFIG.projectId &&
+      typeof firebase !== "undefined"
+    );
+    let fbApp = null, fbAuth = null, fbDb = null, fbAdminApp = null, fbAdminAuth = null;
+    let fbUnsubs = [];
+    let fbPrivateUnsubs = [];
+    let fbPublicStarted = false;
+
+    if (USE_FIREBASE) {
+      try {
+        fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+        fbAuth = fbApp.auth();
+        fbDb = fbApp.firestore();
+        fbDb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+        fbAdminApp = firebase.apps.find(a => a.name === "AdminUserCreator") || firebase.initializeApp(FIREBASE_CONFIG, "AdminUserCreator");
+        fbAdminAuth = fbAdminApp.auth();
+      } catch (fbInitErr) {
+        console.error("Error inicializando Firebase:", fbInitErr);
+      }
+    }
+
+    function usernameToAuthEmail(input) {
+      const clean = String(input || "").trim().toLowerCase();
+      if (!clean) return "";
+      if (clean.includes("@")) return clean;
+      return `${clean.replace(/[^a-z0-9._-]/g, "")}@${FIREBASE_AUTH_DOMAIN_ALIAS}`;
+    }
+
+    function stripPrivateFields(obj) {
+      const clean = {};
+      if (!obj || typeof obj !== "object") return clean;
+      Object.keys(obj).forEach(k => {
+        if (!k.startsWith("_") && obj[k] !== undefined) clean[k] = obj[k];
+      });
+      return clean;
+    }
+
+    async function syncFirestoreCollection(collectionName, items, keyField = "id") {
+      if (!USE_FIREBASE || !fbDb) return false;
+      const list = Array.isArray(items) ? items : [];
+      const colRef = fbDb.collection(collectionName);
+      const snap = await colRef.get();
+      const nextIds = new Set();
+      const ops = [];
+
+      list.forEach(item => {
+        if (!item) return;
+        const docId = String(item[keyField] || "").trim();
+        if (!docId) return;
+        nextIds.add(docId);
+        ops.push({ type: "set", ref: colRef.doc(docId), data: stripPrivateFields(item) });
+      });
+
+      snap.docs.forEach(doc => {
+        if (!nextIds.has(doc.id)) {
+          ops.push({ type: "delete", ref: doc.ref });
+        }
+      });
+
+      const CHUNK = 400;
+      for (let i = 0; i < ops.length; i += CHUNK) {
+        const batch = fbDb.batch();
+        ops.slice(i, i + CHUNK).forEach(op => {
+          if (op.type === "set") batch.set(op.ref, op.data, { merge: false });
+          else batch.delete(op.ref);
+        });
+        await batch.commit();
+      }
+      return true;
+    }
+
+    function stopFirebasePrivateListeners() {
+      fbPrivateUnsubs.forEach(fn => { try { fn(); } catch (_e) {} });
+      fbPrivateUnsubs = [];
+    }
+
+    function startFirebasePrivateListeners(userObj) {
+      stopFirebasePrivateListeners();
+      if (!USE_FIREBASE || !fbDb || !userObj || isVisitorUser()) return;
+
+      if (userObj.role === "ADMINISTRADOR") {
+        const unsubUsers = fbDb.collection("users").onSnapshot(snap => {
+          users = snap.docs.map(d => {
+            const data = d.data() || {};
+            return {
+              uid: d.id,
+              username: String(data.username || "").trim().toUpperCase(),
+              authEmail: String(data.authEmail || "").trim().toLowerCase(),
+              email: String(data.email || "").trim().toLowerCase(),
+              role: String(data.role || "REVISOR").trim().toUpperCase(),
+              cuis: Array.isArray(data.cuis) ? data.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
+              password: ""
+            };
+          }).sort((a, b) => a.username.localeCompare(b.username));
+          if (currentTabName === "usuarios" || currentUser) {
+            populateAssignedUserSelectors();
+            if (currentUser && currentUser.role === "ADMINISTRADOR") {
+              renderUsersTable();
+              lucide.createIcons();
+            }
+          }
+        }, err => console.warn("Error leyendo usuarios:", err));
+
+        const unsubSugs = fbDb.collection("sugerencias").onSnapshot(snap => {
+          sugerencias = normalizeSugerenciasList(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+          saveDataCache();
+          renderSidebarBadges();
+          if (currentTabName === "sugerencias") {
+            renderSugerencias();
+            lucide.createIcons();
+          }
+        }, err => console.warn("Error leyendo sugerencias:", err));
+
+        fbPrivateUnsubs.push(unsubUsers, unsubSugs);
+      } else if (userObj.uid) {
+        const unsubMe = fbDb.collection("users").doc(userObj.uid).onSnapshot(doc => {
+          if (!doc.exists) return;
+          const data = doc.data() || {};
+          currentUser = {
+            ...currentUser,
+            uid: doc.id,
+            username: String(data.username || currentUser.username || "").trim().toUpperCase(),
+            email: String(data.email || "").trim().toLowerCase(),
+            role: String(data.role || currentUser.role || "REVISOR").trim().toUpperCase(),
+            cuis: Array.isArray(data.cuis) ? data.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"]
+          };
+          saveSession(currentUser, currentTabName);
+          applyUserRoleUI();
+        }, err => console.warn("Error leyendo perfil:", err));
+
+        const unsubMySugs = fbDb.collection("sugerencias").where("uid", "==", userObj.uid).onSnapshot(snap => {
+          sugerencias = normalizeSugerenciasList(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+          saveDataCache();
+          if (currentTabName === "sugerencias") {
+            renderSugerencias();
+            lucide.createIcons();
+          }
+        }, err => console.warn("Error leyendo mis sugerencias:", err));
+
+        fbPrivateUnsubs.push(unsubMe, unsubMySugs);
+      }
+    }
+
+    function startFirebasePublicListeners() {
+      if (!USE_FIREBASE || !fbDb || fbPublicStarted) return;
+      fbPublicStarted = true;
+      setSyncStatus("loading", "Conectando a Firebase...");
+
+      const markOnline = () => {
+        sheetsReady = true;
+        cloudSyncedOk = true;
+        setSyncStatus("online", "Tiempo real");
+        const submitBtn = el("loginSubmitBtn");
+        const submitTxt = el("loginSubmitText");
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitTxt) submitTxt.textContent = "Ingresar al Tablero UEI";
+      };
+
+      const onFbErr = (label) => (err) => {
+        console.error(`Error Firestore (${label}):`, err);
+        cloudSyncedOk = false;
+        sheetsReady = true;
+        setSyncStatus("offline", "Sin conexión a Firebase");
+      };
+
+      fbUnsubs.push(
+        fbDb.collection("inversiones").onSnapshot(snap => {
+          inversiones = snap.docs
+            .map(d => ({ ...d.data(), cui: String(d.data().cui || d.id).trim() }))
+            .filter(inv => inv.cui !== "")
+            .map(inv => ({ ...inv, tipo: getInvTipo(inv) }));
+          saveDataCache();
+          markOnline();
+          if (currentUser) renderAll();
+        }, onFbErr("inversiones")),
+
+        fbDb.collection("hitos").onSnapshot(snap => {
+          hitos = snap.docs
+            .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
+            .filter(h => h && String(h.cui || "").trim() !== "" && String(h.hito || "").trim() !== "")
+            .map(h => ({
+              ...h,
+              cui: String(h.cui).trim(),
+              assignedUser: String(h.assignedUser || "").trim().toUpperCase()
+            }));
+          saveDataCache();
+          markOnline();
+          if (currentUser) renderAll();
+        }, onFbErr("hitos")),
+
+        fbDb.collection("valorizaciones").onSnapshot(snap => {
+          valorizaciones = snap.docs
+            .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
+            .filter(v => v && String(v.cui || "").trim() !== "")
+            .map(v => ({ ...v, cui: String(v.cui).trim() }));
+          saveDataCache();
+          markOnline();
+          if (currentUser) renderAll();
+        }, onFbErr("valorizaciones")),
+
+        fbDb.collection("compras").onSnapshot(snap => {
+          compras = snap.docs
+            .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
+            .filter(c => c && String(c.cui || "").trim() !== "")
+            .map(c => ({ ...c, cui: String(c.cui).trim() }));
+          saveDataCache();
+          markOnline();
+          if (currentUser) renderAll();
+        }, onFbErr("compras"))
+      );
+    }
 
     // =========================================================================
     // CONEXIÓN ROBUSTA A GOOGLE SHEETS + INDICADOR DE ESTADO EN VIVO
@@ -2289,23 +2532,23 @@
       if (state === "loading") {
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0";
         if (lbl) lbl.textContent = "Sincronizando...";
-        if (timeLbl) timeLbl.textContent = detailText || "Consultando Google Sheets";
+        if (timeLbl) timeLbl.textContent = detailText || (USE_FIREBASE ? "Consultando Firebase" : "Consultando Google Sheets");
         if (loginDot) loginDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
-        if (loginTxt) loginTxt.textContent = "Sincronizando base de datos Google Sheets...";
+        if (loginTxt) loginTxt.textContent = USE_FIREBASE ? "Conectando con Firebase en tiempo real..." : "Sincronizando base de datos Google Sheets...";
         if (refreshIcon) refreshIcon.classList.add("animate-spin");
       } else if (state === "online") {
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0";
-        if (lbl) lbl.textContent = "Google Sheets en línea";
+        if (lbl) lbl.textContent = USE_FIREBASE ? "Firebase en tiempo real" : "Google Sheets en línea";
         if (timeLbl) timeLbl.textContent = detailText || `Actualizado ${nowStr}`;
         if (loginDot) loginDot.className = "w-2 h-2 rounded-full bg-emerald-500";
-        if (loginTxt) loginTxt.textContent = "Conectado a Google Sheets · UEI UNAC";
+        if (loginTxt) loginTxt.textContent = USE_FIREBASE ? "Conectado a Firebase · UEI UNAC" : "Conectado a Google Sheets · UEI UNAC";
         if (refreshIcon) refreshIcon.classList.remove("animate-spin");
       } else {
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-red-400 shrink-0";
         if (lbl) lbl.textContent = "Modo local (Sin red)";
         if (timeLbl) timeLbl.textContent = detailText || "Usando respaldo local";
         if (loginDot) loginDot.className = "w-2 h-2 rounded-full bg-red-500";
-        if (loginTxt) loginTxt.textContent = "Sin conexión a Sheets · Usando respaldo local";
+        if (loginTxt) loginTxt.textContent = USE_FIREBASE ? "Sin conexión a Firebase · Respaldo local" : "Sin conexión a Sheets · Usando respaldo local";
         if (refreshIcon) refreshIcon.classList.remove("animate-spin");
       }
     }
@@ -2326,6 +2569,12 @@
     }
 
     async function loadFromSheets(isManualRefresh = false) {
+      if (USE_FIREBASE) {
+        startFirebasePublicListeners();
+        if (currentUser && !isVisitorUser()) startFirebasePrivateListeners(currentUser);
+        if (isManualRefresh) showToast("Sincronizado en tiempo real con Firebase");
+        return;
+      }
       const submitBtn = el("loginSubmitBtn");
       const submitTxt = el("loginSubmitText");
       if (submitBtn && !isManualRefresh) submitBtn.disabled = true;
@@ -2422,6 +2671,7 @@
         .filter(s => s && String(s.asunto || s.mensaje || "").trim() !== "")
         .map(s => ({
           id: String(s.id || ("sug-" + Math.random().toString(36).slice(2, 8))),
+          uid: String(s.uid || "").trim(),
           fecha: String(s.fecha || ""),
           usuario: String(s.usuario || "").trim().toUpperCase(),
           rol: String(s.rol || "USUARIO").trim().toUpperCase(),
@@ -2438,6 +2688,17 @@
     }
 
     async function fetchLatestSugerenciasFromCloud() {
+      if (USE_FIREBASE && fbDb && currentUser && !isVisitorUser()) {
+        try {
+          const ref = currentUser.role === "ADMINISTRADOR"
+            ? fbDb.collection("sugerencias")
+            : fbDb.collection("sugerencias").where("uid", "==", currentUser.uid || "");
+          const snap = await ref.get();
+          return normalizeSugerenciasList(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+        } catch (_e) {
+          return null;
+        }
+      }
       try {
         const res = await fetch(`${SHEETS_API_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return null;
@@ -2449,6 +2710,14 @@
     }
 
     async function fetchLatestUsersFromCloud() {
+      if (USE_FIREBASE && fbDb && currentUser && currentUser.role === "ADMINISTRADOR") {
+        try {
+          const snap = await fbDb.collection("users").get();
+          return snap.docs.map(d => ({ uid: d.id, ...d.data(), password: "" }));
+        } catch (_e) {
+          return null;
+        }
+      }
       try {
         const res = await fetch(`${SHEETS_API_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return null;
@@ -2461,6 +2730,32 @@
     }
 
     async function syncToSheets(type, payload) {
+      if (USE_FIREBASE && fbDb) {
+        if (type === "users") {
+          // En Firebase Auth los usuarios se administran por UID individual en #userForm / #profileForm / .btn-del-user
+          return true;
+        }
+        const keyMap = {
+          inversiones: "cui",
+          hitos: "id",
+          valorizaciones: "id",
+          compras: "id",
+          sugerencias: "id"
+        };
+        const keyField = keyMap[type];
+        if (!keyField) return false;
+        setSyncStatus("loading", "Guardando en Firebase...");
+        try {
+          await syncFirestoreCollection(type, payload, keyField);
+          setSyncStatus("online", "Tiempo real");
+          return true;
+        } catch (e) {
+          console.error(`Error guardando ${type} en Firestore:`, e);
+          setSyncStatus("offline", "Sin permiso o sin red");
+          showToast("Error al guardar en Firebase: " + (e.message || e.code || ""));
+          return false;
+        }
+      }
       if (!cloudSyncedOk) {
         showToast("Protección activa: sincroniza con Google Sheets antes de guardar cambios");
         return false;
@@ -2712,11 +3007,74 @@
 
     el("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const u = el("loginUser").value.trim().toUpperCase();
+      const p = el("loginPass").value.trim();
+      const rememberChecked = el("loginRemember") ? el("loginRemember").checked : true;
+
+      if (USE_FIREBASE && fbAuth && fbDb) {
+        const submitBtn = el("loginSubmitBtn");
+        const submitTxt = el("loginSubmitText");
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitTxt) submitTxt.textContent = "Verificando acceso seguro...";
+        try {
+          const authEmail = usernameToAuthEmail(u);
+          await fbAuth.setPersistence(
+            rememberChecked ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION
+          );
+          const cred = await fbAuth.signInWithEmailAndPassword(authEmail, p);
+          const docRef = fbDb.collection("users").doc(cred.user.uid);
+          const snap = await docRef.get();
+          let profile = null;
+          if (snap.exists) {
+            const d = snap.data() || {};
+            profile = {
+              uid: cred.user.uid,
+              username: String(d.username || u).trim().toUpperCase(),
+              authEmail,
+              email: String(d.email || "").trim().toLowerCase(),
+              role: String(d.role || "REVISOR").trim().toUpperCase(),
+              cuis: Array.isArray(d.cuis) ? d.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
+              password: ""
+            };
+          } else if (u === "UEI" || authEmail === `uei@${FIREBASE_AUTH_DOMAIN_ALIAS}`) {
+            // Primer ingreso administrador: crea automáticamente el perfil maestro en Firestore
+            profile = {
+              uid: cred.user.uid,
+              username: "UEI",
+              authEmail,
+              email: "",
+              role: "ADMINISTRADOR",
+              cuis: ["*"],
+              password: "",
+              createdAt: new Date().toISOString()
+            };
+            await docRef.set(stripPrivateFields(profile));
+          } else {
+            await fbAuth.signOut();
+            throw new Error("Tu cuenta no tiene perfil asignado en Firestore. Solicítalo al administrador UEI.");
+          }
+
+          el("loginError").classList.add("hidden");
+          currentUser = profile;
+          saveSession(currentUser, "dashboard", rememberChecked);
+          startFirebasePrivateListeners(currentUser);
+          enterApp("dashboard");
+        } catch (err) {
+          console.error("Error login Firebase:", err);
+          const errBox = el("loginError");
+          errBox.classList.remove("hidden", "animate-shake");
+          void errBox.offsetWidth;
+          errBox.classList.add("animate-shake");
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitTxt) submitTxt.textContent = "Ingresar al Tablero UEI";
+        }
+        return;
+      }
+
       if (!sheetsReady) {
         await loadFromSheets(false);
       }
-      const u = el("loginUser").value.trim().toUpperCase();
-      const p = el("loginPass").value.trim();
       const found = users.find(
         x => String(x.username || "").trim().toUpperCase() === u &&
              String(x.password ?? "").trim() === p
@@ -2730,7 +3088,6 @@
       }
       el("loginError").classList.add("hidden");
       currentUser = found;
-      const rememberChecked = el("loginRemember") ? el("loginRemember").checked : true;
       saveSession(currentUser, "dashboard", rememberChecked);
       enterApp("dashboard");
     });
@@ -2744,6 +3101,10 @@
     });
 
     function performLogout(toastMessage = "") {
+      stopFirebasePrivateListeners();
+      if (USE_FIREBASE && fbAuth && fbAuth.currentUser) {
+        fbAuth.signOut().catch(() => {});
+      }
       clearSession();
       clearDataCache();
       currentUser = null;
@@ -2788,6 +3149,9 @@
       });
 
       el("navUsersBtn").classList.toggle("hidden", !isAdmin || isVisitor);
+      if (el("btnMigrateSheetsToFirebase")) {
+        el("btnMigrateSheetsToFirebase").classList.toggle("hidden", !(USE_FIREBASE && isAdmin && !isVisitor));
+      }
       el("btnNewInversion").classList.toggle("hidden", !isAdmin || isVisitor);
       el("btnNewHito").classList.toggle("hidden", !canCreateHito());
       if (el("btnNewTramite")) el("btnNewTramite").classList.toggle("hidden", !canCreateHito());
@@ -4133,11 +4497,15 @@
           ? `<span class="inline-flex items-center gap-1.5 text-slate-700 font-medium"><i data-lucide="mail" class="w-3.5 h-3.5 text-unac-mid shrink-0"></i>${escapeHtml(u.email)}</span>`
           : `<span class="text-[11px] text-slate-400 italic">Sin correo</span>`;
 
+        const passHtml = USE_FIREBASE
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold"><i data-lucide="shield-check" class="w-3 h-3"></i>Protegida (Auth)</span>`
+          : `<span class="font-mono text-slate-600">${escapeHtml(u.password)}</span>`;
+
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4 font-bold text-unac-dark">${escapeHtml(u.username)}</td>
             <td class="py-3 px-4">${emailHtml}</td>
-            <td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(u.password)}</td>
+            <td class="py-3 px-4">${passHtml}</td>
             <td class="py-3 px-4">
               <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${roleBadge}">${escapeHtml(u.role)}</span>
             </td>
@@ -4145,7 +4513,7 @@
             <td class="py-3 px-4 text-center whitespace-nowrap space-x-1 no-print">
               <button data-eu="${escapeHtml(u.username)}" class="btn-edit-user px-2.5 py-1 rounded-lg bg-unac-mid hover:bg-unac-dark text-white text-[11px] font-semibold">Editar</button>
               ${u.username !== "UEI"
-                ? `<button data-du="${escapeHtml(u.username)}" class="btn-del-user px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-semibold">Eliminar</button>`
+                ? `<button data-du="${escapeHtml(u.username)}" data-duid="${escapeHtml(u.uid || "")}" class="btn-del-user px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-semibold">Eliminar</button>`
                 : `<span class="text-[10px] text-slate-400 font-medium px-2">Principal</span>`
               }
             </td>
@@ -4158,11 +4526,37 @@
       });
       tbody.querySelectorAll(".btn-del-user").forEach(btn => {
         btn.addEventListener("click", async () => {
+          const targetUsername = String(btn.dataset.du || "").trim().toUpperCase();
+          const targetUid = String(btn.dataset.duid || "").trim();
+
+          if (USE_FIREBASE && fbDb) {
+            if (!targetUid) {
+              showToast("No se encontró el UID del usuario en Firebase");
+              return;
+            }
+            if (currentUser && currentUser.uid === targetUid) {
+              showToast("No puedes eliminar tu propia cuenta activa");
+              return;
+            }
+            const remaining = users.filter(x => x.uid !== targetUid);
+            if (!remaining.some(u => String(u.role || "").trim().toUpperCase() === "ADMINISTRADOR")) {
+              showToast("Protección activa: debe existir al menos un ADMINISTRADOR");
+              return;
+            }
+            try {
+              await fbDb.collection("users").doc(targetUid).delete();
+              showToast(`Perfil ${targetUsername} eliminado de Firestore`);
+            } catch (err) {
+              console.error("Error eliminando usuario:", err);
+              showToast("No se pudo eliminar: " + (err.message || err.code || ""));
+            }
+            return;
+          }
+
           if (!cloudSyncedOk) {
             showToast("Protección activa: sincroniza con Google Sheets antes de eliminar");
             return;
           }
-          const targetUsername = String(btn.dataset.du || "").trim().toUpperCase();
           const cloudUsers = await fetchLatestUsersFromCloud();
           const baseUsers = (cloudUsers && cloudUsers.length > 0) ? cloudUsers : users;
           const nextUsers = baseUsers.filter(x => x.username !== targetUsername);
@@ -4793,13 +5187,30 @@
 
     function openUserModal(username = "") {
       el("editUserOriginal").value = username;
+      const passEl = el("uPassword");
+      const passHint = el("uPasswordHint");
+      const passWrap = el("uPasswordWrap");
+
       if (username) {
         const u = users.find(x => x.username === username);
         if (!u) return;
         el("userModalTitle").textContent = `Editar Usuario: ${u.username}`;
         el("uUsername").value = u.username;
-        el("uUsername").disabled = (u.username === "UEI");
-        el("uPassword").value = u.password;
+        el("uUsername").disabled = (u.username === "UEI" || USE_FIREBASE);
+        if (USE_FIREBASE) {
+          passEl.value = "";
+          passEl.required = false;
+          passEl.disabled = true;
+          passWrap.classList.add("opacity-70");
+          passHint.textContent = "En Firebase Auth cada usuario cambia su clave desde Mi Perfil.";
+          passHint.classList.remove("hidden");
+        } else {
+          passEl.value = u.password;
+          passEl.required = true;
+          passEl.disabled = false;
+          passWrap.classList.remove("opacity-70");
+          passHint.classList.add("hidden");
+        }
         el("uEmail").value = u.email || "";
         el("uRole").value = u.role;
         renderUserCuiCheckboxes(u.cuis || []);
@@ -4807,7 +5218,16 @@
         el("userModalTitle").textContent = "Nuevo Operador";
         el("uUsername").value = "";
         el("uUsername").disabled = false;
-        el("uPassword").value = "";
+        passEl.value = "";
+        passEl.required = true;
+        passEl.disabled = false;
+        passWrap.classList.remove("opacity-70");
+        if (USE_FIREBASE) {
+          passHint.textContent = "Mínimo 6 caracteres (cifrada automáticamente en Firebase Auth).";
+          passHint.classList.remove("hidden");
+        } else {
+          passHint.classList.add("hidden");
+        }
         el("uEmail").value = "";
         el("uRole").value = "USUARIO";
         renderUserCuiCheckboxes(inversiones.length ? [GENERAL_TRAMITE_CUI, String(inversiones[0].cui)] : [GENERAL_TRAMITE_CUI]);
@@ -4845,6 +5265,57 @@
           showToast("Seleccione al menos un CUI para el rol USUARIO");
           return;
         }
+      }
+
+      if (USE_FIREBASE && fbDb && fbAdminAuth) {
+        try {
+          if (orig) {
+            const target = users.find(x => x.username === orig);
+            if (!target || !target.uid) {
+              showToast("No se encontró el UID del usuario en Firebase");
+              return;
+            }
+            await fbDb.collection("users").doc(target.uid).update({
+              role,
+              cuis,
+              email,
+              updatedAt: new Date().toISOString()
+            });
+            showToast(`Usuario ${username} actualizado en Firebase`);
+          } else {
+            if (password.length < 6) {
+              showToast("En Firebase Auth la contraseña debe tener al menos 6 caracteres");
+              return;
+            }
+            if (users.some(x => x.username === username)) {
+              showToast("Ese nombre de usuario ya existe");
+              return;
+            }
+            const authEmail = usernameToAuthEmail(username);
+            const cred = await fbAdminAuth.createUserWithEmailAndPassword(authEmail, password);
+            const newUid = cred.user.uid;
+            await fbAdminAuth.signOut();
+            await fbDb.collection("users").doc(newUid).set({
+              uid: newUid,
+              username,
+              authEmail,
+              email,
+              role,
+              cuis,
+              createdAt: new Date().toISOString()
+            });
+            showToast(`Usuario ${username} creado de forma segura en Firebase`);
+          }
+          closeUserModal();
+        } catch (err) {
+          console.error("Error guardando usuario en Firebase:", err);
+          if (err && err.code === "auth/email-already-in-use") {
+            showToast("Ese usuario ya existe en Firebase Authentication");
+          } else {
+            showToast("Error al guardar en Firebase: " + (err.message || err.code || ""));
+          }
+        }
+        return;
       }
 
       if (!cloudSyncedOk) {
@@ -5099,6 +5570,11 @@
           : `${currentUser.role || "USUARIO"} · ${formatUserScopeLabel(currentUser.cuis)}`;
       el("profileRoleBadge").textContent = scopeTxt;
       el("profileEmail").value = currentUser.email || "";
+      if (el("profileCurrentPassWrap")) el("profileCurrentPassWrap").classList.toggle("hidden", !USE_FIREBASE);
+      if (el("profileCurrentPass")) {
+        el("profileCurrentPass").value = "";
+        el("profileCurrentPass").type = "password";
+      }
       el("profileNewPass").value = "";
       el("profileConfirmPass").value = "";
       el("profileNewPass").type = "password";
@@ -5129,9 +5605,11 @@
     });
 
     el("toggleProfilePassBtn").addEventListener("click", () => {
+      const p0 = el("profileCurrentPass");
       const p1 = el("profileNewPass");
       const p2 = el("profileConfirmPass");
       const show = p1.type === "password";
+      if (p0) p0.type = show ? "text" : "password";
       p1.type = show ? "text" : "password";
       p2.type = show ? "text" : "password";
       el("toggleProfilePassLabel").textContent = show ? "Ocultar" : "Mostrar";
@@ -5154,18 +5632,55 @@
       errEl.classList.add("hidden");
 
       const newEmail = el("profileEmail").value.trim().toLowerCase();
+      const currentPass = el("profileCurrentPass") ? el("profileCurrentPass").value.trim() : "";
       const newPass = el("profileNewPass").value.trim();
       const confirmPass = el("profileConfirmPass").value.trim();
 
+      const minLen = USE_FIREBASE ? 6 : 4;
       if (newPass.length > 0) {
-        if (newPass.length < 4) {
-          showErr("La nueva contraseña debe tener al menos 4 caracteres.");
+        if (newPass.length < minLen) {
+          showErr(`La nueva contraseña debe tener al menos ${minLen} caracteres.`);
           return;
         }
         if (newPass !== confirmPass) {
           showErr("Las contraseñas no coinciden. Verifica ambos campos.");
           return;
         }
+        if (USE_FIREBASE && !currentPass) {
+          showErr("Ingresa tu contraseña actual para confirmar el cambio.");
+          return;
+        }
+      }
+
+      if (USE_FIREBASE && fbAuth && fbAuth.currentUser && fbDb) {
+        saveBtn.disabled = true;
+        try {
+          if (newPass.length > 0) {
+            const cred = firebase.auth.EmailAuthProvider.credential(fbAuth.currentUser.email, currentPass);
+            await fbAuth.currentUser.reauthenticateWithCredential(cred);
+            await fbAuth.currentUser.updatePassword(newPass);
+          }
+          await fbDb.collection("users").doc(currentUser.uid).update({
+            email: newEmail,
+            updatedAt: new Date().toISOString()
+          });
+          currentUser = { ...currentUser, email: newEmail };
+          saveSession(currentUser, currentTabName);
+          applyUserRoleUI();
+          closeProfileModal();
+          lucide.createIcons();
+          showToast(newPass.length > 0 ? "Correo y contraseña actualizados de forma segura" : "Correo electrónico actualizado");
+        } catch (err) {
+          console.error("Error actualizando perfil Firebase:", err);
+          if (err && (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential")) {
+            showErr("La contraseña actual no es correcta.");
+          } else {
+            showErr("No se pudo actualizar: " + (err.message || err.code || ""));
+          }
+        } finally {
+          saveBtn.disabled = false;
+        }
+        return;
       }
 
       if (!cloudSyncedOk) {
@@ -5320,6 +5835,15 @@
         container.querySelectorAll(".btn-del-sug").forEach(btn => {
           btn.addEventListener("click", async () => {
             const targetId = btn.dataset.delSug;
+            if (USE_FIREBASE && fbDb) {
+              try {
+                await fbDb.collection("sugerencias").doc(targetId).delete();
+                showToast("Registro eliminado del Buzón");
+              } catch (err) {
+                showToast("No se pudo eliminar: " + (err.message || err.code || ""));
+              }
+              return;
+            }
             const cloudList = cloudSyncedOk ? await fetchLatestSugerenciasFromCloud() : null;
             const baseList = cloudList !== null ? cloudList : sugerencias;
             sugerencias = baseList.filter(x => x.id !== targetId);
@@ -5374,6 +5898,7 @@
       try {
         const newItem = {
           id: "sug-" + Date.now(),
+          uid: currentUser.uid || "",
           fecha: new Date().toISOString(),
           usuario: String(currentUser.username || "").trim().toUpperCase(),
           rol: String(currentUser.role || "USUARIO").trim().toUpperCase(),
@@ -5387,6 +5912,13 @@
           respondidoPor: "",
           respondidoAt: ""
         };
+        if (USE_FIREBASE && fbDb) {
+          await fbDb.collection("sugerencias").doc(newItem.id).set(stripPrivateFields(newItem));
+          el("sugAsunto").value = "";
+          el("sugMensaje").value = "";
+          showToast("Tu envío se registró en el Buzón UEI");
+          return;
+        }
         const cloudList = cloudSyncedOk ? await fetchLatestSugerenciasFromCloud() : null;
         const baseList = cloudList !== null ? cloudList : sugerencias;
         sugerencias = [newItem, ...baseList];
@@ -5412,6 +5944,17 @@
       const btn = el("btnSaveSugReply");
       btn.disabled = true;
       try {
+        if (USE_FIREBASE && fbDb) {
+          await fbDb.collection("sugerencias").doc(id).update({
+            estado: el("sugReplyEstado").value,
+            respuesta: el("sugReplyText").value.trim(),
+            respondidoPor: String(currentUser.username || "UEI").trim().toUpperCase(),
+            respondidoAt: new Date().toISOString()
+          });
+          closeSugReplyModal();
+          showToast("Respuesta guardada correctamente");
+          return;
+        }
         const cloudList = cloudSyncedOk ? await fetchLatestSugerenciasFromCloud() : null;
         const baseList = cloudList !== null ? cloudList : sugerencias;
         const idx = baseList.findIndex(x => x.id === id);
@@ -5454,10 +5997,92 @@
       }
     });
 
+    // Botón Admin: Migración en 1 clic desde Google Sheets hacia Firebase Firestore
+    if (el("btnMigrateSheetsToFirebase")) {
+      el("btnMigrateSheetsToFirebase").addEventListener("click", async () => {
+        if (!USE_FIREBASE || !fbDb || !currentUser || currentUser.role !== "ADMINISTRADOR") return;
+        const btn = el("btnMigrateSheetsToFirebase");
+        btn.disabled = true;
+        showToast("Leyendo datos actuales desde Google Sheets...");
+        try {
+          const res = await fetch(`${SHEETS_API_URL}?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error("Error HTTP " + res.status);
+          const data = await res.json();
+
+          const srcInvs = Array.isArray(data.inversiones)
+            ? data.inversiones.filter(x => x && String(x.cui || "").trim() !== "").map(x => ({ ...x, cui: String(x.cui).trim(), tipo: getInvTipo(x) }))
+            : [];
+          const srcHitos = Array.isArray(data.hitos)
+            ? data.hitos.filter(x => x && String(x.cui || "").trim() !== "" && String(x.hito || "").trim() !== "").map(x => ({ ...x, id: String(x.id || ("h-" + Math.random().toString(36).slice(2, 8))), cui: String(x.cui).trim(), assignedUser: String(x.assignedUser || "").trim().toUpperCase() }))
+            : [];
+          const srcVals = Array.isArray(data.valorizaciones)
+            ? data.valorizaciones.filter(x => x && String(x.cui || "").trim() !== "").map(x => ({ ...x, id: String(x.id || ("v-" + Math.random().toString(36).slice(2, 8))), cui: String(x.cui).trim() }))
+            : [];
+          const srcComps = Array.isArray(data.compras)
+            ? data.compras.filter(x => x && String(x.cui || "").trim() !== "").map(x => ({ ...x, id: String(x.id || ("c-" + Math.random().toString(36).slice(2, 8))), cui: String(x.cui).trim() }))
+            : [];
+          const srcSugs = Array.isArray(data.sugerencias) ? normalizeSugerenciasList(data.sugerencias) : [];
+
+          if (srcInvs.length) await syncFirestoreCollection("inversiones", srcInvs, "cui");
+          if (srcHitos.length) await syncFirestoreCollection("hitos", srcHitos, "id");
+          if (srcVals.length) await syncFirestoreCollection("valorizaciones", srcVals, "id");
+          if (srcComps.length) await syncFirestoreCollection("compras", srcComps, "id");
+          if (srcSugs.length) await syncFirestoreCollection("sugerencias", srcSugs, "id");
+
+          showToast(`Migración completa: ${srcInvs.length} CUI, ${srcHitos.length} hitos, ${srcVals.length} val., ${srcComps.length} compras.`);
+        } catch (err) {
+          console.error("Error migrando a Firebase:", err);
+          showToast("No se pudo migrar desde Sheets: " + (err.message || err));
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
     // Restaurar sesión activa y caché de datos reales al cargar o presionar F5
     (function initSessionAndData() {
       applyThemeUI();
       loadDataCache();
+
+      if (USE_FIREBASE && fbAuth && fbDb) {
+        startFirebasePublicListeners();
+        fbAuth.onAuthStateChanged(async (fbUser) => {
+          if (fbUser) {
+            try {
+              const snap = await fbDb.collection("users").doc(fbUser.uid).get();
+              if (snap.exists) {
+                const d = snap.data() || {};
+                currentUser = {
+                  uid: fbUser.uid,
+                  username: String(d.username || "").trim().toUpperCase(),
+                  authEmail: String(d.authEmail || fbUser.email || "").trim().toLowerCase(),
+                  email: String(d.email || "").trim().toLowerCase(),
+                  role: String(d.role || "REVISOR").trim().toUpperCase(),
+                  cuis: Array.isArray(d.cuis) ? d.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
+                  password: ""
+                };
+                const saved = readSession();
+                const tabToOpen = (saved && saved.user && saved.user.username === currentUser.username)
+                  ? (saved.tab || "dashboard")
+                  : "dashboard";
+                saveSession(currentUser, tabToOpen);
+                startFirebasePrivateListeners(currentUser);
+                enterApp(tabToOpen);
+              }
+            } catch (err) {
+              console.warn("No se pudo restaurar perfil Firebase:", err);
+            }
+          } else {
+            const saved = readSession();
+            if (saved && saved.user && String(saved.user.role || "").toUpperCase() === "VISITANTE") {
+              currentUser = saved.user;
+              enterApp("dashboard");
+            }
+          }
+        });
+        return;
+      }
+
       const saved = readSession();
       if (saved && saved.user) {
         if (el("loginRemember")) el("loginRemember").checked = saved.remember !== false;
