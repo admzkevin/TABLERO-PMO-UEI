@@ -982,7 +982,7 @@
                     <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Alertas Críticas y Próximos a Vencer</h2>
                     <span id="urgentCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700 border border-red-200">0 requieren atención</span>
                   </div>
-                  <p class="text-xs text-slate-500 mt-0.5">Hitos vencidos, paralizados, observados o con vencimiento en los próximos 7 días.</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Hitos vencidos, paralizados o con vencimiento en los próximos 3 días.</p>
                 </div>
               </div>
 
@@ -995,7 +995,7 @@
                   Solo Rojos
                 </button>
                 <button type="button" data-alert-filter="SOON" class="alert-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">
-                  Vencen ≤ 7d
+                  Vencen ≤ 3d
                 </button>
               </div>
             </div>
@@ -1056,15 +1056,15 @@
             <div class="px-5 pb-4 pt-1 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs border-t border-slate-100">
               <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800">
                 <strong class="block text-red-700 mb-0.5">ROJO (Crítico)</strong>
-                Estado = <em>Paralizado / Resuelto</em> o fecha límite vencida (&lt; hoy) sin estar Conforme, Pagado ni Cerrado.
+                Estado = <em>Paralizado / Resuelto</em> o fecha límite vencida (&lt; hoy) sin estar cerrado.
               </div>
               <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800">
                 <strong class="block text-amber-700 mb-0.5">ÁMBAR (Alerta)</strong>
-                Estado en <em>Observado, En Abastecimiento, En trámite, Por definir</em> o vence en ≤ 7 días.
+                Hito abierto cuyo vencimiento ocurre hoy o dentro de los próximos ≤ 3 días.
               </div>
               <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
-                <strong class="block text-emerald-700 mb-0.5">VERDE (Conforme)</strong>
-                Estado en <em>Conforme UEI, Pagado</em> o <em>Cerrado</em>.
+                <strong class="block text-emerald-700 mb-0.5">VERDE (En plazo / Conforme)</strong>
+                Hito abierto con más de 3 días de plazo (&gt; 3 días) o en estado <em>Conforme UEI, Pagado, Cerrado</em> o <em>Atendido / Archivado</em>.
               </div>
             </div>
           </details>
@@ -1264,19 +1264,19 @@
               <div class="p-4 rounded-xl bg-red-50 border border-red-200">
                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold text-[10px] mb-2">ROJO · CRÍTICO</span>
                 <p class="text-red-900 leading-relaxed">
-                  Se activa cuando el estado es <strong>Paralizado / Resuelto</strong> o cuando la fecha límite ya venció (<strong>&lt; hoy</strong>) y el hito no está en estado Conforme UEI, Pagado ni Cerrado.
+                  Se activa cuando el estado es <strong>Paralizado / Resuelto</strong> o cuando la fecha límite ya venció (<strong>&lt; hoy</strong>) y el hito aún no está cerrado.
                 </p>
               </div>
               <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-600 text-white font-bold text-[10px] mb-2">ÁMBAR · ALERTA</span>
                 <p class="text-amber-900 leading-relaxed">
-                  Se activa cuando el estado es <strong>Observado</strong>, <strong>En Abastecimiento</strong>, <strong>En trámite</strong>, <strong>Por definir</strong> o cuando faltan <strong>≤ 7 días</strong> para su vencimiento.
+                  Se activa cuando el hito está abierto y faltan <strong>≤ 3 días</strong> para su vencimiento (incluyendo si vence hoy).
                 </p>
               </div>
               <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[10px] mb-2">VERDE · CONFORME</span>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[10px] mb-2">VERDE · EN PLAZO / CONFORME</span>
                 <p class="text-emerald-900 leading-relaxed">
-                  Se activa únicamente cuando el trámite alcanzó estado <strong>Conforme UEI</strong>, <strong>Pagado</strong> o <strong>Cerrado</strong>.
+                  Se activa cuando el hito abierto tiene más de 3 días de plazo (<strong>&gt; 3 días</strong>) o cuando alcanzó estado <strong>Conforme UEI</strong>, <strong>Pagado</strong>, <strong>Cerrado</strong> o <strong>Atendido / Archivado</strong>.
                 </p>
               </div>
             </div>
@@ -1324,7 +1324,7 @@
             </h3>
             <ul class="list-disc list-inside text-xs text-slate-600 space-y-1.5 leading-relaxed">
               <li><strong>Tarjetas KPI interactivas:</strong> Haz clic en las tarjetas <em>Rojo</em>, <em>Ámbar</em>, <em>Verde</em> o <em>Total de Hitos</em> del inicio para saltar directamente a esos registros filtrados.</li>
-              <li><strong>Panel de Alertas Críticas:</strong> Desde la pantalla principal puedes identificar qué trámites ya vencieron o vencen en los próximos 7 días y abrir su edición con un solo clic.</li>
+              <li><strong>Panel de Alertas Críticas:</strong> Desde la pantalla principal puedes identificar qué trámites ya vencieron o vencen en los próximos 3 días y abrir su edición con un solo clic.</li>
               <li><strong>Gráficos interactivos:</strong> Haz clic sobre cualquier sector del gráfico circular o barra de CUI para inspeccionar sus hitos específicos.</li>
               <li><strong>Sincronización en vivo:</strong> En la esquina inferior izquierda del menú lateral puedes verificar el estado de conexión con Google Sheets y pulsar el botón de recarga cuando desees traer cambios recientes de otros operadores.</li>
             </ul>
@@ -1496,7 +1496,7 @@
               <div class="text-[10px] text-red-600/80 mt-0.5">Requieren acción inmediata</div>
             </button>
             <button type="button" id="pendKpiSoon" class="kpi-card text-left bg-white rounded-2xl p-3.5 shadow-sm border border-amber-200 hover:border-amber-400 transition">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Vencen ≤ 7 días</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Vencen ≤ 3 días</div>
               <div id="pendCountSoon" class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-0.5">0</div>
               <div class="text-[10px] text-amber-700/80 mt-0.5">Próximos a vencer</div>
             </button>
@@ -1529,7 +1529,7 @@
               <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl w-fit no-print">
                 <button type="button" data-pend-filter="ALL" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-unac-dark shadow-sm transition">Todos</button>
                 <button type="button" data-pend-filter="ROJO" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">Críticos</button>
-                <button type="button" data-pend-filter="SOON" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">Vencen ≤ 7d</button>
+                <button type="button" data-pend-filter="SOON" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">Vencen ≤ 3d</button>
                 <button type="button" data-pend-filter="INVERSION" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">Obras</button>
                 <button type="button" data-pend-filter="TRAMITE" class="pend-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-unac-dark transition">Trámites SGD</button>
               </div>
@@ -3060,22 +3060,20 @@
 
     function calcSemaforo(estado, fechaLimite) {
       const closedStates = ["Conforme UEI", "Pagado", "Cerrado", "Atendido / Archivado"];
-      const amberStates = ["Observado", "En Abastecimiento", "En trámite", "Por definir", "Derivado / Pendiente respuesta"];
       const dias = calcDaysToDue(fechaLimite);
 
       if (estado === "Paralizado / Resuelto") return "ROJO";
-      if (dias !== null && dias < 0 && !closedStates.includes(estado)) return "ROJO";
       if (closedStates.includes(estado)) return "VERDE";
-      if (amberStates.includes(estado)) return "ÁMBAR";
-      if (dias !== null && dias <= 7 && !closedStates.includes(estado)) return "ÁMBAR";
-      return "ÁMBAR";
+      if (dias !== null && dias < 0) return "ROJO";
+      if (dias !== null && dias <= 3) return "ÁMBAR";
+      return "VERDE";
     }
 
-    function formatDaysBadge(dias, semaforo) {
-      if (dias === null) return `<span class="text-[11px] text-slate-400">Sin fecha</span>`;
-      if (semaforo === "VERDE") {
+    function formatDaysBadge(dias, semaforo, isClosed = false) {
+      if (isClosed) {
         return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">Atendido</span>`;
       }
+      if (dias === null) return `<span class="text-[11px] text-slate-400">Sin fecha</span>`;
       if (dias < 0) {
         const abs = Math.abs(dias);
         return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-50 text-red-700 text-[10px] font-bold border border-red-200">Vencido hace ${abs}d</span>`;
@@ -3086,10 +3084,10 @@
       if (dias === 1) {
         return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold border border-amber-300">Vence mañana</span>`;
       }
-      if (dias <= 7) {
+      if (dias <= 3) {
         return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold border border-amber-200">Vence en ${dias}d</span>`;
       }
-      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">En ${dias}d</span>`;
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-semibold border border-emerald-200">En plazo (${dias}d)</span>`;
     }
 
     function formatDatePE(dateStr) {
@@ -3932,10 +3930,7 @@
 
     function renderAlertsPanel() {
       const container = el("alertsListContainer");
-      const allUrgent = hitos.filter(h =>
-        h._semaforo === "ROJO" ||
-        (h._semaforo === "ÁMBAR" && ((h._dias !== null && h._dias <= 7) || h.estado === "Observado"))
-      );
+      const allUrgent = hitos.filter(h => h._semaforo === "ROJO" || h._semaforo === "ÁMBAR");
 
       el("urgentCountBadge").textContent = `${allUrgent.length} requieren atención`;
 
@@ -3943,7 +3938,7 @@
       if (activeAlertFilter === "ROJO") {
         items = hitos.filter(h => h._semaforo === "ROJO");
       } else if (activeAlertFilter === "SOON") {
-        items = hitos.filter(h => h._semaforo !== "VERDE" && h._dias !== null && h._dias >= 0 && h._dias <= 7);
+        items = hitos.filter(h => h._semaforo === "ÁMBAR");
       }
 
       if (!items.length) {
@@ -3992,7 +3987,7 @@
             <div class="space-y-1.5 min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 ${semPill}
-                ${formatDaysBadge(h._dias, h._semaforo)}
+                ${formatDaysBadge(h._dias, h._semaforo, isHitoClosed(h))}
                 ${tramiteBadge}
                 ${cuiLabel}
                 <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold">${escapeHtml(h.estado)}</span>
@@ -4136,7 +4131,7 @@
       );
 
       const rojos = myOpen.filter(h => h._semaforo === "ROJO").length;
-      const soon = myOpen.filter(h => h._dias !== null && h._dias >= 0 && h._dias <= 7).length;
+      const soon = myOpen.filter(h => h._semaforo === "ÁMBAR").length;
 
       el("pendCountTotal").textContent = myOpen.length;
       el("pendCountRojo").textContent = rojos;
@@ -4147,7 +4142,7 @@
       const q = el("pendSearch") ? el("pendSearch").value.trim().toLowerCase() : "";
       let visible = myOpen;
       if (activePendFilter === "ROJO") visible = visible.filter(h => h._semaforo === "ROJO");
-      else if (activePendFilter === "SOON") visible = visible.filter(h => h._dias !== null && h._dias >= 0 && h._dias <= 7);
+      else if (activePendFilter === "SOON") visible = visible.filter(h => h._semaforo === "ÁMBAR");
       else if (activePendFilter === "INVERSION") visible = visible.filter(h => !h._isTramite);
       else if (activePendFilter === "TRAMITE") visible = visible.filter(h => h._isTramite);
 
@@ -4179,10 +4174,17 @@
       } else {
         container.innerHTML = visible.map(h => {
           const isRojo = h._semaforo === "ROJO";
-          const leftAccent = isRojo ? "border-l-4 border-l-red-500" : "border-l-4 border-l-amber-500";
+          const isAmbar = h._semaforo === "ÁMBAR";
+          const leftAccent = isRojo
+            ? "border-l-4 border-l-red-500"
+            : isAmbar
+              ? "border-l-4 border-l-amber-500"
+              : "border-l-4 border-l-emerald-500";
           const semPill = isRojo
             ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-200 text-[10px] font-extrabold">ROJO</span>`
-            : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold">ÁMBAR</span>`;
+            : isAmbar
+              ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold">ÁMBAR</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold">VERDE</span>`;
           const tramiteBadge = h._isTramite
             ? `<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-bold">SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)} ${escapeHtml(h._tramiteMeta.nroDoc)}</span>`
             : ``;
@@ -4199,7 +4201,7 @@
               <div class="space-y-1.5 min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5">
                   ${semPill}
-                  ${formatDaysBadge(h._dias, h._semaforo)}
+                  ${formatDaysBadge(h._dias, h._semaforo, false)}
                   ${tramiteBadge}
                   <span class="px-2 py-0.5 rounded-md bg-blue-50 text-unac-mid border border-blue-200 text-[10px] font-bold">Asignado a @${escapeHtml(myUser)}</span>
                   <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold">${escapeHtml(h.estado)}</span>
@@ -4746,8 +4748,9 @@
                <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-unac-dark text-[9.5px] font-extrabold border border-slate-200">${escapeHtml(h._tramiteMeta.nroDoc)}</span>
              </div>`
           : ``;
+        const closed = isHitoClosed(h);
         const avanceMiniHtml = h._isTramite
-          ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[9.5px] font-bold border ${h._semaforo === "VERDE" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-indigo-50 text-indigo-700 border-indigo-200"}">${h._semaforo === "VERDE" ? "Atendido" : "Doc. SGD"}</span>`
+          ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[9.5px] font-bold border ${closed ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-indigo-50 text-indigo-700 border-indigo-200"}">${closed ? "Atendido" : "Doc. SGD"}</span>`
           : `<div class="mt-1.5 flex items-center gap-1.5">
                <div class="w-12 h-1.5 bg-slate-200 rounded-full overflow-hidden shrink-0">
                  <div class="h-full bg-unac-mid rounded-full" style="width:${pct}%"></div>
@@ -4758,7 +4761,6 @@
           ? `<div class="text-[9.5px] text-indigo-700 font-semibold mt-1 break-words">→ ${escapeHtml(h._tramiteMeta.oficinaDestino)}</div>`
           : (h.plataformas ? `<div class="mt-1"><span class="text-[9px] font-semibold text-unac-mid bg-unac-light px-1.5 py-0.5 rounded inline-block break-words">${escapeHtml(h.plataformas)}</span></div>` : ``);
 
-        const closed = isHitoClosed(h);
         const cierreHtml = h.cierreDescripcion
           ? `<div class="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1 break-words"><strong class="font-bold">Cierre${h.cerradoPor ? ` (${escapeHtml(h.cerradoPor)})` : ""}:</strong> ${escapeHtml(h.cierreDescripcion)}</div>`
           : ``;
@@ -4780,7 +4782,7 @@
             <td class="py-2.5 px-2.5 space-y-1 break-words">
               <div><span class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${semCls}">${h._semaforo}</span></div>
               <div><span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[9.5px] leading-tight">${escapeHtml(h.estado)}</span></div>
-              <div>${formatDaysBadge(h._dias, h._semaforo)}</div>
+              <div>${formatDaysBadge(h._dias, h._semaforo, closed)}</div>
               <div class="text-[9.5px] text-slate-500 leading-tight pt-0.5">
                 <div>Ini: ${formatDatePE(h.fechaInicio)}</div>
                 <div class="font-bold text-slate-700">Lím: ${formatDatePE(h.fechaLimite)}</div>
@@ -4827,7 +4829,7 @@
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1">
                 <span class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${semCls}">${h._semaforo}</span>
-                ${formatDaysBadge(h._dias, h._semaforo)}
+                ${formatDaysBadge(h._dias, h._semaforo, closed)}
               </div>
               <span class="text-[10px] font-bold text-slate-600 shrink-0">${formatDatePE(h.fechaLimite)}</span>
             </div>
