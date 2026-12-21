@@ -128,6 +128,7 @@
       html.dark #userModal .bg-white,
       html.dark #profileModal .bg-white,
       html.dark #sugReplyModal .bg-white,
+      html.dark #closeHitoModal .bg-white,
       html.dark #loginScreen .lg\:col-span-7,
       html.dark #loginScreen .lg\:col-span-7 .bg-white {
         background-color: #152033 !important;
@@ -151,6 +152,7 @@
       html.dark #userModal .bg-slate-50,
       html.dark #profileModal .bg-slate-50,
       html.dark #sugReplyModal .bg-slate-50,
+      html.dark #closeHitoModal .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50\/60 {
         background-color: #0F172A !important;
@@ -166,6 +168,7 @@
       html.dark #userModal .bg-slate-100,
       html.dark #profileModal .bg-slate-100,
       html.dark #sugReplyModal .bg-slate-100,
+      html.dark #closeHitoModal .bg-slate-100,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-100,
       html.dark main .bg-slate-200,
       html.dark main .bg-slate-200\/70,
@@ -215,6 +218,9 @@
       html.dark #sugReplyModal .border-slate-100,
       html.dark #sugReplyModal .border-slate-200,
       html.dark #sugReplyModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+      html.dark #closeHitoModal .border-slate-100,
+      html.dark #closeHitoModal .border-slate-200,
+      html.dark #closeHitoModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
       html.dark #loginScreen .lg\:col-span-7 .border-slate-100,
       html.dark #loginScreen .lg\:col-span-7 .border-slate-200,
       html.dark #loginScreen .lg\:col-span-7 .border-slate-200\/70 {
@@ -421,6 +427,7 @@
       #userModal,
       #profileModal,
       #sugReplyModal,
+      #closeHitoModal,
       .no-print {
         display: none !important;
       }
@@ -2079,6 +2086,52 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL: CERRAR HITO CON DESCRIPCIÓN OBLIGATORIA                        -->
+  <!-- ===================================================================== -->
+  <div id="closeHitoModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
+        <div>
+          <h3 class="text-base font-bold flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            Cerrar Hito / Entregable
+          </h3>
+          <p class="text-[11px] text-blue-100">Registra una breve descripción o sustento de cierre para marcar este hito como concluido.</p>
+        </div>
+        <button id="btnCloseCloseHitoModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="closeHitoForm" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm custom-scroll">
+        <input type="hidden" id="closeHitoId" />
+        <div id="closeHitoSummary" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1"></div>
+        <div>
+          <label for="closeHitoEstado" class="block text-[11px] font-semibold text-slate-600 mb-1">Estado de cierre *</label>
+          <select id="closeHitoEstado" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
+            <option value="Cerrado">Cerrado</option>
+            <option value="Conforme UEI">Conforme UEI</option>
+            <option value="Pagado">Pagado</option>
+            <option value="Atendido / Archivado">Atendido / Archivado</option>
+          </select>
+        </div>
+        <div>
+          <label for="closeHitoDesc" class="block text-[11px] font-semibold text-slate-600 mb-1">Descripción / Sustento de cierre *</label>
+          <textarea id="closeHitoDesc" required rows="4" placeholder="Ej. Se otorgó conformidad mediante Informe N.° 120-2026-UEI y se derivó a DIGA para trámite final..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none"></textarea>
+          <p class="text-[10px] text-slate-400 mt-1">Obligatorio (mínimo 5 caracteres). Quedará registrado con tu usuario y fecha/hora.</p>
+        </div>
+        <div id="closeHitoError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-3 py-2 text-xs font-semibold"></div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="btnCancelCloseHitoModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Cancelar</button>
+          <button type="submit" id="btnConfirmCloseHito" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm inline-flex items-center gap-1.5 transition">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <span>Confirmar cierre</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-unac-dark text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 border border-unac-gold/40">
     <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
@@ -2197,6 +2250,45 @@
       return true;
     }
 
+    async function fbSaveDoc(collectionName, docId, item) {
+      if (!USE_FIREBASE || !fbDb) return false;
+      const id = String(docId || "").trim();
+      if (!id) return false;
+      setSyncStatus("loading", "Guardando en Firebase...");
+      try {
+        await fbDb.collection(collectionName).doc(id).set(stripPrivateFields(item), { merge: true });
+        setSyncStatus("online", "Tiempo real");
+        return true;
+      } catch (e) {
+        console.error(`Error guardando ${collectionName}/${id}:`, e);
+        setSyncStatus("offline", "Sin permiso o sin red");
+        showToast("No se pudo guardar en Firebase: " + (e.message || e.code || ""));
+        return false;
+      }
+    }
+
+    async function fbDeleteDoc(collectionName, docId) {
+      if (!USE_FIREBASE || !fbDb) return false;
+      const id = String(docId || "").trim();
+      if (!id) return false;
+      setSyncStatus("loading", "Eliminando en Firebase...");
+      try {
+        await fbDb.collection(collectionName).doc(id).delete();
+        setSyncStatus("online", "Tiempo real");
+        return true;
+      } catch (e) {
+        console.error(`Error eliminando ${collectionName}/${id}:`, e);
+        setSyncStatus("offline", "Sin permiso o sin red");
+        showToast("No se pudo eliminar en Firebase: " + (e.message || e.code || ""));
+        return false;
+      }
+    }
+
+    const CLOSED_HITO_STATES = ["Conforme UEI", "Pagado", "Cerrado", "Atendido / Archivado"];
+    function isHitoClosed(h) {
+      return Boolean(h && CLOSED_HITO_STATES.includes(String(h.estado || "").trim()));
+    }
+
     function stopFirebasePrivateListeners() {
       fbPrivateUnsubs.forEach(fn => { try { fn(); } catch (_e) {} });
       fbPrivateUnsubs = [];
@@ -2309,7 +2401,10 @@
             .map(h => ({
               ...h,
               cui: String(h.cui).trim(),
-              assignedUser: String(h.assignedUser || "").trim().toUpperCase()
+              assignedUser: String(h.assignedUser || "").trim().toUpperCase(),
+              cierreDescripcion: String(h.cierreDescripcion || "").trim(),
+              cerradoPor: String(h.cerradoPor || "").trim(),
+              cerradoAt: String(h.cerradoAt || "").trim()
             }));
           saveDataCache();
           markOnline();
@@ -2608,7 +2703,10 @@
           .map(h => ({
             ...h,
             cui: String(h.cui).trim(),
-            assignedUser: String(h.assignedUser || "").trim().toUpperCase()
+            assignedUser: String(h.assignedUser || "").trim().toUpperCase(),
+            cierreDescripcion: String(h.cierreDescripcion || "").trim(),
+            cerradoPor: String(h.cerradoPor || "").trim(),
+            cerradoAt: String(h.cerradoAt || "").trim()
           }));
 
         valorizaciones = Array.isArray(data.valorizaciones)
@@ -3838,7 +3936,14 @@
                     ? `<button type="button" data-alert-edit="${escapeHtml(h.id)}" class="btn-alert-edit px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold transition flex items-center gap-1.5">
                         <i data-lucide="pencil" class="w-3.5 h-3.5 text-unac-gold"></i>
                         Gestionar
-                      </button>`
+                      </button>
+                      ${!isHitoClosed(h)
+                        ? `<button type="button" data-alert-close="${escapeHtml(h.id)}" class="btn-alert-close px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                            Cerrar
+                          </button>`
+                        : ``
+                      }`
                     : ``
                   }
                   <button type="button" data-alert-view="${escapeHtml(h.cui)}" class="btn-alert-view px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
@@ -3852,6 +3957,9 @@
 
       container.querySelectorAll(".btn-alert-edit").forEach(btn => {
         btn.addEventListener("click", () => openEditHitoModal(btn.dataset.alertEdit));
+      });
+      container.querySelectorAll(".btn-alert-close").forEach(btn => {
+        btn.addEventListener("click", () => openCloseHitoModal(btn.dataset.alertClose));
       });
       container.querySelectorAll(".btn-alert-view").forEach(btn => {
         btn.addEventListener("click", () => jumpToHitosWithFilter({ cui: btn.dataset.alertView }));
@@ -4376,10 +4484,15 @@
           ? `<div class="text-[9.5px] text-indigo-700 font-semibold mt-1 break-words">→ ${escapeHtml(h._tramiteMeta.oficinaDestino)}</div>`
           : (h.plataformas ? `<div class="mt-1"><span class="text-[9px] font-semibold text-unac-mid bg-unac-light px-1.5 py-0.5 rounded inline-block break-words">${escapeHtml(h.plataformas)}</span></div>` : ``);
 
-        return { h, semCls, editable, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml };
+        const closed = isHitoClosed(h);
+        const cierreHtml = h.cierreDescripcion
+          ? `<div class="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1 break-words"><strong class="font-bold">Cierre${h.cerradoPor ? ` (${escapeHtml(h.cerradoPor)})` : ""}:</strong> ${escapeHtml(h.cierreDescripcion)}</div>`
+          : ``;
+
+        return { h, semCls, editable, closed, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml };
       });
 
-      tbody.innerHTML = mapped.map(({ h, semCls, editable, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => {
+      tbody.innerHTML = mapped.map(({ h, semCls, editable, closed, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => {
         const cuiCellHtml = isGeneralTramiteCui(h.cui)
           ? `<span class="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9.5px] font-extrabold">Gestión UEI</span>
              <div class="text-[10px] text-slate-500 leading-snug mt-0.5">Trámite sin CUI</div>
@@ -4416,10 +4529,17 @@
             <td class="py-2.5 px-2.5 space-y-1 leading-snug break-words">
               <div class="text-[10.5px] text-slate-600"><span class="font-semibold text-slate-500">Sustento:</span> ${escapeHtml(h.sustento || "—")}</div>
               <div class="text-[10.5px] text-unac-dark bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-1"><span class="font-bold">Próx.:</span> ${escapeHtml(h.accion || "—")}</div>
+              ${cierreHtml}
             </td>
             <td class="py-2.5 px-1.5 text-center no-print">
               ${editable
-                ? `<button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Editar</button>`
+                ? `<div class="flex flex-col gap-1 items-stretch">
+                     <button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Editar</button>
+                     ${!closed
+                       ? `<button data-close-hito="${escapeHtml(h.id)}" class="btn-close-hito px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition">Cerrar</button>`
+                       : `<span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5">Cerrado</span>`
+                     }
+                   </div>`
                 : `<span class="text-[9.5px] text-slate-400 font-medium">Lectura</span>`
               }
             </td>
@@ -4428,7 +4548,7 @@
       }).join("");
 
       if (mobileBody) {
-        mobileBody.innerHTML = mapped.map(({ h, semCls, editable, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => `
+        mobileBody.innerHTML = mapped.map(({ h, semCls, editable, closed, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => `
           <div class="border border-slate-200 rounded-2xl p-3 bg-white space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1">
@@ -4452,17 +4572,24 @@
               ${h.responsable ? `<span>· ${escapeHtml(h.responsable)}</span>` : ``}
               ${assignedBadge}
             </div>
-            ${(h.sustento || h.accion)
+            ${(h.sustento || h.accion || cierreHtml)
               ? `<div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2 text-[10.5px] space-y-1 break-words">
                   ${h.sustento ? `<div class="text-slate-600"><strong>Sustento:</strong> ${escapeHtml(h.sustento)}</div>` : ``}
                   ${h.accion ? `<div class="text-unac-dark"><strong>Próx. acción:</strong> ${escapeHtml(h.accion)}</div>` : ``}
+                  ${cierreHtml}
                 </div>`
               : ``
             }
             <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 no-print">
               <span class="text-[9.5px] text-slate-400">Act.: ${escapeHtml(h.updatedBy || "—")}</span>
               ${editable
-                ? `<button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-3 py-1 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[10.5px] font-bold transition">Editar</button>`
+                ? `<div class="flex items-center gap-1.5">
+                     ${!closed
+                       ? `<button data-close-hito="${escapeHtml(h.id)}" class="btn-close-hito px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold transition">Cerrar</button>`
+                       : `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">Cerrado</span>`
+                     }
+                     <button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-3 py-1 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[10.5px] font-bold transition">Editar</button>
+                   </div>`
                 : `<span class="text-[10px] text-slate-400 font-medium">Lectura</span>`
               }
             </div>
@@ -4471,10 +4598,16 @@
         mobileBody.querySelectorAll(".btn-edit-hito").forEach(btn => {
           btn.addEventListener("click", () => openEditHitoModal(btn.dataset.edit));
         });
+        mobileBody.querySelectorAll(".btn-close-hito").forEach(btn => {
+          btn.addEventListener("click", () => openCloseHitoModal(btn.dataset.closeHito));
+        });
       }
 
       tbody.querySelectorAll(".btn-edit-hito").forEach(btn => {
         btn.addEventListener("click", () => openEditHitoModal(btn.dataset.edit));
+      });
+      tbody.querySelectorAll(".btn-close-hito").forEach(btn => {
+        btn.addEventListener("click", () => openCloseHitoModal(btn.dataset.closeHito));
       });
     }
 
@@ -4787,15 +4920,33 @@
         updatedAt: new Date().toISOString()
       };
 
+      let targetHito = null;
+      let successMsg = "";
       if (id) {
         const idx = hitos.findIndex(x => x.id === id);
-        if (idx >= 0) hitos[idx] = { ...hitos[idx], ...data };
-        showToast(isTramite ? "Trámite documentario actualizado" : "Hito actualizado y guardado en Sheets");
+        if (idx >= 0) {
+          targetHito = { ...hitos[idx], ...data };
+        }
+        successMsg = isTramite ? "Trámite documentario actualizado" : "Hito actualizado correctamente";
       } else {
-        hitos.push({ id: "h-" + Date.now(), ...data });
-        showToast(isTramite ? "Trámite documentario registrado en Sheets" : "Nuevo hito guardado en Sheets");
+        targetHito = { id: "h-" + Date.now(), ...data };
+        successMsg = isTramite ? "Trámite documentario registrado" : "Nuevo hito registrado";
       }
-      await saveHitos();
+      if (!targetHito) return;
+
+      if (USE_FIREBASE && fbDb) {
+        const ok = await fbSaveDoc("hitos", targetHito.id, targetHito);
+        if (!ok) return;
+      } else {
+        if (id) {
+          const idx = hitos.findIndex(x => x.id === id);
+          if (idx >= 0) hitos[idx] = targetHito;
+        } else {
+          hitos.push(targetHito);
+        }
+        await saveHitos();
+      }
+      showToast(successMsg);
       closeHitoModal();
       renderAll();
     });
@@ -4803,11 +4954,98 @@
     el("btnDeleteHito").addEventListener("click", async () => {
       const id = el("fieldId").value;
       if (!id || currentUser.role !== "ADMINISTRADOR") return;
-      hitos = hitos.filter(x => x.id !== id);
-      await saveHitos();
+      if (USE_FIREBASE && fbDb) {
+        const ok = await fbDeleteDoc("hitos", id);
+        if (!ok) return;
+      } else {
+        hitos = hitos.filter(x => x.id !== id);
+        await saveHitos();
+      }
       closeHitoModal();
       renderAll();
       showToast("Hito eliminado permanentemente");
+    });
+
+    // =========================================================================
+    // MODAL: CIERRE RÁPIDO DE HITO CON DESCRIPCIÓN OBLIGATORIA
+    // =========================================================================
+    function openCloseHitoModal(id) {
+      const h = hitos.find(x => x.id === id);
+      if (!h || !canEditHito(h)) return;
+      el("closeHitoId").value = h.id;
+      const cuiTxt = isGeneralTramiteCui(h.cui) ? "Gestión General UEI (Sin CUI)" : `CUI ${escapeHtml(h.cui)} · ${escapeHtml(getInvName(h.cui))}`;
+      el("closeHitoSummary").innerHTML = `
+        <div class="font-bold text-unac-mid text-[11px]">${cuiTxt}</div>
+        <div class="font-bold text-unac-dark text-xs leading-snug">${escapeHtml(h.hito)}</div>
+        <div class="text-[10.5px] text-slate-500">Estado actual: <strong>${escapeHtml(h.estado)}</strong> · Límite: <strong>${formatDatePE(h.fechaLimite)}</strong></div>
+      `;
+      el("closeHitoEstado").value = isTramiteHito(h) ? "Atendido / Archivado" : "Cerrado";
+      el("closeHitoDesc").value = h.cierreDescripcion || "";
+      el("closeHitoError").classList.add("hidden");
+      el("closeHitoError").textContent = "";
+      el("closeHitoModal").classList.remove("hidden");
+      el("closeHitoModal").classList.add("flex");
+      lucide.createIcons();
+      setTimeout(() => { if (el("closeHitoDesc")) el("closeHitoDesc").focus(); }, 60);
+    }
+
+    function closeCloseHitoModal() {
+      el("closeHitoModal").classList.add("hidden");
+      el("closeHitoModal").classList.remove("flex");
+    }
+
+    el("btnCloseCloseHitoModal").addEventListener("click", closeCloseHitoModal);
+    el("btnCancelCloseHitoModal").addEventListener("click", closeCloseHitoModal);
+
+    el("closeHitoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = el("closeHitoId").value;
+      const h = hitos.find(x => x.id === id);
+      if (!h || !canEditHito(h)) return;
+
+      const errEl = el("closeHitoError");
+      const desc = el("closeHitoDesc").value.trim();
+      if (desc.length < 5) {
+        errEl.textContent = "Ingresa una breve descripción o sustento de cierre (mínimo 5 caracteres).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+
+      const btn = el("btnConfirmCloseHito");
+      btn.disabled = true;
+      try {
+        const nowIso = new Date().toISOString();
+        const actor = `${currentUser.username} (${currentUser.role})`;
+        const updated = {
+          ...h,
+          estado: el("closeHitoEstado").value,
+          avance: 100,
+          cierreDescripcion: desc,
+          cerradoPor: actor,
+          cerradoAt: nowIso,
+          updatedBy: actor,
+          updatedAt: nowIso
+        };
+
+        if (USE_FIREBASE && fbDb) {
+          const ok = await fbSaveDoc("hitos", updated.id, updated);
+          if (!ok) {
+            errEl.textContent = "No se pudo guardar el cierre en Firebase. Verifica tu conexión o permisos.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+        } else {
+          const idx = hitos.findIndex(x => x.id === id);
+          if (idx >= 0) hitos[idx] = updated;
+          await saveHitos();
+        }
+        closeCloseHitoModal();
+        renderAll();
+        showToast("Hito cerrado correctamente con su descripción");
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     // =========================================================================
@@ -4918,8 +5156,14 @@
 
       tbody.querySelectorAll(".btn-del-val").forEach(btn => {
         btn.addEventListener("click", async () => {
-          valorizaciones = valorizaciones.filter(x => x.id !== btn.dataset.delVal);
-          await saveValorizaciones();
+          const delId = btn.dataset.delVal;
+          if (USE_FIREBASE && fbDb) {
+            const ok = await fbDeleteDoc("valorizaciones", delId);
+            if (!ok) return;
+          } else {
+            valorizaciones = valorizaciones.filter(x => x.id !== delId);
+            await saveValorizaciones();
+          }
           renderValTable();
           renderCartera();
           renderDashboard();
@@ -4946,8 +5190,13 @@
         observacion: el("valObs").value.trim(),
         updatedBy: `${currentUser.username} (${currentUser.role})`
       };
-      valorizaciones.push(item);
-      await saveValorizaciones();
+      if (USE_FIREBASE && fbDb) {
+        const ok = await fbSaveDoc("valorizaciones", item.id, item);
+        if (!ok) return;
+      } else {
+        valorizaciones.push(item);
+        await saveValorizaciones();
+      }
       el("valNumero").value = "";
       el("valPeriodo").value = "";
       el("valMonto").value = "0";
@@ -5034,8 +5283,14 @@
 
       tbody.querySelectorAll(".btn-del-compra").forEach(btn => {
         btn.addEventListener("click", async () => {
-          compras = compras.filter(x => x.id !== btn.dataset.delCompra);
-          await saveCompras();
+          const delId = btn.dataset.delCompra;
+          if (USE_FIREBASE && fbDb) {
+            const ok = await fbDeleteDoc("compras", delId);
+            if (!ok) return;
+          } else {
+            compras = compras.filter(x => x.id !== delId);
+            await saveCompras();
+          }
           renderComprasTable();
           renderCartera();
           renderDashboard();
@@ -5061,8 +5316,13 @@
         observacion: el("compraObs").value.trim(),
         updatedBy: `${currentUser.username} (${currentUser.role})`
       };
-      compras.push(item);
-      await saveCompras();
+      if (USE_FIREBASE && fbDb) {
+        const ok = await fbSaveDoc("compras", item.id, item);
+        if (!ok) return;
+      } else {
+        compras.push(item);
+        await saveCompras();
+      }
       el("compraNumero").value = "";
       el("compraProveedor").value = "";
       el("compraMonto").value = "0";
@@ -5134,19 +5394,32 @@
         accionPMO: el("invAccion").value.trim()
       };
 
+      let targetInv = data;
+      let invMsg = "";
       if (origCui) {
         const idx = inversiones.findIndex(x => String(x.cui).trim() === origCui);
-        if (idx >= 0) inversiones[idx] = { ...inversiones[idx], ...data };
-        showToast(`Inversión CUI ${cui} actualizada correctamente`);
+        if (idx >= 0) targetInv = { ...inversiones[idx], ...data };
+        invMsg = `Inversión CUI ${cui} actualizada correctamente`;
       } else {
         if (inversiones.some(x => String(x.cui).trim() === cui)) {
           showToast(`El CUI ${cui} ya existe en la cartera`);
           return;
         }
-        inversiones.push(data);
-        showToast(`Inversión CUI ${cui} agregada correctamente`);
+        invMsg = `Inversión CUI ${cui} agregada correctamente`;
       }
-      await saveInversiones();
+      if (USE_FIREBASE && fbDb) {
+        const ok = await fbSaveDoc("inversiones", cui, targetInv);
+        if (!ok) return;
+      } else {
+        if (origCui) {
+          const idx = inversiones.findIndex(x => String(x.cui).trim() === origCui);
+          if (idx >= 0) inversiones[idx] = targetInv;
+        } else {
+          inversiones.push(targetInv);
+        }
+        await saveInversiones();
+      }
+      showToast(invMsg);
       closeInvModal();
       renderAll();
     });
@@ -5154,8 +5427,13 @@
     el("btnDeleteInv").addEventListener("click", async () => {
       const origCui = el("editInvOriginalCui").value.trim();
       if (!origCui || currentUser.role !== "ADMINISTRADOR") return;
-      inversiones = inversiones.filter(x => String(x.cui).trim() !== origCui);
-      await saveInversiones();
+      if (USE_FIREBASE && fbDb) {
+        const ok = await fbDeleteDoc("inversiones", origCui);
+        if (!ok) return;
+      } else {
+        inversiones = inversiones.filter(x => String(x.cui).trim() !== origCui);
+        await saveInversiones();
+      }
       closeInvModal();
       renderAll();
       showToast(`Inversión CUI ${origCui} eliminada`);
@@ -5439,6 +5717,7 @@
         "N.° Documento", "Oficina Destino/Origen", "Hito / Asunto", "Frente",
         "Usuario Asignado", "Responsable", "Estado", "Avance (%)", "Monto Ref. (S/)", "Fecha Inicio",
         "Fecha Límite", "Días al Venc.", "Sustento / Observación", "Próxima Acción",
+        "Descripción de Cierre", "Cerrado por", "Fecha de Cierre",
         "Plataformas", "Actualizado por", "Última Actualización"
       ];
 
@@ -5464,6 +5743,9 @@
           h._dias !== null ? h._dias : "",
           h.sustento || "",
           h.accion || "",
+          h.cierreDescripcion || "",
+          h.cerradoPor || "",
+          formatDateTimePE(h.cerradoAt),
           h.plataformas || "",
           h.updatedBy || "",
           formatDateTimePE(h.updatedAt)
@@ -5484,7 +5766,8 @@
         { wch: 11 }, { wch: 17 }, { wch: 18 }, { wch: 30 }, { wch: 14 },
         { wch: 18 }, { wch: 22 }, { wch: 34 }, { wch: 22 }, { wch: 18 }, { wch: 20 },
         { wch: 22 }, { wch: 11 }, { wch: 14 }, { wch: 12 }, { wch: 12 },
-        { wch: 12 }, { wch: 36 }, { wch: 34 }, { wch: 22 }, { wch: 20 }, { wch: 18 }
+        { wch: 12 }, { wch: 36 }, { wch: 34 }, { wch: 36 }, { wch: 20 }, { wch: 18 },
+        { wch: 22 }, { wch: 20 }, { wch: 18 }
       ];
       XLSX.utils.book_append_sheet(wb, wsHitos, "Matriz_Hitos");
 
@@ -5994,6 +6277,7 @@
         closeUserModal();
         closeProfileModal();
         closeSugReplyModal();
+        closeCloseHitoModal();
       }
     });
 
