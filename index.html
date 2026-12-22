@@ -1238,6 +1238,37 @@
             <!-- Vista de tarjetas apiladas en celular (cero scroll horizontal) -->
             <div id="tableMobileBody" class="md:hidden space-y-2.5"></div>
           </div>
+
+          <!-- Apartado compacto y plegable para Hitos Cerrados / Atendidos -->
+          <details id="tableroClosedDetails" class="bg-white rounded-2xl shadow-sm border border-slate-200 group overflow-hidden">
+            <summary class="px-4 sm:px-5 py-3.5 cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-unac-dark select-none hover:bg-slate-50 transition">
+              <span class="flex items-center gap-2 flex-wrap">
+                <i data-lucide="archive" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                <span>Apartado de Hitos Cerrados / Atendidos</span>
+                <span id="tableroClosedCount" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700 border border-emerald-200">0</span>
+                <span class="text-[11px] font-normal text-slate-400 hidden sm:inline">· Despliega para consultar historial y sustento de cierre</span>
+              </span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i>
+            </summary>
+            <div class="p-4 pt-2 border-t border-slate-100 space-y-3">
+              <div class="hidden md:block border border-slate-200 rounded-xl overflow-hidden">
+                <table class="w-full table-fixed text-left border-collapse">
+                  <thead>
+                    <tr class="bg-emerald-800 text-white text-[10.5px] uppercase tracking-wider">
+                      <th class="w-[14%] py-2 px-2.5 font-semibold">Estado / Cierre</th>
+                      <th class="w-[18%] py-2 px-2.5 font-semibold">CUI / Proyecto</th>
+                      <th class="w-[22%] py-2 px-2.5 font-semibold">Hito / Entregable</th>
+                      <th class="w-[15%] py-2 px-2.5 font-semibold">Frente / Asignado</th>
+                      <th class="w-[23%] py-2 px-2.5 font-semibold">Descripción de Cierre</th>
+                      <th class="w-[8%] py-2 px-2 font-semibold text-center no-print">Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="closedTableBody" class="divide-y divide-slate-100 text-[11px] bg-white"></tbody>
+                </table>
+              </div>
+              <div id="closedTableMobileBody" class="md:hidden space-y-2.5"></div>
+            </div>
+          </details>
         </section>
 
         <!-- ================================================================= -->
@@ -4719,16 +4750,23 @@
 
     function renderTable() {
       const filtered = getFilteredHitos();
-      el("filteredCount").textContent = `Mostrando ${filtered.length} de ${hitos.length} hitos`;
-      const tbody = el("tableBody");
-      const mobileBody = el("tableMobileBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-12 text-center text-slate-400">No hay hitos que coincidan con los filtros seleccionados.</td></tr>`;
-        if (mobileBody) mobileBody.innerHTML = `<div class="py-10 text-center text-xs text-slate-400 border border-slate-200 rounded-xl bg-white">No hay hitos que coincidan con los filtros seleccionados.</div>`;
-        return;
+      const activeFiltered = filtered.filter(h => !isHitoClosed(h));
+      const closedFiltered = filtered
+        .filter(h => isHitoClosed(h))
+        .sort((a, b) => String(b.cerradoAt || b.updatedAt || "").localeCompare(String(a.cerradoAt || a.updatedAt || "")));
+
+      el("filteredCount").textContent = `Mostrando ${activeFiltered.length} activo(s) · ${closedFiltered.length} cerrado(s)`;
+      if (el("tableroClosedCount")) el("tableroClosedCount").textContent = closedFiltered.length;
+      if (el("tableroClosedDetails") && CLOSED_HITO_STATES.includes(el("filterEstado").value)) {
+        el("tableroClosedDetails").open = true;
       }
 
-      const mapped = filtered.map(h => {
+      const tbody = el("tableBody");
+      const mobileBody = el("tableMobileBody");
+      const closedBody = el("closedTableBody");
+      const closedMobileBody = el("closedTableMobileBody");
+
+      const mapHitoRow = (h) => {
         const semCls = h._semaforo === "ROJO"
           ? "bg-red-100 text-red-700 border-red-200"
           : h._semaforo === "ÁMBAR"
@@ -4766,124 +4804,199 @@
           : ``;
 
         return { h, semCls, editable, closed, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml };
-      });
+      };
 
-      tbody.innerHTML = mapped.map(({ h, semCls, editable, closed, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => {
-        const cuiCellHtml = isGeneralTramiteCui(h.cui)
-          ? `<span class="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9.5px] font-extrabold">Gestión UEI</span>
-             <div class="text-[10px] text-slate-500 leading-snug mt-0.5">Trámite sin CUI</div>
-             ${avanceMiniHtml}${montoHtml}`
-          : `<div class="font-extrabold text-unac-dark text-[11px]">CUI ${escapeHtml(h.cui)}</div>
-             <div class="text-[10px] text-slate-500 leading-snug mt-0.5 break-words">${escapeHtml(getInvName(h.cui))}</div>
-             ${avanceMiniHtml}${montoHtml}`;
+      const mappedActive = activeFiltered.map(mapHitoRow);
+      const mappedClosed = closedFiltered.map(mapHitoRow);
 
-        return `
-          <tr class="hover:bg-blue-50/40 transition align-top">
-            <td class="py-2.5 px-2.5 space-y-1 break-words">
-              <div><span class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${semCls}">${h._semaforo}</span></div>
-              <div><span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[9.5px] leading-tight">${escapeHtml(h.estado)}</span></div>
-              <div>${formatDaysBadge(h._dias, h._semaforo, closed)}</div>
-              <div class="text-[9.5px] text-slate-500 leading-tight pt-0.5">
-                <div>Ini: ${formatDatePE(h.fechaInicio)}</div>
-                <div class="font-bold text-slate-700">Lím: ${formatDatePE(h.fechaLimite)}</div>
+      // 1. MATRIZ PRINCIPAL (SOLO HITOS ACTIVOS / ABIERTOS)
+      if (!mappedActive.length) {
+        const msg = closedFiltered.length > 0
+          ? `No hay hitos activos con estos filtros (${closedFiltered.length} cerrado(s) en el apartado inferior).`
+          : "No hay hitos activos que coincidan con los filtros seleccionados.";
+        tbody.innerHTML = `<tr><td colspan="6" class="py-12 text-center text-slate-400">${msg}</td></tr>`;
+        if (mobileBody) mobileBody.innerHTML = `<div class="py-10 text-center text-xs text-slate-400 border border-slate-200 rounded-xl bg-white">${msg}</div>`;
+      } else {
+        tbody.innerHTML = mappedActive.map(({ h, semCls, editable, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => {
+          const cuiCellHtml = isGeneralTramiteCui(h.cui)
+            ? `<span class="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9.5px] font-extrabold">Gestión UEI</span>
+               <div class="text-[10px] text-slate-500 leading-snug mt-0.5">Trámite sin CUI</div>
+               ${avanceMiniHtml}${montoHtml}`
+            : `<div class="font-extrabold text-unac-dark text-[11px]">CUI ${escapeHtml(h.cui)}</div>
+               <div class="text-[10px] text-slate-500 leading-snug mt-0.5 break-words">${escapeHtml(getInvName(h.cui))}</div>
+               ${avanceMiniHtml}${montoHtml}`;
+
+          return `
+            <tr class="hover:bg-blue-50/40 transition align-top">
+              <td class="py-2.5 px-2.5 space-y-1 break-words">
+                <div><span class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${semCls}">${h._semaforo}</span></div>
+                <div><span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[9.5px] leading-tight">${escapeHtml(h.estado)}</span></div>
+                <div>${formatDaysBadge(h._dias, h._semaforo, false)}</div>
+                <div class="text-[9.5px] text-slate-500 leading-tight pt-0.5">
+                  <div>Ini: ${formatDatePE(h.fechaInicio)}</div>
+                  <div class="font-bold text-slate-700">Lím: ${formatDatePE(h.fechaLimite)}</div>
+                </div>
+              </td>
+              <td class="py-2.5 px-2.5 break-words">${cuiCellHtml}</td>
+              <td class="py-2.5 px-2.5 break-words">
+                ${tipoTagHtml}
+                <div class="font-bold text-slate-800 leading-snug">${escapeHtml(h.hito)}</div>
+                ${platInlineHtml}
+                <div class="text-[9.5px] text-slate-400 mt-1 break-words">Act.: ${escapeHtml(h.updatedBy || "—")} · ${formatDateTimePE(h.updatedAt)}</div>
+              </td>
+              <td class="py-2.5 px-2.5 break-words">
+                <div class="font-semibold text-slate-700 leading-snug">${escapeHtml(h.frente)}</div>
+                <div class="text-[10px] text-slate-500 mt-0.5 break-words">${escapeHtml(h.responsable || "—")}</div>
+                <div>${assignedBadge}</div>
+              </td>
+              <td class="py-2.5 px-2.5 space-y-1 leading-snug break-words">
+                <div class="text-[10.5px] text-slate-600"><span class="font-semibold text-slate-500">Sustento:</span> ${escapeHtml(h.sustento || "—")}</div>
+                <div class="text-[10.5px] text-unac-dark bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-1"><span class="font-bold">Próx.:</span> ${escapeHtml(h.accion || "—")}</div>
+              </td>
+              <td class="py-2.5 px-1.5 text-center no-print">
+                ${editable
+                  ? `<div class="flex flex-col gap-1 items-stretch">
+                       <button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Editar</button>
+                       <button data-close-hito="${escapeHtml(h.id)}" class="btn-close-hito px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition">Cerrar</button>
+                     </div>`
+                  : `<span class="text-[9.5px] text-slate-400 font-medium">Lectura</span>`
+                }
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        if (mobileBody) {
+          mobileBody.innerHTML = mappedActive.map(({ h, semCls, editable, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => `
+            <div class="border border-slate-200 rounded-2xl p-3 bg-white space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${semCls}">${h._semaforo}</span>
+                  ${formatDaysBadge(h._dias, h._semaforo, false)}
+                </div>
+                <span class="text-[10px] font-bold text-slate-600 shrink-0">${formatDatePE(h.fechaLimite)}</span>
               </div>
-            </td>
-            <td class="py-2.5 px-2.5 break-words">
-              ${cuiCellHtml}
-            </td>
-            <td class="py-2.5 px-2.5 break-words">
-              ${tipoTagHtml}
-              <div class="font-bold text-slate-800 leading-snug">${escapeHtml(h.hito)}</div>
-              ${platInlineHtml}
-              <div class="text-[9.5px] text-slate-400 mt-1 break-words">Act.: ${escapeHtml(h.updatedBy || "—")} · ${formatDateTimePE(h.updatedAt)}</div>
-            </td>
-            <td class="py-2.5 px-2.5 break-words">
-              <div class="font-semibold text-slate-700 leading-snug">${escapeHtml(h.frente)}</div>
-              <div class="text-[10px] text-slate-500 mt-0.5 break-words">${escapeHtml(h.responsable || "—")}</div>
-              <div>${assignedBadge}</div>
-            </td>
-            <td class="py-2.5 px-2.5 space-y-1 leading-snug break-words">
-              <div class="text-[10.5px] text-slate-600"><span class="font-semibold text-slate-500">Sustento:</span> ${escapeHtml(h.sustento || "—")}</div>
-              <div class="text-[10.5px] text-unac-dark bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-1"><span class="font-bold">Próx.:</span> ${escapeHtml(h.accion || "—")}</div>
-              ${cierreHtml}
-            </td>
-            <td class="py-2.5 px-1.5 text-center no-print">
-              ${editable
-                ? `<div class="flex flex-col gap-1 items-stretch">
-                     <button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Editar</button>
-                     ${!closed
-                       ? `<button data-close-hito="${escapeHtml(h.id)}" class="btn-close-hito px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition">Cerrar</button>`
-                       : `<span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5">Cerrado</span>`
-                     }
-                   </div>`
-                : `<span class="text-[9.5px] text-slate-400 font-medium">Lectura</span>`
-              }
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      if (mobileBody) {
-        mobileBody.innerHTML = mapped.map(({ h, semCls, editable, closed, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml }) => `
-          <div class="border border-slate-200 rounded-2xl p-3 bg-white space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1">
-                <span class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${semCls}">${h._semaforo}</span>
-                ${formatDaysBadge(h._dias, h._semaforo, closed)}
+              <div>
+                ${tipoTagHtml}
+                <div class="text-xs font-bold text-unac-dark leading-snug break-words">${escapeHtml(h.hito)}</div>
+                <div class="text-[10.5px] font-semibold text-unac-mid mt-0.5">${isGeneralTramiteCui(h.cui) ? "Gestión General UEI (Sin CUI)" : `CUI ${escapeHtml(h.cui)} · ${escapeHtml(getInvName(h.cui))}`}</div>
+                ${platInlineHtml}
               </div>
-              <span class="text-[10px] font-bold text-slate-600 shrink-0">${formatDatePE(h.fechaLimite)}</span>
-            </div>
-            <div>
-              ${tipoTagHtml}
-              <div class="text-xs font-bold text-unac-dark leading-snug break-words">${escapeHtml(h.hito)}</div>
-              <div class="text-[10.5px] font-semibold text-unac-mid mt-0.5">${isGeneralTramiteCui(h.cui) ? "Gestión General UEI (Sin CUI)" : `CUI ${escapeHtml(h.cui)} · ${escapeHtml(getInvName(h.cui))}`}</div>
-              ${platInlineHtml}
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
-              <div><span class="text-slate-500">Estado:</span> <strong class="text-slate-700">${escapeHtml(h.estado)}</strong></div>
-              <div>${avanceMiniHtml}${montoHtml}</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-600">
-              <span class="font-semibold">${escapeHtml(h.frente)}</span>
-              ${h.responsable ? `<span>· ${escapeHtml(h.responsable)}</span>` : ``}
-              ${assignedBadge}
-            </div>
-            ${(h.sustento || h.accion || cierreHtml)
-              ? `<div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2 text-[10.5px] space-y-1 break-words">
-                  ${h.sustento ? `<div class="text-slate-600"><strong>Sustento:</strong> ${escapeHtml(h.sustento)}</div>` : ``}
-                  ${h.accion ? `<div class="text-unac-dark"><strong>Próx. acción:</strong> ${escapeHtml(h.accion)}</div>` : ``}
-                  ${cierreHtml}
-                </div>`
-              : ``
-            }
-            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 no-print">
-              <span class="text-[9.5px] text-slate-400">Act.: ${escapeHtml(h.updatedBy || "—")}</span>
-              ${editable
-                ? `<div class="flex items-center gap-1.5">
-                     ${!closed
-                       ? `<button data-close-hito="${escapeHtml(h.id)}" class="btn-close-hito px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold transition">Cerrar</button>`
-                       : `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">Cerrado</span>`
-                     }
-                     <button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-3 py-1 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[10.5px] font-bold transition">Editar</button>
-                   </div>`
-                : `<span class="text-[10px] text-slate-400 font-medium">Lectura</span>`
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+                <div><span class="text-slate-500">Estado:</span> <strong class="text-slate-700">${escapeHtml(h.estado)}</strong></div>
+                <div>${avanceMiniHtml}${montoHtml}</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-600">
+                <span class="font-semibold">${escapeHtml(h.frente)}</span>
+                ${h.responsable ? `<span>· ${escapeHtml(h.responsable)}</span>` : ``}
+                ${assignedBadge}
+              </div>
+              ${(h.sustento || h.accion)
+                ? `<div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2 text-[10.5px] space-y-1 break-words">
+                    ${h.sustento ? `<div class="text-slate-600"><strong>Sustento:</strong> ${escapeHtml(h.sustento)}</div>` : ``}
+                    ${h.accion ? `<div class="text-unac-dark"><strong>Próx. acción:</strong> ${escapeHtml(h.accion)}</div>` : ``}
+                  </div>`
+                : ``
               }
+              <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 no-print">
+                <span class="text-[9.5px] text-slate-400">Act.: ${escapeHtml(h.updatedBy || "—")}</span>
+                ${editable
+                  ? `<div class="flex items-center gap-1.5">
+                       <button data-close-hito="${escapeHtml(h.id)}" class="btn-close-hito px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-bold transition">Cerrar</button>
+                       <button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-3 py-1 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[10.5px] font-bold transition">Editar</button>
+                     </div>`
+                  : `<span class="text-[10px] text-slate-400 font-medium">Lectura</span>`
+                }
+              </div>
             </div>
-          </div>
-        `).join("");
-        mobileBody.querySelectorAll(".btn-edit-hito").forEach(btn => {
-          btn.addEventListener("click", () => openEditHitoModal(btn.dataset.edit));
-        });
-        mobileBody.querySelectorAll(".btn-close-hito").forEach(btn => {
-          btn.addEventListener("click", () => openCloseHitoModal(btn.dataset.closeHito));
-        });
+          `).join("");
+        }
       }
 
-      tbody.querySelectorAll(".btn-edit-hito").forEach(btn => {
-        btn.addEventListener("click", () => openEditHitoModal(btn.dataset.edit));
-      });
-      tbody.querySelectorAll(".btn-close-hito").forEach(btn => {
-        btn.addEventListener("click", () => openCloseHitoModal(btn.dataset.closeHito));
+      // 2. APARTADO INFERIOR PLEGABLE (SOLO HITOS CERRADOS / ATENDIDOS)
+      if (closedBody) {
+        if (!mappedClosed.length) {
+          closedBody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No hay hitos cerrados o atendidos con los filtros actuales.</td></tr>`;
+          if (closedMobileBody) closedMobileBody.innerHTML = `<div class="py-8 text-center text-xs text-slate-400 border border-slate-200 rounded-xl bg-white">No hay hitos cerrados o atendidos con los filtros actuales.</div>`;
+        } else {
+          closedBody.innerHTML = mappedClosed.map(({ h, editable, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, platInlineHtml }) => {
+            const cuiCellHtml = isGeneralTramiteCui(h.cui)
+              ? `<span class="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9.5px] font-extrabold">Gestión UEI</span>
+                 <div class="text-[10px] text-slate-500 leading-snug mt-0.5">Trámite sin CUI</div>${montoHtml}`
+              : `<div class="font-extrabold text-unac-dark text-[11px]">CUI ${escapeHtml(h.cui)}</div>
+                 <div class="text-[10px] text-slate-500 leading-snug mt-0.5 break-words">${escapeHtml(getInvName(h.cui))}</div>${montoHtml}`;
+            return `
+              <tr class="hover:bg-emerald-50/40 transition align-top">
+                <td class="py-2.5 px-2.5 space-y-1 break-words">
+                  <div><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[9.5px] font-extrabold">${escapeHtml(h.estado)}</span></div>
+                  <div class="text-[9.5px] text-slate-500 leading-tight">
+                    <div>Lím: ${formatDatePE(h.fechaLimite)}</div>
+                    ${h.cerradoAt ? `<div class="font-semibold text-emerald-700 mt-0.5">Cierre: ${formatDateTimePE(h.cerradoAt)}</div>` : ``}
+                  </div>
+                </td>
+                <td class="py-2.5 px-2.5 break-words">${cuiCellHtml}</td>
+                <td class="py-2.5 px-2.5 break-words">
+                  ${tipoTagHtml}
+                  <div class="font-bold text-slate-700 leading-snug">${escapeHtml(h.hito)}</div>
+                  ${platInlineHtml}
+                </td>
+                <td class="py-2.5 px-2.5 break-words">
+                  <div class="font-semibold text-slate-700 leading-snug">${escapeHtml(h.frente)}</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5 break-words">${escapeHtml(h.responsable || "—")}</div>
+                  <div>${assignedBadge}</div>
+                </td>
+                <td class="py-2.5 px-2.5 space-y-1 leading-snug break-words">
+                  ${cierreHtml || `<div class="text-[10.5px] text-slate-500 italic">Sin descripción de cierre registrada.</div>`}
+                  ${h.sustento ? `<div class="text-[10px] text-slate-500"><strong>Sustento:</strong> ${escapeHtml(h.sustento)}</div>` : ``}
+                </td>
+                <td class="py-2.5 px-1.5 text-center no-print">
+                  ${editable
+                    ? `<button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-unac-dark text-[10px] font-bold transition">Ver / Editar</button>`
+                    : `<span class="text-[9.5px] text-slate-400 font-medium">Lectura</span>`
+                  }
+                </td>
+              </tr>
+            `;
+          }).join("");
+
+          if (closedMobileBody) {
+            closedMobileBody.innerHTML = mappedClosed.map(({ h, editable, cierreHtml, assignedBadge, tipoTagHtml, platInlineHtml }) => `
+              <div class="border border-emerald-200 rounded-2xl p-3 bg-emerald-50/30 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[9.5px] font-extrabold">${escapeHtml(h.estado)}</span>
+                  <span class="text-[10px] text-slate-500 shrink-0">${h.cerradoAt ? formatDateTimePE(h.cerradoAt) : formatDatePE(h.fechaLimite)}</span>
+                </div>
+                <div>
+                  ${tipoTagHtml}
+                  <div class="text-xs font-bold text-slate-700 leading-snug break-words">${escapeHtml(h.hito)}</div>
+                  <div class="text-[10.5px] font-semibold text-unac-mid mt-0.5">${isGeneralTramiteCui(h.cui) ? "Gestión General UEI (Sin CUI)" : `CUI ${escapeHtml(h.cui)} · ${escapeHtml(getInvName(h.cui))}`}</div>
+                  ${platInlineHtml}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-600">
+                  <span class="font-semibold">${escapeHtml(h.frente)}</span>
+                  ${assignedBadge}
+                </div>
+                ${cierreHtml || `<div class="text-[10.5px] text-slate-500 italic">Sin descripción de cierre registrada.</div>`}
+                ${editable
+                  ? `<div class="flex justify-end pt-1 border-t border-emerald-100 no-print">
+                       <button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-3 py-1 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-unac-dark text-[10.5px] font-bold transition">Ver / Editar</button>
+                     </div>`
+                  : ``
+                }
+              </div>
+            `).join("");
+          }
+        }
+      }
+
+      [tbody, mobileBody, closedBody, closedMobileBody].forEach(scope => {
+        if (!scope) return;
+        scope.querySelectorAll(".btn-edit-hito").forEach(btn => {
+          btn.addEventListener("click", () => openEditHitoModal(btn.dataset.edit));
+        });
+        scope.querySelectorAll(".btn-close-hito").forEach(btn => {
+          btn.addEventListener("click", () => openCloseHitoModal(btn.dataset.closeHito));
+        });
       });
     }
 
