@@ -1505,7 +1505,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.1</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.2</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1524,7 +1524,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.1</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.2</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">22/12/2026</span>
                   </div>
                 </div>
@@ -2653,7 +2653,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.1</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.2</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3110,12 +3110,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.5.1",
+      version: "v1.5.2",
       releaseDate: "22/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
       changelog: [
+        {
+          version: "v1.5.2",
+          date: "22/12/2026",
+          notes: "Asignación de usuarios habilitada para todos los operadores autenticados al crear o editar hitos y trámites documentarios; sincronización del directorio de usuarios en Firestore y preservación del CUI en hitos asignados."
+        },
         {
           version: "v1.5.1",
           date: "22/12/2026",
@@ -3333,31 +3338,32 @@
       stopFirebasePrivateListeners();
       if (!USE_FIREBASE || !fbDb || !userObj) return;
 
-      if (userObj.role === "ADMINISTRADOR") {
-        const unsubUsers = fbDb.collection("users").onSnapshot(snap => {
-          users = snap.docs.map(d => {
-            const data = d.data() || {};
-            return {
-              uid: d.id,
-              username: String(data.username || "").trim().toUpperCase(),
-              authEmail: String(data.authEmail || "").trim().toLowerCase(),
-              email: String(data.email || "").trim().toLowerCase(),
-              role: String(data.role || "REVISOR").trim().toUpperCase(),
-              cuis: Array.isArray(data.cuis) ? data.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
-              password: ""
-            };
-          }).sort((a, b) => a.username.localeCompare(b.username));
-          if (currentTabName === "usuarios" || currentUser) {
-            populateAssignedUserSelectors();
-            if (currentUser && currentUser.role === "ADMINISTRADOR") {
-              renderUsersTable();
-              lucide.createIcons();
-            }
-          }
-        }, err => console.warn("Error leyendo usuarios:", err));
+      // Directorio de usuarios para todos los usuarios autenticados (asignación de hitos y trámites)
+      const unsubUsers = fbDb.collection("users").onSnapshot(snap => {
+        users = snap.docs.map(d => {
+          const data = d.data() || {};
+          return {
+            uid: d.id,
+            username: String(data.username || "").trim().toUpperCase(),
+            authEmail: String(data.authEmail || "").trim().toLowerCase(),
+            email: String(data.email || "").trim().toLowerCase(),
+            role: String(data.role || "REVISOR").trim().toUpperCase(),
+            cuis: Array.isArray(data.cuis) ? data.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
+            password: ""
+          };
+        }).sort((a, b) => a.username.localeCompare(b.username));
+        populateAssignedUserSelectors();
+        if (currentUser && currentUser.role === "ADMINISTRADOR" && currentTabName === "usuarios") {
+          renderUsersTable();
+          lucide.createIcons();
+        }
+      }, err => {
+        console.warn("Error leyendo directorio de usuarios (¿firestore.rules sin publicar?):", err);
+        populateAssignedUserSelectors();
+      });
+      fbPrivateUnsubs.push(unsubUsers);
 
-        fbPrivateUnsubs.push(unsubUsers);
-      } else if (userObj.uid) {
+      if (userObj.role !== "ADMINISTRADOR" && userObj.uid) {
         const unsubMe = fbDb.collection("users").doc(userObj.uid).onSnapshot(doc => {
           if (!doc.exists) return;
           const data = doc.data() || {};
@@ -4022,6 +4028,7 @@
       }
       clearSession();
       clearDataCache();
+      users = [];
       inversiones = [];
       hitos = [];
       valorizaciones = [];
@@ -4475,12 +4482,21 @@
     function populateAssignedUserSelectors() {
       const userList = Array.isArray(users) ? users : [];
       const uniqueNames = [];
-      userList.forEach(u => {
-        const name = String(u && u.username || "").trim().toUpperCase();
-        if (name && !uniqueNames.some(x => x.username === name)) {
-          uniqueNames.push({ username: name, role: String(u.role || "USUARIO").trim().toUpperCase() });
-        }
-      });
+      const addCandidate = (rawName, rawRole) => {
+        const name = String(rawName || "").trim().toUpperCase();
+        if (!name || uniqueNames.some(x => x.username === name)) return;
+        const role = String(rawRole || "").trim().toUpperCase();
+        uniqueNames.push({ username: name, role });
+      };
+
+      userList.forEach(u => addCandidate(u && u.username, u && u.role));
+      if (currentUser) addCandidate(currentUser.username, currentUser.role);
+      if (Array.isArray(hitos)) {
+        hitos.forEach(h => addCandidate(h && h.assignedUser, ""));
+      }
+      uniqueNames.sort((a, b) => a.username.localeCompare(b.username));
+
+      const fmtOptLabel = (u) => u.role ? `${u.username} (${u.role})` : u.username;
 
       const filterEl = el("filterAssignedUser");
       if (filterEl) {
@@ -4490,7 +4506,7 @@
           html += `<option value="__MINE__">Mis hitos asignados</option>`;
         }
         html += `<option value="__NONE__">Sin asignar</option>`;
-        html += uniqueNames.map(u => `<option value="${escapeHtml(u.username)}">${escapeHtml(u.username)} (${escapeHtml(u.role)})</option>`).join("");
+        html += uniqueNames.map(u => `<option value="${escapeHtml(u.username)}">${escapeHtml(fmtOptLabel(u))}</option>`).join("");
         filterEl.innerHTML = html;
         const valid = Array.from(filterEl.options).map(o => o.value);
         filterEl.value = valid.includes(prevFilter) ? prevFilter : "ALL";
@@ -4501,7 +4517,7 @@
         const prevField = fieldEl.value || "";
         fieldEl.innerHTML =
           `<option value="">Sin asignar</option>` +
-          uniqueNames.map(u => `<option value="${escapeHtml(u.username)}">${escapeHtml(u.username)} (${escapeHtml(u.role)})</option>`).join("");
+          uniqueNames.map(u => `<option value="${escapeHtml(u.username)}">${escapeHtml(fmtOptLabel(u))}</option>`).join("");
         const validField = Array.from(fieldEl.options).map(o => o.value);
         fieldEl.value = validField.includes(prevField) ? prevField : "";
       }
@@ -4585,9 +4601,16 @@
         .map(inv => `<option value="${escapeHtml(inv.cui)}">CUI ${escapeHtml(inv.cui)} – ${escapeHtml(inv.nombre)}</option>`)
         .join("");
 
+      const selStr = String(selectedValue || "").trim();
+      if (selStr && selStr !== GENERAL_TRAMITE_CUI && !allowedInvs.some(inv => String(inv.cui).trim() === selStr)) {
+        const extraInv = inversiones.find(inv => String(inv.cui).trim() === selStr);
+        const extraLabel = extraInv ? `CUI ${extraInv.cui} – ${extraInv.nombre}` : `CUI ${selStr}`;
+        optionsHtml += `<option value="${escapeHtml(selStr)}">${escapeHtml(extraLabel)}</option>`;
+      }
+
       cuiSel.innerHTML = optionsHtml;
-      if (selectedValue && Array.from(cuiSel.options).some(o => String(o.value) === String(selectedValue))) {
-        cuiSel.value = String(selectedValue);
+      if (selStr && Array.from(cuiSel.options).some(o => String(o.value) === selStr)) {
+        cuiSel.value = selStr;
       }
     }
 
