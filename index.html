@@ -125,8 +125,6 @@
       html.dark #comprasModal .bg-white,
       html.dark #inversionModal .bg-white,
       html.dark #userModal .bg-white,
-      html.dark #profileModal .bg-white,
-      html.dark #sugReplyModal .bg-white,
       html.dark #closeHitoModal .bg-white,
       html.dark #loginScreen .lg\:col-span-7,
       html.dark #loginScreen .lg\:col-span-7 .bg-white {
@@ -148,8 +146,6 @@
       html.dark #hitoModal .bg-slate-50,
       html.dark #comprasModal .bg-slate-50,
       html.dark #userModal .bg-slate-50,
-      html.dark #profileModal .bg-slate-50,
-      html.dark #sugReplyModal .bg-slate-50,
       html.dark #closeHitoModal .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50\/60 {
@@ -163,8 +159,6 @@
       html.dark #comprasModal .bg-slate-100,
       html.dark #inversionModal .bg-slate-100,
       html.dark #userModal .bg-slate-100,
-      html.dark #profileModal .bg-slate-100,
-      html.dark #sugReplyModal .bg-slate-100,
       html.dark #closeHitoModal .bg-slate-100,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-100,
       html.dark main .bg-slate-200,
@@ -206,12 +200,6 @@
       html.dark #inversionModal .border-slate-200,
       html.dark #userModal .border-slate-100,
       html.dark #userModal .border-slate-200,
-      html.dark #profileModal .border-slate-100,
-      html.dark #profileModal .border-slate-200,
-      html.dark #profileModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
-      html.dark #sugReplyModal .border-slate-100,
-      html.dark #sugReplyModal .border-slate-200,
-      html.dark #sugReplyModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
       html.dark #closeHitoModal .border-slate-100,
       html.dark #closeHitoModal .border-slate-200,
       html.dark #closeHitoModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
@@ -420,8 +408,6 @@
       #comprasModal,
       #inversionModal,
       #userModal,
-      #profileModal,
-      #sugReplyModal,
       #closeHitoModal,
       .no-print {
         display: none !important;
@@ -662,6 +648,13 @@
             <span id="navBadgeUrgent" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-white">0</span>
           </button>
 
+          <button id="navKpisBtn" data-tab="kpis" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+              <span>Indicadores KPI</span>
+            </span>
+          </button>
+
           <button id="navPendientesBtn" data-tab="pendientes" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
             <span class="flex items-center gap-2.5">
               <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
@@ -694,49 +687,19 @@
             <span id="navBadgeHitos" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-blue-100">0</span>
           </button>
 
-          <div id="navSupportHeading" class="pt-4 px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-blue-300/70">Soporte y Administración</div>
-
-          <button id="navProfileBtn" type="button" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
-            <i data-lucide="user-cog" class="w-4 h-4 shrink-0"></i>
-            <span>Mi Perfil</span>
-          </button>
-
-          <button id="navSugerenciasBtn" data-tab="sugerencias" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
+          <button id="navConfigBtn" data-tab="configuracion" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
             <span class="flex items-center gap-2.5">
-              <i data-lucide="message-square-plus" class="w-4 h-4 shrink-0"></i>
-              <span>Buzón de Pedidos</span>
+              <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+              <span>Configuración</span>
             </span>
-            <span id="navBadgeSugerencias" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-unac-gold text-unac-dark">0</span>
           </button>
+
+          <div id="navSupportHeading" class="hidden pt-4 px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-blue-300/70">Administración</div>
 
           <button id="navUsersBtn" data-tab="usuarios" class="tab-btn hidden w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
             <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
             <span>Usuarios y Accesos</span>
           </button>
-        </div>
-
-        <!-- Accesos rápidos por Semáforo en el Sidebar -->
-        <div id="sidebarQuickFilterBox" class="px-4 py-3 mt-1">
-          <div class="rounded-2xl bg-unac-mid/50 border border-white/10 p-3.5 space-y-2.5">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-blue-200 flex items-center justify-between">
-              <span>Filtro rápido de Hitos</span>
-              <i data-lucide="filter" class="w-3.5 h-3.5 text-unac-gold"></i>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5 text-center">
-              <button type="button" data-quick-sem="ROJO" class="btn-quick-sem px-1 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-400/30 transition">
-                <div id="sideCountRojo" class="text-sm font-extrabold text-red-300">0</div>
-                <div class="text-[8.5px] font-bold text-red-200 uppercase tracking-tight truncate">Críticos</div>
-              </button>
-              <button type="button" data-quick-sem="ÁMBAR" class="btn-quick-sem px-1 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/30 transition">
-                <div id="sideCountAmbar" class="text-sm font-extrabold text-amber-300">0</div>
-                <div class="text-[8.5px] font-bold text-amber-200 uppercase tracking-tight truncate">Alertas</div>
-              </button>
-              <button type="button" data-quick-sem="VERDE" class="btn-quick-sem px-1 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 transition">
-                <div id="sideCountVerde" class="text-sm font-extrabold text-emerald-300">0</div>
-                <div class="text-[8.5px] font-bold text-emerald-200 uppercase tracking-tight truncate">Conformes</div>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -781,9 +744,6 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btnSidebarProfile" type="button" title="Editar mi correo y contraseña" class="p-1.5 rounded-lg bg-white/10 hover:bg-unac-gold/30 text-blue-100 hover:text-unac-gold transition shrink-0">
-              <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
-            </button>
             <button id="btnLogout" title="Cerrar sesión" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-red-500/80 text-xs font-semibold transition shrink-0">
               <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
               <span>Salir</span>
@@ -822,11 +782,6 @@
               <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input id="globalQuickSearch" type="text" placeholder="Buscar CUI, hito u oficio..." class="w-52 lg:w-64 pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none transition" />
             </div>
-
-            <button id="btnToggleTheme" type="button" title="Cambiar entre modo claro y oscuro" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
-              <span id="themeIconWrap" class="inline-flex"><i data-lucide="moon" class="w-3.5 h-3.5"></i></span>
-              <span id="themeBtnLabel" class="hidden sm:inline">Oscuro</span>
-            </button>
 
             <button id="btnPrintTab" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i>
@@ -1297,109 +1252,6 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- PESTAÑA 6: BUZÓN DE PEDIDOS, CONSULTAS, QUEJAS Y SUGERENCIAS      -->
-        <!-- ================================================================= -->
-        <section id="tab-sugerencias" class="hidden space-y-4">
-          <!-- KPIs visibles solo para Administrador -->
-          <div id="sugAdminKpis" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total recibidos</div>
-              <div id="sugCountTotal" class="text-xl sm:text-2xl font-extrabold text-unac-dark mt-0.5">0</div>
-            </div>
-            <div class="bg-white rounded-2xl p-3.5 border border-amber-200 shadow-sm">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Pendientes</div>
-              <div id="sugCountPendiente" class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-0.5">0</div>
-            </div>
-            <div class="bg-white rounded-2xl p-3.5 border border-blue-200 shadow-sm">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-unac-mid">En revisión</div>
-              <div id="sugCountRevision" class="text-xl sm:text-2xl font-extrabold text-unac-mid mt-0.5">0</div>
-            </div>
-            <div class="bg-white rounded-2xl p-3.5 border border-emerald-200 shadow-sm">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Atendidos</div>
-              <div id="sugCountAtendido" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-0.5">0</div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <!-- Formulario para enviar pedido / consulta / queja / duda / sugerencia -->
-            <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 h-fit">
-              <div class="flex items-start gap-3 mb-4">
-                <div class="w-10 h-10 rounded-xl bg-unac-goldLight border border-unac-gold/40 text-unac-dark flex items-center justify-center shrink-0">
-                  <i data-lucide="message-square-plus" class="w-5 h-5 text-unac-gold"></i>
-                </div>
-                <div>
-                  <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Enviar Pedido, Consulta o Sugerencia</h2>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Déjanos tus consultas, dudas, quejas, pedidos o sugerencias para la administración UEI.</p>
-                </div>
-              </div>
-
-              <form id="sugerenciaForm" class="space-y-3 text-xs">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label for="sugTipo" class="block text-[11px] font-semibold text-slate-600 mb-1">Tipo *</label>
-                    <select id="sugTipo" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
-                      <option value="Consulta">Consulta</option>
-                      <option value="Pedido / Requerimiento">Pedido / Requerimiento</option>
-                      <option value="Duda">Duda</option>
-                      <option value="Sugerencia">Sugerencia</option>
-                      <option value="Queja / Reclamo">Queja / Reclamo</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="sugCui" class="block text-[11px] font-semibold text-slate-600 mb-1">Inversión / CUI <span class="text-slate-400 font-normal">(opc.)</span></label>
-                    <select id="sugCui" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
-                      <option value="">General / Sin CUI específico</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="sugAsunto" class="block text-[11px] font-semibold text-slate-600 mb-1">Asunto *</label>
-                  <input id="sugAsunto" type="text" required placeholder="Ej. Consulta sobre plazo o pedido de acceso a CUI" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
-                </div>
-
-                <div>
-                  <label for="sugMensaje" class="block text-[11px] font-semibold text-slate-600 mb-1">Detalle / Mensaje *</label>
-                  <textarea id="sugMensaje" required rows="4" placeholder="Describe claramente tu consulta, pedido, duda, queja o sugerencia..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none"></textarea>
-                </div>
-
-                <button type="submit" id="btnSubmitSugerencia" class="w-full py-2.5 px-4 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold inline-flex items-center justify-center gap-1.5 transition">
-                  <i data-lucide="send" class="w-3.5 h-3.5 text-unac-gold"></i>
-                  <span>Enviar al Buzón UEI</span>
-                </button>
-              </form>
-            </div>
-
-            <!-- Historial / Bandeja de mensajes -->
-            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-              <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex flex-wrap items-center justify-between gap-2.5">
-                <div>
-                  <h3 id="sugListTitle" class="text-sm sm:text-base font-extrabold text-unac-dark">Mis envíos realizados</h3>
-                  <p id="sugListSubtitle" class="text-[11px] text-slate-500 mt-0.5">Consulta el estado y las respuestas registradas por la administración UEI.</p>
-                </div>
-                <div id="sugFiltersWrap" class="hidden flex flex-wrap items-center gap-2 no-print">
-                  <select id="filterSugTipo" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-semibold text-slate-700 focus:border-unac-mid focus:outline-none">
-                    <option value="ALL">Todos los tipos</option>
-                    <option value="Consulta">Consulta</option>
-                    <option value="Pedido / Requerimiento">Pedido / Requerimiento</option>
-                    <option value="Duda">Duda</option>
-                    <option value="Sugerencia">Sugerencia</option>
-                    <option value="Queja / Reclamo">Queja / Reclamo</option>
-                  </select>
-                  <select id="filterSugEstado" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-semibold text-slate-700 focus:border-unac-mid focus:outline-none">
-                    <option value="ALL">Todos los estados</option>
-                    <option value="Pendiente">Pendiente</option>
-                    <option value="En revisión">En revisión</option>
-                    <option value="Atendido">Atendido</option>
-                  </select>
-                </div>
-              </div>
-              <div id="sugerenciasListContainer" class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto custom-scroll"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================================================================= -->
         <!-- PESTAÑA 7: MIS PENDIENTES (HITOS ASIGNADOS AL USUARIO ACTIVO)     -->
         <!-- ================================================================= -->
         <section id="tab-pendientes" class="hidden space-y-4">
@@ -1469,6 +1321,243 @@
             </summary>
             <div id="pendClosedRecentList" class="divide-y divide-slate-100 border-t border-slate-100"></div>
           </details>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- PESTAÑA: CONFIGURACIÓN (MI PERFIL, SEGURIDAD Y APARIENCIA)      -->
+        <!-- =============================================================== -->
+        <section id="tab-configuracion" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Columna izquierda: Identidad Institucional + Apariencia Visual -->
+            <div class="lg:col-span-4 space-y-5">
+              <!-- Tarjeta de Identidad del Usuario -->
+              <div id="cfgIdentityCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-br from-unac-dark via-unac-mid to-unac-dark px-5 py-5 border-b-2 border-unac-gold">
+                  <div class="flex items-center gap-3.5">
+                    <div id="cfgAvatar" class="w-12 h-12 rounded-2xl bg-unac-gold/20 border-2 border-unac-gold text-unac-gold font-extrabold text-base flex items-center justify-center shrink-0 shadow">UE</div>
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-semibold uppercase tracking-widest text-blue-200/80">Cuenta activa</div>
+                      <div id="profileUserBadge" class="text-base font-extrabold text-white truncate">—</div>
+                      <span id="profileRoleBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-unac-gold/20 border border-unac-gold/50 text-unac-gold text-[10px] font-bold uppercase tracking-wide">—</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-5 space-y-3.5 bg-white text-xs">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5">
+                      <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Correo electrónico</div>
+                      <div id="cfgEmailDisplay" class="font-semibold text-slate-700 break-all mt-0.5">Sin correo registrado</div>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-2.5 pt-3 border-t border-slate-100">
+                    <div class="w-7 h-7 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5">
+                      <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Alcance asignado</div>
+                      <div id="cfgScopeDisplay" class="font-semibold text-slate-700 mt-0.5">—</div>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-2.5 pt-3 border-t border-slate-100">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Autenticación</div>
+                      <div class="font-semibold text-slate-700 mt-0.5">Firebase Auth · Sesión activa</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tarjeta de Apariencia / Tema Visual -->
+              <div id="cfgThemeCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-blue-50 text-unac-mid flex items-center justify-center shrink-0">
+                    <i data-lucide="sun-moon" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-extrabold text-unac-dark">Apariencia Visual</h2>
+                    <p class="text-[11px] text-slate-500">Elige el tema de la plataforma</p>
+                  </div>
+                </div>
+                <div class="p-4 sm:p-5 space-y-3">
+                  <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="btnConfigThemeLight" class="text-left rounded-xl border-2 border-slate-200 p-3 transition hover:border-unac-mid focus:outline-none">
+                      <div class="rounded-lg p-2 mb-2.5 border" style="background-color:#F8FAFC;border-color:#CBD5E1;">
+                        <div class="h-1.5 w-8 rounded-full mb-1.5" style="background-color:#002B5C;"></div>
+                        <div class="h-1.5 w-full rounded-full mb-1" style="background-color:#CBD5E1;"></div>
+                        <div class="h-1.5 w-2/3 rounded-full" style="background-color:#E2E8F0;"></div>
+                      </div>
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                          <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500"></i>
+                          <span>Claro</span>
+                        </span>
+                        <span id="cfgBadgeLight" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-unac-dark text-white">Activo</span>
+                      </div>
+                    </button>
+
+                    <button type="button" id="btnConfigThemeDark" class="text-left rounded-xl border-2 border-slate-200 p-3 transition hover:border-unac-gold focus:outline-none">
+                      <div class="rounded-lg p-2 mb-2.5 border" style="background-color:#0B1220;border-color:#334155;">
+                        <div class="h-1.5 w-8 rounded-full mb-1.5" style="background-color:#C5A059;"></div>
+                        <div class="h-1.5 w-full rounded-full mb-1" style="background-color:#334155;"></div>
+                        <div class="h-1.5 w-2/3 rounded-full" style="background-color:#1E293B;"></div>
+                      </div>
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                          <i data-lucide="moon" class="w-3.5 h-3.5 text-indigo-400"></i>
+                          <span>Oscuro</span>
+                        </span>
+                        <span id="cfgBadgeDark" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-unac-gold text-unac-dark">Activo</span>
+                      </div>
+                    </button>
+                  </div>
+                  <p id="cfgThemeStatusText" class="text-[11px] text-slate-500 text-center">Tema activo: Modo Claro · Guardado en este navegador</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: Mi Perfil y Seguridad de Acceso -->
+            <div class="lg:col-span-8">
+              <div id="cfgProfileFormCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-unac-goldLight border border-unac-gold/40 text-unac-dark flex items-center justify-center shrink-0">
+                    <i data-lucide="key-round" class="w-4 h-4 text-unac-gold"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Mi Perfil y Seguridad de Acceso</h2>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Actualiza tu correo electrónico de contacto y cambia tu contraseña cuando lo necesites.</p>
+                  </div>
+                </div>
+
+                <form id="profileForm" class="p-5 sm:p-6 space-y-6 text-xs sm:text-sm">
+                  <!-- Sección 1: Correo Electrónico -->
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs font-bold text-unac-dark">
+                      <i data-lucide="mail" class="w-3.5 h-3.5 text-unac-mid"></i>
+                      <span>Correo electrónico de contacto</span>
+                    </div>
+                    <div class="max-w-lg">
+                      <label for="profileEmail" class="sr-only">Correo electrónico</label>
+                      <input id="profileEmail" type="email" placeholder="Ej. usuario@unac.edu.pe" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none transition" />
+                      <p class="text-[11px] text-slate-400 mt-1.5">Se almacena como dato de contacto asociado a tu usuario en la plataforma.</p>
+                    </div>
+                  </div>
+
+                  <!-- Sección 2: Contraseña -->
+                  <div class="pt-5 border-t border-slate-200 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 text-xs font-bold text-unac-dark">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-unac-mid"></i>
+                        <span>Cambiar contraseña <span class="font-normal text-slate-400">(opcional)</span></span>
+                      </div>
+                      <button id="toggleProfilePassBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-unac-mid hover:text-unac-dark transition">
+                        <span id="toggleProfilePassIconWrap"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+                        <span id="toggleProfilePassLabel">Mostrar</span>
+                      </button>
+                    </div>
+
+                    <div id="profileCurrentPassWrap" class="hidden max-w-lg">
+                      <label for="profileCurrentPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Contraseña actual <span class="text-slate-400 font-normal">(requerida para confirmar el cambio)</span></label>
+                      <input id="profileCurrentPass" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña actual" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none transition" />
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label for="profileNewPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Nueva contraseña</label>
+                        <input id="profileNewPass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none transition" />
+                      </div>
+                      <div>
+                        <label for="profileConfirmPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Confirmar nueva contraseña</label>
+                        <input id="profileConfirmPass" type="password" autocomplete="new-password" placeholder="Repite la nueva contraseña" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:ring-2 focus:ring-unac-mid/15 focus:outline-none transition" />
+                      </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Deja estos campos vacíos si solo deseas actualizar tu correo electrónico.</p>
+                  </div>
+
+                  <div id="profileError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-3.5 py-2.5 text-xs font-semibold"></div>
+
+                  <div class="flex flex-wrap items-center justify-end gap-2.5 pt-4 border-t border-slate-200">
+                    <button type="button" id="btnResetProfileForm" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Restablecer</button>
+                    <button type="submit" id="btnSaveProfile" class="px-5 py-2.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold inline-flex items-center gap-1.5 transition">
+                      <i data-lucide="save" class="w-3.5 h-3.5 text-unac-gold"></i>
+                      <span>Guardar cambios</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta Acerca del Software y Desarrollo -->
+          <div id="cfgSoftwareCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-unac-mid flex items-center justify-center shrink-0">
+                  <i data-lucide="code-2" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Acerca del Software y Desarrollo</h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
+                </div>
+              </div>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.0</span>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                  <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-unac-gold"></i>
+                    <span>Desarrollador</span>
+                  </div>
+                  <div id="cfgAppDeveloper" class="text-xs sm:text-sm font-extrabold text-unac-dark mt-1">Ing. Jean Ynche Tecocha</div>
+                </div>
+
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                  <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <i data-lucide="git-branch" class="w-3.5 h-3.5 text-unac-mid"></i>
+                    <span>Versión actual</span>
+                  </div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.0</span>
+                    <span id="cfgAppDate" class="text-[10.5px] text-slate-500">22/12/2026</span>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                  <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <i data-lucide="building-2" class="w-3.5 h-3.5 text-unac-mid"></i>
+                    <span>Entidad / Área</span>
+                  </div>
+                  <div id="cfgAppOrg" class="text-xs font-bold text-slate-700 mt-1 leading-snug">Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC</div>
+                </div>
+
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                  <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>Arquitectura</span>
+                  </div>
+                  <div id="cfgAppStack" class="text-[11px] font-semibold text-slate-700 mt-1 leading-snug">HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth &amp; Firestore</div>
+                </div>
+              </div>
+
+              <details id="cfgChangelogDetails" class="rounded-xl border border-slate-200 bg-slate-50/70 group">
+                <summary class="px-4 py-3 cursor-pointer list-none flex items-center justify-between text-xs font-bold text-unac-dark select-none">
+                  <span class="flex items-center gap-2">
+                    <i data-lucide="history" class="w-4 h-4 text-unac-mid"></i>
+                    <span>Ver historial de versiones y cambios</span>
+                  </span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div id="cfgChangelogList" class="divide-y divide-slate-200/70 border-t border-slate-200 bg-white"></div>
+              </details>
+            </div>
+          </div>
         </section>
 
         <!-- =============================================================== -->
@@ -2347,10 +2436,145 @@
           </div>
         </section>
 
+        <!-- =============================================================== -->
+        <!-- PESTAÑA: INDICADORES KPI (5 KPIs APROBADOS DE GESTIÓN PMO)      -->
+        <!-- =============================================================== -->
+        <section id="tab-kpis" class="hidden space-y-5">
+          <!-- Cabecera de filtro y exportación -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-unac-dark text-[10px] font-extrabold uppercase tracking-wider">
+                  <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-unac-mid"></i>
+                  5 KPIs en Tiempo Real
+                </span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <label for="kpiScopeCui" class="text-xs font-bold text-slate-600 shrink-0">Alcance:</label>
+                <select id="kpiScopeCui" class="w-full sm:max-w-md px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-unac-dark focus:border-unac-mid focus:outline-none">
+                  <option value="ALL">Toda la Cartera UEI</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 no-print">
+              <button type="button" id="btnExportKpiExcel" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span>Exportar Excel KPI</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Tarjetas Ejecutivas (KPIs 1 al 4) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <!-- KPI 1: Hitos Críticos y Paralizados -->
+            <button type="button" id="kpiExecCriticosCard" class="kpi-card text-left bg-white rounded-2xl shadow-sm border border-red-200 border-l-4 border-l-red-600 p-4 space-y-1.5 hover:border-red-400 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-red-700">1. Críticos y Paralizados</span>
+                <i data-lucide="alert-octagon" class="w-4 h-4 text-red-600 shrink-0"></i>
+              </div>
+              <div id="kpiExecCriticos" class="text-2xl sm:text-3xl font-extrabold text-red-600">0</div>
+              <div id="kpiExecCriticosSub" class="text-[11px] font-semibold text-slate-500">0 vencidos · 0 paralizados · 0% de abiertos</div>
+            </button>
+
+            <!-- KPI 2: Salud de Hitos / Semáforo -->
+            <div id="kpiExecSaludCard" class="bg-white rounded-2xl shadow-sm border border-emerald-200 border-l-4 border-l-emerald-600 p-4 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-emerald-700">2. Salud de Semáforo</span>
+                <i data-lucide="activity" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              </div>
+              <div id="kpiExecSalud" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0.0%</div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex">
+                <div id="kpiSaludBarVerde" class="h-full bg-emerald-500 transition-all" style="width:0%"></div>
+                <div id="kpiSaludBarAmbar" class="h-full bg-amber-500 transition-all" style="width:0%"></div>
+                <div id="kpiSaludBarRojo" class="h-full bg-red-500 transition-all" style="width:0%"></div>
+              </div>
+              <div id="kpiExecSaludSub" class="text-[11px] font-semibold text-slate-500">V: 0% · A: 0% · R: 0%</div>
+            </div>
+
+            <!-- KPI 3: Trámites SGD en Plazo -->
+            <button type="button" id="kpiExecSgdCard" class="kpi-card text-left bg-white rounded-2xl shadow-sm border border-indigo-200 border-l-4 border-l-indigo-600 p-4 space-y-1.5 hover:border-indigo-400 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-indigo-700">3. Trámites SGD en Plazo</span>
+                <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+              </div>
+              <div id="kpiExecSgdPlazo" class="text-2xl sm:text-3xl font-extrabold text-indigo-800">0.0%</div>
+              <div id="kpiExecSgdPlazoSub" class="text-[11px] font-semibold text-slate-500">0 en plazo / 0 trámites · 0 vencidos</div>
+            </button>
+
+            <!-- KPI 4: Ritmo de Cierre Mensual -->
+            <div id="kpiExecCierreCard" class="bg-white rounded-2xl shadow-sm border border-unac-gold/50 border-l-4 border-l-unac-gold p-4 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-unac-dark">4. Ritmo de Cierre Mensual</span>
+                <i data-lucide="calendar-check-2" class="w-4 h-4 text-unac-gold shrink-0"></i>
+              </div>
+              <div id="kpiExecCierreMes" class="text-2xl sm:text-3xl font-extrabold text-unac-dark">0</div>
+              <div id="kpiExecCierreMesSub" class="text-[11px] font-semibold text-slate-500">Mes anterior: 0 · Tasa cierre global: 0%</div>
+            </div>
+          </div>
+
+          <!-- 2 Gráficos Chart.js: Ritmo Mensual y Desempeño por Especialista -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-unac-dark">Ritmo de Cierre Mensual (Últimos 6 meses)</h3>
+                  <p class="text-[11px] text-slate-500">Hitos de Obra y Trámites SGD cerrados por mes</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-bold">Mensual</span>
+              </div>
+              <div class="relative h-64">
+                <canvas id="kpiMonthlyCloseChart"></canvas>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-unac-dark">Desempeño por Especialista</h3>
+                  <p class="text-[11px] text-slate-500">Distribución de cerrados, en plazo/alerta y críticos por usuario asignado</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-unac-mid text-[10px] font-bold">Equipo</span>
+              </div>
+              <div class="relative h-64">
+                <canvas id="kpiOperatorChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 5: Tabla Ejecutiva de Desempeño por Especialista -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-unac-dark">5. Desempeño por Especialista</h3>
+                <p class="text-[11px] text-slate-500">Carga asignada, pendientes críticos, tasa de cierre y cierres dentro de plazo por usuario.</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">Autocalculado</span>
+            </div>
+            <div class="overflow-x-auto table-scroll">
+              <table class="w-full min-w-[780px] text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="bg-unac-dark text-white text-[10px] uppercase tracking-wider">
+                    <th class="py-2.5 px-3 font-semibold">Especialista</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-center">Asignados</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-center">Abiertos</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-center">Críticos (Rojo)</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-center">Vencen ≤ 3d</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-center">Cerrados</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-right">% Cierre</th>
+                    <th class="py-2.5 px-2.5 font-semibold text-center">Cerrados a Tiempo</th>
+                    <th class="py-2.5 px-2.5 font-semibold">Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="kpiOperadoresBody" class="divide-y divide-slate-100 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966)
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.0</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -2742,128 +2966,6 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: MI PERFIL · DATOS DE ACCESO DEL USUARIO                        -->
-  <!-- ===================================================================== -->
-  <div id="profileModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
-        <div>
-          <h3 class="text-base font-bold flex items-center gap-2">
-            <i data-lucide="user-cog" class="w-4 h-4 text-unac-gold"></i>
-            Mi Perfil · Datos de Acceso
-          </h3>
-          <p class="text-[11px] text-blue-100">Actualiza tu correo electrónico y contraseña de acceso de forma segura.</p>
-        </div>
-        <button id="btnCloseProfileModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form id="profileForm" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm custom-scroll">
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Usuario activo</div>
-            <div id="profileUserBadge" class="text-sm font-extrabold text-unac-dark">—</div>
-          </div>
-          <span id="profileRoleBadge" class="px-2.5 py-1 rounded-full bg-blue-100 text-unac-dark border border-blue-200 text-[10px] font-bold uppercase tracking-wide">—</span>
-        </div>
-
-        <div>
-          <label for="profileEmail" class="block text-[11px] font-semibold text-slate-600 mb-1">Correo electrónico</label>
-          <input id="profileEmail" type="email" placeholder="Ej. usuario@unac.edu.pe" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
-          <p class="text-[10px] text-slate-400 mt-1">Se guarda como dato de contacto en tu perfil de usuario.</p>
-        </div>
-
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-unac-dark">Cambiar contraseña (opcional)</span>
-            <button id="toggleProfilePassBtn" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold text-unac-mid hover:text-unac-dark transition">
-              <span id="toggleProfilePassIconWrap"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
-              <span id="toggleProfilePassLabel">Mostrar</span>
-            </button>
-          </div>
-          <div id="profileCurrentPassWrap" class="hidden">
-            <label for="profileCurrentPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Contraseña actual <span class="text-slate-400 font-normal">(requerida para cambiar clave)</span></label>
-            <input id="profileCurrentPass" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña actual" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
-          </div>
-          <div>
-            <label for="profileNewPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Nueva contraseña</label>
-            <input id="profileNewPass" type="password" autocomplete="new-password" placeholder="Dejar vacío para mantener la contraseña actual" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
-          </div>
-          <div>
-            <label for="profileConfirmPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Confirmar nueva contraseña</label>
-            <input id="profileConfirmPass" type="password" autocomplete="new-password" placeholder="Repite la nueva contraseña" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
-          </div>
-        </div>
-
-        <div id="profileError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-3 py-2 text-xs font-semibold"></div>
-
-        <div class="rounded-xl bg-unac-goldLight/60 border border-unac-gold/40 p-3 flex flex-wrap items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-[11px] font-bold text-unac-dark">Caja de Pedidos, Consultas y Sugerencias</div>
-            <div class="text-[10px] text-slate-600">Envía consultas, dudas, quejas o sugerencias a la administración UEI.</div>
-          </div>
-          <button type="button" id="btnProfileOpenSugerencias" class="px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition inline-flex items-center gap-1.5 shrink-0">
-            <i data-lucide="message-square-plus" class="w-3.5 h-3.5 text-unac-gold"></i>
-            <span>Abrir Buzón</span>
-          </button>
-        </div>
-
-        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" id="btnCancelProfileModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Cancelar</button>
-          <button type="submit" id="btnSaveProfile" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="save" class="w-3.5 h-3.5 text-unac-gold"></i>
-            <span>Guardar cambios</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL: RESPONDER PEDIDO / SUGERENCIA (SOLO ADMINISTRADOR)             -->
-  <!-- ===================================================================== -->
-  <div id="sugReplyModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-unac-gold">
-        <div>
-          <h3 class="text-base font-bold flex items-center gap-2">
-            <i data-lucide="reply" class="w-4 h-4 text-unac-gold"></i>
-            Responder Pedido / Sugerencia
-          </h3>
-          <p class="text-[11px] text-blue-100">Actualiza el estado y registra la respuesta oficial de la UEI.</p>
-        </div>
-        <button id="btnCloseSugReplyModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form id="sugReplyForm" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm custom-scroll">
-        <input type="hidden" id="sugReplyId" />
-        <div id="sugReplySummary" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1"></div>
-        <div>
-          <label for="sugReplyEstado" class="block text-[11px] font-semibold text-slate-600 mb-1">Estado *</label>
-          <select id="sugReplyEstado" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
-            <option value="Pendiente">Pendiente</option>
-            <option value="En revisión">En revisión</option>
-            <option value="Atendido">Atendido</option>
-          </select>
-        </div>
-        <div>
-          <label for="sugReplyText" class="block text-[11px] font-semibold text-slate-600 mb-1">Respuesta de la administración UEI</label>
-          <textarea id="sugReplyText" rows="4" placeholder="Escribe la respuesta o seguimiento para el usuario..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none"></textarea>
-        </div>
-        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" id="btnCancelSugReplyModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Cancelar</button>
-          <button type="submit" id="btnSaveSugReply" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="save" class="w-3.5 h-3.5 text-unac-gold"></i>
-            <span>Guardar respuesta</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
   <!-- MODAL: CERRAR HITO CON DESCRIPCIÓN OBLIGATORIA                        -->
   <!-- ===================================================================== -->
   <div id="closeHitoModal" class="modal-dark-surface fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
@@ -2923,6 +3025,74 @@
     document.querySelectorAll(".unac-crest-img").forEach(img => {
       img.src = UNAC_LOGO_SRC;
     });
+
+    // =========================================================================
+    // METADATOS DE VERSIÓN Y DESARROLLO DEL SOFTWARE (ACTUALIZAR EN CADA CAMBIO)
+    // =========================================================================
+    const APP_META = {
+      name: "Tablero de Control PMO UEI – UNAC",
+      version: "v1.5.0",
+      releaseDate: "22/12/2026",
+      developer: "Ing. Jean Ynche Tecocha",
+      organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
+      stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
+      changelog: [
+        {
+          version: "v1.5.0",
+          date: "22/12/2026",
+          notes: "Nueva pestaña Configuración (Mi Perfil, seguridad y selector visual de Modo Claro/Oscuro), panel Acerca del Software con historial de versiones y eliminación del Buzón de Pedidos y Filtro rápido del sidebar."
+        },
+        {
+          version: "v1.4.0",
+          date: "22/12/2026",
+          notes: "Nuevo módulo Indicadores KPI (críticos/paralizados, salud de semáforo, trámites SGD en plazo, ritmo de cierre mensual y desempeño por especialista)."
+        },
+        {
+          version: "v1.3.0",
+          date: "22/12/2026",
+          notes: "Control Integral de Obra con múltiples Adicionales, deductivo vinculante automático, edición en línea e historial de cambios; optimización de rendimiento y extracción del escudo UNAC."
+        },
+        {
+          version: "v1.2.0",
+          date: "21/12/2026",
+          notes: "Vista Mis Pendientes, cierre de hitos con sustento obligatorio, semáforo ajustado a 3 días y separación de hitos cerrados en la Matriz de Hitos."
+        },
+        {
+          version: "v1.1.0",
+          date: "19/12/2026",
+          notes: "Migración a Firebase Auth y Cloud Firestore en tiempo real, modo oscuro, exportación a Excel (.xlsx) y acceso a Documentos de Organización."
+        },
+        {
+          version: "v1.0.0",
+          date: "19/12/2026",
+          notes: "Lanzamiento inicial del Tablero de Control PMO UEI con Dashboard ejecutivo, Cartera de Inversiones, Matriz de Hitos, Trámite Documentario SGD y gestión de usuarios."
+        }
+      ]
+    };
+
+    function renderSoftwareInfo() {
+      if (el("cfgAppVersionBadge")) el("cfgAppVersionBadge").textContent = APP_META.version;
+      if (el("cfgAppVersion")) el("cfgAppVersion").textContent = APP_META.version;
+      if (el("cfgAppDate")) el("cfgAppDate").textContent = APP_META.releaseDate;
+      if (el("cfgAppDeveloper")) el("cfgAppDeveloper").textContent = APP_META.developer;
+      if (el("cfgAppOrg")) el("cfgAppOrg").textContent = APP_META.organization;
+      if (el("cfgAppStack")) el("cfgAppStack").textContent = APP_META.stack;
+      if (el("footerAppVersion")) el("footerAppVersion").textContent = APP_META.version;
+      if (el("footerAppDeveloper")) el("footerAppDeveloper").textContent = APP_META.developer;
+
+      const listEl = el("cfgChangelogList");
+      if (listEl) {
+        listEl.innerHTML = APP_META.changelog.map((item, idx) => `
+          <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 text-xs">
+            <div class="flex items-center gap-2 shrink-0 sm:w-36">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${idx === 0 ? "bg-unac-dark text-unac-gold" : "bg-slate-100 text-slate-600"}">${escapeHtml(item.version)}</span>
+              <span class="text-[10.5px] text-slate-400 font-medium">${escapeHtml(item.date)}</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed flex-1">${escapeHtml(item.notes)}</p>
+          </div>
+        `).join("");
+      }
+    }
 
     // Saludo dinámico según la hora local en la pantalla de ingreso
     (function updateGreeting() {
@@ -3102,17 +3272,7 @@
           }
         }, err => console.warn("Error leyendo usuarios:", err));
 
-        const unsubSugs = fbDb.collection("sugerencias").onSnapshot(snap => {
-          sugerencias = normalizeSugerenciasList(snap.docs.map(d => ({ id: d.id, ...d.data() })));
-          saveDataCache();
-          renderSidebarBadges();
-          if (currentTabName === "sugerencias") {
-            renderSugerencias();
-            lucide.createIcons();
-          }
-        }, err => console.warn("Error leyendo sugerencias:", err));
-
-        fbPrivateUnsubs.push(unsubUsers, unsubSugs);
+        fbPrivateUnsubs.push(unsubUsers);
       } else if (userObj.uid) {
         const unsubMe = fbDb.collection("users").doc(userObj.uid).onSnapshot(doc => {
           if (!doc.exists) return;
@@ -3129,16 +3289,7 @@
           applyUserRoleUI();
         }, err => console.warn("Error leyendo perfil:", err));
 
-        const unsubMySugs = fbDb.collection("sugerencias").where("uid", "==", userObj.uid).onSnapshot(snap => {
-          sugerencias = normalizeSugerenciasList(snap.docs.map(d => ({ id: d.id, ...d.data() })));
-          saveDataCache();
-          if (currentTabName === "sugerencias") {
-            renderSugerencias();
-            lucide.createIcons();
-          }
-        }, err => console.warn("Error leyendo mis sugerencias:", err));
-
-        fbPrivateUnsubs.push(unsubMe, unsubMySugs);
+        fbPrivateUnsubs.push(unsubMe);
       }
     }
 
@@ -3235,13 +3386,14 @@
     let hitos = [];
     let valorizaciones = [];
     let compras = [];
-    let sugerencias = [];
     let controlesObra = {}; // { [cui]: ControlObraDoc }
     let activeCoCui = "";
     let activeCoSubTab = "resumen";
     let activeCoAdicionalId = "";
     let coCurvaSChart = null;
     let coFinBarChart = null;
+    let kpiMonthlyCloseChart = null;
+    let kpiOperatorChart = null;
     let hasCachedData = false;
     let sheetsReady = false;
     let cloudSyncedOk = false;
@@ -3323,7 +3475,6 @@
           hitos,
           valorizaciones,
           compras,
-          sugerencias,
           controlesObra,
           cachedAt: Date.now()
         });
@@ -3356,7 +3507,6 @@
         hitos = Array.isArray(parsed.hitos) ? parsed.hitos : [];
         valorizaciones = Array.isArray(parsed.valorizaciones) ? parsed.valorizaciones : [];
         compras = Array.isArray(parsed.compras) ? parsed.compras : [];
-        sugerencias = Array.isArray(parsed.sugerencias) ? parsed.sugerencias : [];
         controlesObra = (parsed.controlesObra && typeof parsed.controlesObra === "object" && !Array.isArray(parsed.controlesObra))
           ? parsed.controlesObra
           : {};
@@ -3474,28 +3624,6 @@
         if (loginTxt) loginTxt.textContent = "Sin conexión a Firebase · Respaldo local";
         if (refreshIcon) refreshIcon.classList.remove("animate-spin");
       }
-    }
-
-    function normalizeSugerenciasList(list) {
-      if (!Array.isArray(list)) return [];
-      return list
-        .filter(s => s && String(s.asunto || s.mensaje || "").trim() !== "")
-        .map(s => ({
-          id: String(s.id || ("sug-" + Math.random().toString(36).slice(2, 8))),
-          uid: String(s.uid || "").trim(),
-          fecha: String(s.fecha || ""),
-          usuario: String(s.usuario || "").trim().toUpperCase(),
-          rol: String(s.rol || "USUARIO").trim().toUpperCase(),
-          email: String(s.email || "").trim().toLowerCase(),
-          tipo: String(s.tipo || "Consulta").trim(),
-          cui: String(s.cui || "").trim(),
-          asunto: String(s.asunto || "").trim(),
-          mensaje: String(s.mensaje || "").trim(),
-          estado: String(s.estado || "Pendiente").trim(),
-          respuesta: String(s.respuesta || "").trim(),
-          respondidoPor: String(s.respondidoPor || "").trim(),
-          respondidoAt: String(s.respondidoAt || "").trim()
-        }));
     }
 
     el("btnRefreshSheets").addEventListener("click", () => {
@@ -3814,7 +3942,6 @@
       hitos = [];
       valorizaciones = [];
       compras = [];
-      sugerencias = [];
       controlesObra = {};
       currentUser = null;
       closeMobileSidebar();
@@ -3846,6 +3973,7 @@
           ? "REVISOR · Solo lectura"
           : formatUserScopeLabel(currentUser.cuis);
 
+      el("navSupportHeading").classList.toggle("hidden", !isAdmin);
       el("navUsersBtn").classList.toggle("hidden", !isAdmin);
       el("btnNewInversion").classList.toggle("hidden", !isAdmin);
       el("btnNewHito").classList.toggle("hidden", !canCreateHito());
@@ -3865,6 +3993,7 @@
         banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="eye" class="w-4 h-4 text-slate-500 shrink-0"></i><span><strong>Revisor (Solo lectura):</strong> Consulta interactiva e impresión de reportes habilitadas.</span></span>`;
         banner.classList.remove("hidden");
       }
+      renderConfiguracion(false);
     }
 
     function enterApp(initialTab = "dashboard") {
@@ -3883,9 +4012,17 @@
         title: "Inicio · Dashboard Ejecutivo PMO",
         subtitle: "Resumen en tiempo real, alertas críticas y estado general de inversiones"
       },
+      kpis: {
+        title: "Indicadores KPI · Desempeño PMO",
+        subtitle: "Hitos críticos, salud de semáforo, trámites SGD en plazo, ritmo de cierre mensual y desempeño por especialista"
+      },
       pendientes: {
         title: "Mis Pendientes · Hitos Asignados",
         subtitle: "Hitos y trámites abiertos asignados directamente a tu usuario con acceso rápido para gestionar y cerrar"
+      },
+      configuracion: {
+        title: "Configuración · Perfil y Preferencias",
+        subtitle: "Gestiona tus datos de acceso, contraseña y la apariencia visual de la plataforma"
       },
       cartera: {
         title: "Cartera Activa de Inversiones (CUI)",
@@ -3902,10 +4039,6 @@
       usuarios: {
         title: "Administración de Usuarios y Accesos",
         subtitle: "Gestión de operadores, contraseñas y asignación de códigos CUI"
-      },
-      sugerencias: {
-        title: "Buzón de Pedidos, Consultas y Sugerencias",
-        subtitle: "Envía consultas, dudas, quejas o pedidos a la administración UEI y haz seguimiento a las respuestas"
       }
     };
 
@@ -3928,7 +4061,7 @@
         btn.classList.toggle("text-blue-100", !active);
       });
 
-      ["dashboard", "pendientes", "cartera", "control-obra", "tablero", "usuarios", "sugerencias"].forEach(t => {
+      ["dashboard", "kpis", "pendientes", "cartera", "control-obra", "tablero", "configuracion", "usuarios"].forEach(t => {
         el(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
 
@@ -3936,11 +4069,12 @@
       el("pageHeaderTitle").textContent = meta.title;
       el("pageHeaderSubtitle").textContent = meta.subtitle;
       if (tabName === "dashboard") renderDashboard();
+      else if (tabName === "kpis") renderKpis();
       else if (tabName === "cartera") renderCartera();
       else if (tabName === "tablero") renderTable();
       else if (tabName === "control-obra") renderControlObra(true);
-      else if (tabName === "sugerencias") renderSugerencias();
       else if (tabName === "pendientes") renderPendientes();
+      else if (tabName === "configuracion") renderConfiguracion(true);
       else if (tabName === "usuarios" && currentUser && currentUser.role === "ADMINISTRADOR") renderUsersTable();
       lucide.createIcons();
     }
@@ -4000,13 +4134,6 @@
     el("kpiCardAmbar").addEventListener("click", () => jumpToHitosWithFilter({ semaforo: "ÁMBAR" }));
     el("kpiCardVerde").addEventListener("click", () => jumpToHitosWithFilter({ semaforo: "VERDE" }));
     el("kpiCardCartera").addEventListener("click", () => switchTab("cartera"));
-
-    // Clic en botones rápidos del Sidebar
-    document.querySelectorAll(".btn-quick-sem").forEach(btn => {
-      btn.addEventListener("click", () => {
-        jumpToHitosWithFilter({ semaforo: btn.dataset.quickSem });
-      });
-    });
 
     // Chips de Semáforo en Matriz de Hitos
     function setSemaforoFilter(semValue, shouldRender = true) {
@@ -4259,16 +4386,6 @@
 
       const validFilterValues = ["ALL", GENERAL_TRAMITE_CUI, ...inversiones.map(x => String(x.cui))];
       filterCui.value = validFilterValues.includes(String(prevFilter)) ? prevFilter : "ALL";
-
-      const sugCui = el("sugCui");
-      if (sugCui) {
-        const prevSugCui = sugCui.value || "";
-        sugCui.innerHTML =
-          `<option value="">General / Sin CUI específico</option>` +
-          inversiones.map(inv => `<option value="${escapeHtml(inv.cui)}">CUI ${escapeHtml(inv.cui)} – ${escapeHtml(inv.nombre)}</option>`).join("");
-        const validSugValues = ["", ...inversiones.map(x => String(x.cui))];
-        sugCui.value = validSugValues.includes(String(prevSugCui)) ? prevSugCui : "";
-      }
     }
 
     function populateAssignedUserSelectors() {
@@ -4560,12 +4677,6 @@
 
     function renderSidebarBadges() {
       const rojos = hitos.filter(h => h._semaforo === "ROJO").length;
-      const ambares = hitos.filter(h => h._semaforo === "ÁMBAR").length;
-      const verdes = hitos.filter(h => h._semaforo === "VERDE").length;
-
-      el("sideCountRojo").textContent = rojos;
-      el("sideCountAmbar").textContent = ambares;
-      el("sideCountVerde").textContent = verdes;
 
       el("navBadgeCartera").textContent = inversiones.length;
       if (el("navBadgeObras")) el("navBadgeObras").textContent = inversiones.filter(i => getInvTipo(i) === "OBRA").length;
@@ -4577,21 +4688,6 @@
         urgentBadge.classList.remove("hidden");
       } else {
         urgentBadge.classList.add("hidden");
-      }
-
-      const sugBadge = el("navBadgeSugerencias");
-      if (sugBadge) {
-        if (currentUser && currentUser.role === "ADMINISTRADOR") {
-          const pendCount = sugerencias.filter(s => String(s.estado || "Pendiente") === "Pendiente").length;
-          if (pendCount > 0) {
-            sugBadge.textContent = pendCount;
-            sugBadge.classList.remove("hidden");
-          } else {
-            sugBadge.classList.add("hidden");
-          }
-        } else {
-          sugBadge.classList.add("hidden");
-        }
       }
 
       const pendBadge = el("navBadgePendientes");
@@ -5564,11 +5660,12 @@
       enrichHitos();
       renderSidebarBadges();
       if (currentTabName === "dashboard") renderDashboard();
+      else if (currentTabName === "kpis") renderKpis();
       else if (currentTabName === "cartera") renderCartera();
       else if (currentTabName === "tablero") renderTable();
       else if (currentTabName === "control-obra") renderControlObra(false);
       else if (currentTabName === "pendientes" && currentUser) renderPendientes();
-      else if (currentTabName === "sugerencias" && currentUser) renderSugerencias();
+      else if (currentTabName === "configuracion" && currentUser) renderConfiguracion(false);
       else if (currentTabName === "usuarios" && currentUser && currentUser.role === "ADMINISTRADOR") renderUsersTable();
       lucide.createIcons();
     }
@@ -6316,32 +6413,53 @@
     function applyThemeUI() {
       const dark = isDarkMode();
       const iconName = dark ? "sun" : "moon";
-      const themeIconWrap = el("themeIconWrap");
-      if (themeIconWrap) {
-        themeIconWrap.innerHTML = `<i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>`;
-      }
-      const themeBtnLabel = el("themeBtnLabel");
-      if (themeBtnLabel) themeBtnLabel.textContent = dark ? "Claro" : "Oscuro";
 
       const loginThemeIconWrap = el("loginThemeIconWrap");
       if (loginThemeIconWrap) {
         loginThemeIconWrap.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
       }
+
+      const btnLight = el("btnConfigThemeLight");
+      const btnDark = el("btnConfigThemeDark");
+      const badgeLight = el("cfgBadgeLight");
+      const badgeDark = el("cfgBadgeDark");
+      const statusTxt = el("cfgThemeStatusText");
+
+      if (btnLight) {
+        btnLight.className = !dark
+          ? "text-left rounded-xl border-2 border-unac-mid bg-blue-50/40 p-3 shadow-sm transition focus:outline-none"
+          : "text-left rounded-xl border-2 border-slate-200 p-3 transition hover:border-unac-mid focus:outline-none";
+      }
+      if (btnDark) {
+        btnDark.className = dark
+          ? "text-left rounded-xl border-2 border-unac-gold bg-slate-800/40 p-3 shadow-sm transition focus:outline-none"
+          : "text-left rounded-xl border-2 border-slate-200 p-3 transition hover:border-unac-gold focus:outline-none";
+      }
+      if (badgeLight) badgeLight.classList.toggle("hidden", dark);
+      if (badgeDark) badgeDark.classList.toggle("hidden", !dark);
+      if (statusTxt) {
+        statusTxt.textContent = `Tema activo: ${dark ? "Modo Oscuro" : "Modo Claro"} · Guardado en este navegador`;
+      }
       lucide.createIcons();
     }
 
-    function toggleTheme() {
-      const willBeDark = !isDarkMode();
-      document.documentElement.classList.toggle("dark", willBeDark);
+    function setThemeMode(willBeDark) {
+      document.documentElement.classList.toggle("dark", !!willBeDark);
       try { localStorage.setItem(THEME_KEY, willBeDark ? "dark" : "light"); } catch (_e) {}
       applyThemeUI();
       if (currentUser) {
         if (currentTabName === "dashboard") renderDashboard();
+        else if (currentTabName === "kpis") renderKpis();
         else if (currentTabName === "control-obra") renderControlObra(true);
       }
     }
 
-    el("btnToggleTheme").addEventListener("click", toggleTheme);
+    function toggleTheme() {
+      setThemeMode(!isDarkMode());
+    }
+
+    if (el("btnConfigThemeLight")) el("btnConfigThemeLight").addEventListener("click", () => setThemeMode(false));
+    if (el("btnConfigThemeDark")) el("btnConfigThemeDark").addEventListener("click", () => setThemeMode(true));
     el("btnLoginThemeToggle").addEventListener("click", toggleTheme);
 
     // =========================================================================
@@ -6528,51 +6646,61 @@
     el("btnExportExcel").addEventListener("click", exportToExcel);
 
     // =========================================================================
-    // MODAL: MI PERFIL (EDITAR CORREO Y CONTRASEÑA PROPIA)
+    // CONFIGURACIÓN: MI PERFIL, SEGURIDAD Y APARIENCIA VISUAL
     // =========================================================================
-    function openProfileModal() {
+    function renderConfiguracion(resetForm = false) {
       if (!currentUser) return;
-      el("profileUserBadge").textContent = currentUser.username || "—";
-      const scopeTxt = currentUser.role === "ADMINISTRADOR"
-        ? "ADMINISTRADOR · Total"
+      const isAdmin = currentUser.role === "ADMINISTRADOR";
+      const scopeOnly = isAdmin
+        ? "Acceso total a inversiones, trámites y usuarios"
         : currentUser.role === "REVISOR"
-          ? "REVISOR · Solo lectura"
-          : `${currentUser.role || "USUARIO"} · ${formatUserScopeLabel(currentUser.cuis)}`;
-      el("profileRoleBadge").textContent = scopeTxt;
-      el("profileEmail").value = currentUser.email || "";
-      if (el("profileCurrentPassWrap")) el("profileCurrentPassWrap").classList.toggle("hidden", !USE_FIREBASE);
-      if (el("profileCurrentPass")) {
-        el("profileCurrentPass").value = "";
-        el("profileCurrentPass").type = "password";
+          ? "Solo lectura e impresión de reportes"
+          : formatUserScopeLabel(currentUser.cuis);
+      const roleShort = isAdmin
+        ? "ADMINISTRADOR"
+        : currentUser.role === "REVISOR"
+          ? "REVISOR"
+          : String(currentUser.role || "USUARIO");
+
+      if (el("cfgAvatar")) el("cfgAvatar").textContent = String(currentUser.username || "UE").slice(0, 2).toUpperCase();
+      if (el("profileUserBadge")) el("profileUserBadge").textContent = currentUser.username || "—";
+      if (el("profileRoleBadge")) el("profileRoleBadge").textContent = roleShort;
+      if (el("cfgEmailDisplay")) el("cfgEmailDisplay").textContent = currentUser.email || "Sin correo registrado";
+      if (el("cfgScopeDisplay")) el("cfgScopeDisplay").textContent = scopeOnly;
+
+      if (resetForm) {
+        if (el("profileEmail")) el("profileEmail").value = currentUser.email || "";
+        if (el("profileCurrentPassWrap")) el("profileCurrentPassWrap").classList.toggle("hidden", !USE_FIREBASE);
+        if (el("profileCurrentPass")) {
+          el("profileCurrentPass").value = "";
+          el("profileCurrentPass").type = "password";
+        }
+        if (el("profileNewPass")) {
+          el("profileNewPass").value = "";
+          el("profileNewPass").type = "password";
+        }
+        if (el("profileConfirmPass")) {
+          el("profileConfirmPass").value = "";
+          el("profileConfirmPass").type = "password";
+        }
+        if (el("toggleProfilePassLabel")) el("toggleProfilePassLabel").textContent = "Mostrar";
+        const iconWrap = el("toggleProfilePassIconWrap");
+        if (iconWrap) iconWrap.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5"></i>`;
+        if (el("profileError")) {
+          el("profileError").classList.add("hidden");
+          el("profileError").textContent = "";
+        }
       }
-      el("profileNewPass").value = "";
-      el("profileConfirmPass").value = "";
-      el("profileNewPass").type = "password";
-      el("profileConfirmPass").type = "password";
-      el("toggleProfilePassLabel").textContent = "Mostrar";
-      const iconWrap = el("toggleProfilePassIconWrap");
-      if (iconWrap) iconWrap.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5"></i>`;
-      el("profileError").classList.add("hidden");
-      el("profileError").textContent = "";
-      el("profileModal").classList.remove("hidden");
-      el("profileModal").classList.add("flex");
-      lucide.createIcons();
+      applyThemeUI();
+      renderSoftwareInfo();
     }
 
-    function closeProfileModal() {
-      el("profileModal").classList.add("hidden");
-      el("profileModal").classList.remove("flex");
+    if (el("btnResetProfileForm")) {
+      el("btnResetProfileForm").addEventListener("click", () => {
+        renderConfiguracion(true);
+        lucide.createIcons();
+      });
     }
-
-    el("navProfileBtn").addEventListener("click", openProfileModal);
-    el("btnSidebarProfile").addEventListener("click", openProfileModal);
-    el("btnCloseProfileModal").addEventListener("click", closeProfileModal);
-    el("btnCancelProfileModal").addEventListener("click", closeProfileModal);
-    el("btnProfileOpenSugerencias").addEventListener("click", () => {
-      closeProfileModal();
-      switchTab("sugerencias");
-      setTimeout(() => { if (el("sugAsunto")) el("sugAsunto").focus(); }, 100);
-    });
 
     el("toggleProfilePassBtn").addEventListener("click", () => {
       const p0 = el("profileCurrentPass");
@@ -6637,7 +6765,7 @@
           currentUser = { ...currentUser, email: newEmail };
           saveSession(currentUser, currentTabName);
           applyUserRoleUI();
-          closeProfileModal();
+          renderConfiguracion(true);
           lucide.createIcons();
           showToast(newPass.length > 0 ? "Correo y contraseña actualizados de forma segura" : "Correo electrónico actualizado");
         } catch (err) {
@@ -6656,221 +6784,6 @@
       showErr("Sin conexión a Firebase. Inicia sesión nuevamente.");
     });
 
-    // =========================================================================
-    // BUZÓN DE PEDIDOS, CONSULTAS, DUDAS, QUEJAS Y SUGERENCIAS
-    // =========================================================================
-    function getSugStatusClass(estado) {
-      if (estado === "Atendido") return "bg-emerald-100 text-emerald-700 border-emerald-200";
-      if (estado === "En revisión") return "bg-blue-100 text-unac-mid border-blue-200";
-      return "bg-amber-100 text-amber-800 border-amber-200";
-    }
-
-    function getSugTipoClass(tipo) {
-      const t = String(tipo || "");
-      if (t.includes("Queja")) return "bg-red-50 text-red-700 border-red-200";
-      if (t.includes("Pedido")) return "bg-indigo-50 text-indigo-700 border-indigo-200";
-      if (t.includes("Sugerencia")) return "bg-emerald-50 text-emerald-700 border-emerald-200";
-      if (t.includes("Duda")) return "bg-amber-50 text-amber-800 border-amber-200";
-      return "bg-slate-100 text-slate-700 border-slate-200";
-    }
-
-    function renderSugerencias() {
-      const container = el("sugerenciasListContainer");
-      if (!container || !currentUser) return;
-      const isAdmin = currentUser.role === "ADMINISTRADOR";
-      const myUser = String(currentUser.username || "").trim().toUpperCase();
-
-      if (el("sugAdminKpis")) el("sugAdminKpis").classList.toggle("hidden", !isAdmin);
-      if (el("sugFiltersWrap")) el("sugFiltersWrap").classList.toggle("hidden", !isAdmin);
-      if (el("sugListTitle")) {
-        el("sugListTitle").textContent = isAdmin
-          ? "Bandeja de Pedidos y Sugerencias (Todos)"
-          : "Mis envíos realizados";
-      }
-      if (el("sugListSubtitle")) {
-        el("sugListSubtitle").textContent = isAdmin
-          ? "Revisa, clasifica y responde consultas, dudas, quejas o pedidos de los usuarios."
-          : "Consulta el estado y las respuestas registradas por la administración UEI.";
-      }
-
-      const sorted = [...sugerencias].sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")));
-
-      if (isAdmin) {
-        el("sugCountTotal").textContent = sorted.length;
-        el("sugCountPendiente").textContent = sorted.filter(s => (s.estado || "Pendiente") === "Pendiente").length;
-        el("sugCountRevision").textContent = sorted.filter(s => s.estado === "En revisión").length;
-        el("sugCountAtendido").textContent = sorted.filter(s => s.estado === "Atendido").length;
-      }
-
-      let visible = isAdmin ? sorted : sorted.filter(s => String(s.usuario || "").trim().toUpperCase() === myUser);
-      if (isAdmin) {
-        const fTipo = el("filterSugTipo") ? el("filterSugTipo").value : "ALL";
-        const fEst = el("filterSugEstado") ? el("filterSugEstado").value : "ALL";
-        if (fTipo !== "ALL") visible = visible.filter(s => s.tipo === fTipo);
-        if (fEst !== "ALL") visible = visible.filter(s => (s.estado || "Pendiente") === fEst);
-      }
-
-      if (!visible.length) {
-        container.innerHTML = `
-          <div class="py-12 px-4 text-center text-xs text-slate-400">
-            ${isAdmin ? "No hay pedidos ni sugerencias que coincidan con el filtro." : "Aún no has enviado consultas, pedidos ni sugerencias."}
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = visible.map(s => {
-        const est = s.estado || "Pendiente";
-        const cuiTag = s.cui
-          ? `<span class="px-1.5 py-0.5 rounded bg-blue-50 text-unac-mid border border-blue-200 text-[9.5px] font-bold">CUI ${escapeHtml(s.cui)}</span>`
-          : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9.5px] font-semibold">General UEI</span>`;
-        const replyBlock = s.respuesta
-          ? `<div class="mt-2 rounded-xl bg-emerald-50/70 border border-emerald-200 p-2.5 text-[11px] text-slate-700 leading-snug">
-               <div class="font-bold text-emerald-800 text-[10.5px] mb-0.5">Respuesta UEI (${escapeHtml(s.respondidoPor || "ADMIN")} · ${formatDateTimePE(s.respondidoAt)}):</div>
-               <div class="break-words whitespace-pre-line">${escapeHtml(s.respuesta)}</div>
-             </div>`
-          : ``;
-        const adminActions = isAdmin
-          ? `<div class="flex items-center gap-1.5 shrink-0 no-print">
-               <button type="button" data-reply-sug="${escapeHtml(s.id)}" class="btn-reply-sug px-2.5 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10.5px] font-bold transition">Responder</button>
-               <button type="button" data-del-sug="${escapeHtml(s.id)}" class="btn-del-sug px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-[10.5px] font-bold transition">Eliminar</button>
-             </div>`
-          : ``;
-
-        return `
-          <div class="p-4 hover:bg-slate-50/80 transition space-y-2">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${getSugStatusClass(est)}">${escapeHtml(est)}</span>
-                <span class="px-2 py-0.5 rounded-md border text-[9.5px] font-bold ${getSugTipoClass(s.tipo)}">${escapeHtml(s.tipo)}</span>
-                ${cuiTag}
-              </div>
-              ${adminActions}
-            </div>
-            <div class="text-xs sm:text-sm font-bold text-unac-dark leading-snug break-words">${escapeHtml(s.asunto)}</div>
-            <div class="text-[11.5px] text-slate-600 leading-relaxed break-words whitespace-pre-line">${escapeHtml(s.mensaje)}</div>
-            <div class="text-[10px] text-slate-400">
-              Enviado por <strong class="text-slate-600">${escapeHtml(s.usuario)}</strong> (${escapeHtml(s.rol)}) · ${formatDateTimePE(s.fecha)}
-              ${s.email ? `· ${escapeHtml(s.email)}` : ``}
-            </div>
-            ${replyBlock}
-          </div>
-        `;
-      }).join("");
-
-      if (isAdmin) {
-        container.querySelectorAll(".btn-reply-sug").forEach(btn => {
-          btn.addEventListener("click", () => openSugReplyModal(btn.dataset.replySug));
-        });
-        container.querySelectorAll(".btn-del-sug").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            const targetId = btn.dataset.delSug;
-            if (USE_FIREBASE && fbDb) {
-              try {
-                await fbDb.collection("sugerencias").doc(targetId).delete();
-                showToast("Registro eliminado del Buzón");
-              } catch (err) {
-                showToast("No se pudo eliminar: " + (err.message || err.code || ""));
-              }
-              return;
-            }
-            showToast("Sin conexión a Firebase");
-          });
-        });
-      }
-    }
-
-    function openSugReplyModal(id) {
-      if (!currentUser || currentUser.role !== "ADMINISTRADOR") return;
-      const item = sugerencias.find(x => x.id === id);
-      if (!item) return;
-      el("sugReplyId").value = item.id;
-      el("sugReplyEstado").value = item.estado || "Pendiente";
-      el("sugReplyText").value = item.respuesta || "";
-      el("sugReplySummary").innerHTML = `
-        <div class="flex flex-wrap items-center gap-1.5 mb-1">
-          <span class="px-2 py-0.5 rounded border text-[9.5px] font-bold ${getSugTipoClass(item.tipo)}">${escapeHtml(item.tipo)}</span>
-          <span class="font-bold text-unac-dark">${escapeHtml(item.usuario)}</span>
-          <span class="text-slate-400">· ${formatDateTimePE(item.fecha)}</span>
-        </div>
-        <div class="font-bold text-unac-dark">${escapeHtml(item.asunto)}</div>
-        <div class="text-slate-600 whitespace-pre-line">${escapeHtml(item.mensaje)}</div>
-      `;
-      el("sugReplyModal").classList.remove("hidden");
-      el("sugReplyModal").classList.add("flex");
-      lucide.createIcons();
-    }
-
-    function closeSugReplyModal() {
-      el("sugReplyModal").classList.add("hidden");
-      el("sugReplyModal").classList.remove("flex");
-    }
-
-    el("btnCloseSugReplyModal").addEventListener("click", closeSugReplyModal);
-    el("btnCancelSugReplyModal").addEventListener("click", closeSugReplyModal);
-    ["filterSugTipo", "filterSugEstado"].forEach(id => {
-      if (el(id)) el(id).addEventListener("change", renderSugerencias);
-    });
-
-    el("sugerenciaForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const btn = el("btnSubmitSugerencia");
-      btn.disabled = true;
-      try {
-        const newItem = {
-          id: "sug-" + Date.now(),
-          uid: currentUser.uid || "",
-          fecha: new Date().toISOString(),
-          usuario: String(currentUser.username || "").trim().toUpperCase(),
-          rol: String(currentUser.role || "USUARIO").trim().toUpperCase(),
-          email: String(currentUser.email || "").trim().toLowerCase(),
-          tipo: el("sugTipo").value,
-          cui: String(el("sugCui").value || "").trim(),
-          asunto: el("sugAsunto").value.trim(),
-          mensaje: el("sugMensaje").value.trim(),
-          estado: "Pendiente",
-          respuesta: "",
-          respondidoPor: "",
-          respondidoAt: ""
-        };
-        if (USE_FIREBASE && fbDb) {
-          await fbDb.collection("sugerencias").doc(newItem.id).set(stripPrivateFields(newItem));
-          el("sugAsunto").value = "";
-          el("sugMensaje").value = "";
-          showToast("Tu envío se registró en el Buzón UEI");
-          return;
-        }
-        showToast("Sin conexión a Firebase");
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    el("sugReplyForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser || currentUser.role !== "ADMINISTRADOR") return;
-      const id = el("sugReplyId").value;
-      const btn = el("btnSaveSugReply");
-      btn.disabled = true;
-      try {
-        if (USE_FIREBASE && fbDb) {
-          await fbDb.collection("sugerencias").doc(id).update({
-            estado: el("sugReplyEstado").value,
-            respuesta: el("sugReplyText").value.trim(),
-            respondidoPor: String(currentUser.username || "UEI").trim().toUpperCase(),
-            respondidoAt: new Date().toISOString()
-          });
-          closeSugReplyModal();
-          showToast("Respuesta guardada correctamente");
-          return;
-        }
-        showToast("Sin conexión a Firebase");
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
     // Cerrar modales con tecla Escape para mayor fluidez
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -6878,8 +6791,6 @@
         closeComprasModal();
         closeInvModal();
         closeUserModal();
-        closeProfileModal();
-        closeSugReplyModal();
         closeCloseHitoModal();
       }
     });
@@ -8511,9 +8422,313 @@
       });
     }
 
+    // =========================================================================
+    // MÓDULO INDICADORES KPI (5 INDICADORES APROBADOS DE GESTIÓN PMO)
+    // =========================================================================
+    function computeKpiMetrics(scopeCui = "ALL") {
+      const list = scopeCui && scopeCui !== "ALL"
+        ? hitos.filter(h => String(h.cui || "").trim() === String(scopeCui).trim())
+        : hitos.slice();
+
+      const total = list.length;
+      const openList = list.filter(h => !isHitoClosed(h));
+      const closedList = list.filter(h => isHitoClosed(h));
+
+      // KPI 1: Hitos Críticos y Paralizados
+      const paralizados = list.filter(h => String(h.estado || "").trim() === "Paralizado / Resuelto").length;
+      const vencidosAbiertos = openList.filter(h => {
+        const d = calcDaysToDue(h.fechaLimite);
+        return d !== null && d < 0;
+      }).length;
+      const criticosTotal = list.filter(h => h._semaforo === "ROJO").length;
+      const criticosPctAbiertos = openList.length > 0 ? (criticosTotal / openList.length) * 100 : 0;
+
+      // KPI 2: Salud de Hitos / Semáforo
+      const verdes = list.filter(h => h._semaforo === "VERDE").length;
+      const ambares = list.filter(h => h._semaforo === "ÁMBAR").length;
+      const rojos = criticosTotal;
+      const verdePct = total > 0 ? (verdes / total) * 100 : 0;
+      const ambarPct = total > 0 ? (ambares / total) * 100 : 0;
+      const rojoPct = total > 0 ? (rojos / total) * 100 : 0;
+
+      // KPI 3: Trámites SGD en Plazo
+      const sgdList = list.filter(h => isTramiteHito(h));
+      const sgdTotal = sgdList.length;
+      const sgdEnPlazo = sgdList.filter(h => isHitoClosed(h) || h._semaforo !== "ROJO").length;
+      const sgdVencidos = sgdTotal - sgdEnPlazo;
+      const sgdEnPlazoPct = sgdTotal > 0 ? (sgdEnPlazo / sgdTotal) * 100 : 100;
+
+      // KPI 4: Ritmo de Cierre Mensual (últimos 6 meses)
+      const monthNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+      const now = new Date();
+      const months = [];
+      for (let i = 5; i >= 0; i--) {
+        const dt = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+        months.push({
+          key,
+          label: `${monthNames[dt.getMonth()]} ${String(dt.getFullYear()).slice(2)}`,
+          obras: 0,
+          tramites: 0,
+          total: 0
+        });
+      }
+      const monthMap = new Map(months.map(m => [m.key, m]));
+      closedList.forEach(h => {
+        const rawDt = String(h.cerradoAt || h.updatedAt || "").trim();
+        if (!rawDt) return;
+        const ym = rawDt.slice(0, 7);
+        const bucket = monthMap.get(ym);
+        if (!bucket) return;
+        if (isTramiteHito(h)) bucket.tramites++;
+        else bucket.obras++;
+        bucket.total++;
+      });
+      const cierreMesActual = months[months.length - 1].total;
+      const cierreMesAnterior = months[months.length - 2].total;
+      const tasaCierreGlobal = total > 0 ? (closedList.length / total) * 100 : 0;
+
+      // KPI 5: Desempeño por Especialista
+      const specMap = new Map();
+      list.forEach(h => {
+        const uname = String(h.assignedUser || "").trim().toUpperCase() || "(Sin asignar)";
+        if (!specMap.has(uname)) {
+          specMap.set(uname, {
+            especialista: uname,
+            asignados: 0,
+            abiertos: 0,
+            criticos: 0,
+            porVencer: 0,
+            enPlazoAmbar: 0,
+            cerrados: 0,
+            cerradosATiempo: 0
+          });
+        }
+        const st = specMap.get(uname);
+        st.asignados++;
+        if (isHitoClosed(h)) {
+          st.cerrados++;
+          const lim = String(h.fechaLimite || "").trim();
+          const cDate = String(h.cerradoAt || "").slice(0, 10);
+          if (!lim || !cDate || cDate <= lim) st.cerradosATiempo++;
+        } else {
+          st.abiertos++;
+          const d = calcDaysToDue(h.fechaLimite);
+          if (h._semaforo === "ROJO") {
+            st.criticos++;
+          } else {
+            st.enPlazoAmbar++;
+            if (d !== null && d >= 0 && d <= 3) st.porVencer++;
+          }
+        }
+      });
+
+      const specialists = Array.from(specMap.values())
+        .map(st => ({
+          ...st,
+          pctCierre: st.asignados > 0 ? (st.cerrados / st.asignados) * 100 : 0,
+          pctATiempo: st.cerrados > 0 ? (st.cerradosATiempo / st.cerrados) * 100 : 0
+        }))
+        .sort((a, b) => {
+          if (a.especialista === "(Sin asignar)") return 1;
+          if (b.especialista === "(Sin asignar)") return -1;
+          return b.asignados - a.asignados || a.especialista.localeCompare(b.especialista);
+        });
+
+      return {
+        scopeCui,
+        total,
+        openCount: openList.length,
+        closedCount: closedList.length,
+        criticosTotal,
+        vencidosAbiertos,
+        paralizados,
+        criticosPctAbiertos,
+        verdes, ambares, rojos, verdePct, ambarPct, rojoPct,
+        sgdTotal, sgdEnPlazo, sgdVencidos, sgdEnPlazoPct,
+        months, cierreMesActual, cierreMesAnterior, tasaCierreGlobal,
+        specialists
+      };
+    }
+
+    function renderKpis() {
+      const sel = el("kpiScopeCui");
+      if (!sel) return;
+      const prevVal = sel.value || "ALL";
+      let opts = `<option value="ALL">Toda la Cartera UEI</option>`;
+      inversiones.forEach(inv => {
+        opts += `<option value="${escapeHtml(inv.cui)}">CUI ${escapeHtml(inv.cui)} — ${escapeHtml(inv.nombre)}</option>`;
+      });
+      if (hitos.some(h => isGeneralTramiteCui(h.cui))) {
+        opts += `<option value="${GENERAL_TRAMITE_CUI}">Gestión General UEI (Sin CUI)</option>`;
+      }
+      sel.innerHTML = opts;
+      const valid = Array.from(sel.options).map(o => o.value);
+      sel.value = valid.includes(prevVal) ? prevVal : "ALL";
+
+      const k = computeKpiMetrics(sel.value);
+
+      // KPI 1
+      el("kpiExecCriticos").textContent = k.criticosTotal;
+      el("kpiExecCriticosSub").textContent = `${k.vencidosAbiertos} vencidos · ${k.paralizados} paralizados · ${k.criticosPctAbiertos.toFixed(1)}% de abiertos`;
+
+      // KPI 2
+      el("kpiExecSalud").textContent = `${k.verdePct.toFixed(1)}%`;
+      el("kpiSaludBarVerde").style.width = `${k.verdePct}%`;
+      el("kpiSaludBarAmbar").style.width = `${k.ambarPct}%`;
+      el("kpiSaludBarRojo").style.width = `${k.rojoPct}%`;
+      el("kpiExecSaludSub").textContent = `V: ${k.verdePct.toFixed(0)}% (${k.verdes}) · A: ${k.ambarPct.toFixed(0)}% (${k.ambares}) · R: ${k.rojoPct.toFixed(0)}% (${k.rojos})`;
+
+      // KPI 3
+      el("kpiExecSgdPlazo").textContent = k.sgdTotal > 0 ? `${k.sgdEnPlazoPct.toFixed(1)}%` : "—";
+      el("kpiExecSgdPlazoSub").textContent = k.sgdTotal > 0
+        ? `${k.sgdEnPlazo} en plazo / ${k.sgdTotal} trámites · ${k.sgdVencidos} vencidos`
+        : "Sin trámites SGD en este alcance";
+
+      // KPI 4
+      el("kpiExecCierreMes").textContent = k.cierreMesActual;
+      el("kpiExecCierreMesSub").textContent = `Mes anterior: ${k.cierreMesAnterior} · Tasa cierre global: ${k.tasaCierreGlobal.toFixed(1)}%`;
+
+      // KPI 5: Tabla de Especialistas
+      const opBody = el("kpiOperadoresBody");
+      if (!k.specialists.length) {
+        opBody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">Aún no hay hitos registrados en este alcance.</td></tr>`;
+      } else {
+        opBody.innerHTML = k.specialists.map(sp => {
+          const badge = sp.criticos > 0
+            ? `<span class="px-2 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-[9.5px] font-bold">ATENCIÓN (${sp.criticos})</span>`
+            : sp.porVencer > 0
+              ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[9.5px] font-bold">ALERTA (${sp.porVencer})</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9.5px] font-bold">AL DÍA</span>`;
+          return `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-2.5 px-3 font-bold text-unac-dark">${escapeHtml(sp.especialista)}</td>
+              <td class="py-2.5 px-2.5 text-center font-bold">${sp.asignados}</td>
+              <td class="py-2.5 px-2.5 text-center">${sp.abiertos}</td>
+              <td class="py-2.5 px-2.5 text-center font-bold ${sp.criticos > 0 ? "text-red-600" : "text-slate-400"}">${sp.criticos}</td>
+              <td class="py-2.5 px-2.5 text-center font-bold ${sp.porVencer > 0 ? "text-amber-600" : "text-slate-400"}">${sp.porVencer}</td>
+              <td class="py-2.5 px-2.5 text-center font-bold text-emerald-700">${sp.cerrados}</td>
+              <td class="py-2.5 px-2.5 text-right tabular-nums font-bold">${sp.pctCierre.toFixed(1)}%</td>
+              <td class="py-2.5 px-2.5 text-center">${sp.cerradosATiempo} (${sp.cerrados > 0 ? sp.pctATiempo.toFixed(0) : 0}%)</td>
+              <td class="py-2.5 px-2.5">${badge}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Gráficos Chart.js (compatibles con Modo Oscuro)
+      const dark = isDarkMode();
+      const textCol = dark ? "#CBD5E1" : "#475569";
+      const gridCol = dark ? "rgba(148,163,184,0.16)" : "rgba(15,41,74,0.08)";
+
+      const mCanvas = el("kpiMonthlyCloseChart");
+      if (mCanvas && typeof Chart !== "undefined") {
+        if (kpiMonthlyCloseChart) kpiMonthlyCloseChart.destroy();
+        kpiMonthlyCloseChart = new Chart(mCanvas.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: k.months.map(m => m.label),
+            datasets: [
+              { label: "Hitos Obra cerrados", data: k.months.map(m => m.obras), backgroundColor: "#0F294A", borderRadius: 4 },
+              { label: "Trámites SGD cerrados", data: k.months.map(m => m.tramites), backgroundColor: "#C89D2A", borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textCol, font: { size: 11 } } } },
+            scales: {
+              x: { stacked: true, ticks: { color: textCol, font: { size: 10 } }, grid: { display: false } },
+              y: { stacked: true, beginAtZero: true, ticks: { color: textCol, stepSize: 1, font: { size: 10 } }, grid: { color: gridCol } }
+            }
+          }
+        });
+      }
+
+      const oCanvas = el("kpiOperatorChart");
+      if (oCanvas && typeof Chart !== "undefined") {
+        if (kpiOperatorChart) kpiOperatorChart.destroy();
+        const topSpecs = k.specialists.slice(0, 8);
+        kpiOperatorChart = new Chart(oCanvas.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: topSpecs.length ? topSpecs.map(s => s.especialista) : ["Sin datos"],
+            datasets: [
+              { label: "Cerrados", data: topSpecs.length ? topSpecs.map(s => s.cerrados) : [0], backgroundColor: "#10B981", borderRadius: 4 },
+              { label: "En plazo / Alerta", data: topSpecs.length ? topSpecs.map(s => s.enPlazoAmbar) : [0], backgroundColor: "#D97706", borderRadius: 4 },
+              { label: "Críticos", data: topSpecs.length ? topSpecs.map(s => s.criticos) : [0], backgroundColor: "#DC2626", borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textCol, font: { size: 11 } } } },
+            scales: {
+              x: { stacked: true, ticks: { color: textCol, font: { size: 10 } }, grid: { display: false } },
+              y: { stacked: true, beginAtZero: true, ticks: { color: textCol, stepSize: 1, font: { size: 10 } }, grid: { color: gridCol } }
+            }
+          }
+        });
+      }
+    }
+
+    function exportKpisToExcel() {
+      if (typeof XLSX === "undefined") {
+        return showToast("La librería Excel (SheetJS) no está disponible sin conexión");
+      }
+      const scope = el("kpiScopeCui") ? el("kpiScopeCui").value : "ALL";
+      const k = computeKpiMetrics(scope);
+      const wb = XLSX.utils.book_new();
+
+      const s1 = [
+        ["INDICADORES KPI — TABLERO PMO UEI UNAC"],
+        ["Alcance", scope === "ALL" ? "Toda la Cartera UEI" : scope],
+        ["Fecha reporte", new Date().toLocaleDateString("es-PE")],
+        [],
+        ["Indicador KPI", "Valor", "Detalle"],
+        ["1. Hitos Críticos y Paralizados", k.criticosTotal, `${k.vencidosAbiertos} vencidos, ${k.paralizados} paralizados (${k.criticosPctAbiertos.toFixed(1)}% de abiertos)`],
+        ["2. Salud de Semáforo (% Verde)", `${k.verdePct.toFixed(1)}%`, `Verdes: ${k.verdes}, Ámbar: ${k.ambares}, Rojos: ${k.rojos}`],
+        ["3. Trámites SGD en Plazo", k.sgdTotal > 0 ? `${k.sgdEnPlazoPct.toFixed(1)}%` : "—", `${k.sgdEnPlazo} en plazo de ${k.sgdTotal} trámites (${k.sgdVencidos} vencidos)`],
+        ["4. Ritmo de Cierre Mensual (Mes Actual)", k.cierreMesActual, `Mes anterior: ${k.cierreMesAnterior}, Tasa cierre global: ${k.tasaCierreGlobal.toFixed(1)}%`]
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s1), "Resumen_KPI");
+
+      const s2 = [
+        ["Mes", "Hitos Obra Cerrados", "Trámites SGD Cerrados", "Total Cerrados"],
+        ...k.months.map(m => [m.label, m.obras, m.tramites, m.total])
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s2), "Ritmo_Cierre_Mensual");
+
+      const s3 = [
+        ["Especialista", "Asignados", "Abiertos", "Críticos (Rojo)", "Vencen <= 3d", "Cerrados", "% Cierre", "Cerrados a Tiempo", "% a Tiempo"],
+        ...k.specialists.map(sp => [sp.especialista, sp.asignados, sp.abiertos, sp.criticos, sp.porVencer, sp.cerrados, Number(sp.pctCierre.toFixed(1)), sp.cerradosATiempo, Number(sp.pctATiempo.toFixed(1))])
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s3), "Desempeno_Especialistas");
+
+      const fechaIso = new Date().toISOString().split("T")[0];
+      XLSX.writeFile(wb, `Indicadores_KPI_PMO_UNAC_${fechaIso}.xlsx`);
+      showToast("Excel de Indicadores KPI descargado");
+    }
+
+    if (el("kpiScopeCui")) el("kpiScopeCui").addEventListener("change", renderKpis);
+    if (el("btnExportKpiExcel")) el("btnExportKpiExcel").addEventListener("click", exportKpisToExcel);
+    if (el("kpiExecCriticosCard")) {
+      el("kpiExecCriticosCard").addEventListener("click", () => {
+        const sc = el("kpiScopeCui") ? el("kpiScopeCui").value : "ALL";
+        jumpToHitosWithFilter({ semaforo: "ROJO", cui: sc });
+      });
+    }
+    if (el("kpiExecSgdCard")) {
+      el("kpiExecSgdCard").addEventListener("click", () => {
+        const sc = el("kpiScopeCui") ? el("kpiScopeCui").value : "ALL";
+        jumpToHitosWithFilter({ tipoHito: "TRAMITE", cui: sc });
+      });
+    }
+
     // Restaurar sesión activa autenticada en Firebase al cargar o presionar F5
     (function initSessionAndData() {
       applyThemeUI();
+      renderSoftwareInfo();
 
       if (USE_FIREBASE && fbAuth && fbDb) {
         fbAuth.onAuthStateChanged(async (fbUser) => {
