@@ -391,7 +391,8 @@
       html.dark main .cartera-tipo-btn.bg-white,
       html.dark main .cartera-view-btn.bg-white,
       html.dark main .pend-filter-chip.bg-white,
-      html.dark main .tipo-hito-chip.bg-white {
+      html.dark main .tipo-hito-chip.bg-white,
+      html.dark main .co-subtab-btn.bg-white {
         background-color: #263A59 !important;
         color: #FFFFFF !important;
         border: 1px solid rgba(200, 157, 42, 0.45);
@@ -695,6 +696,14 @@
               <span>Cartera de Inversiones</span>
             </span>
             <span id="navBadgeCartera" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-blue-100">0</span>
+          </button>
+
+          <button id="navControlObraBtn" data-tab="control-obra" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i>
+              <span>Control de Obra</span>
+            </span>
+            <span id="navBadgeObras" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-blue-100">0</span>
           </button>
 
           <button id="navTableroBtn" data-tab="tablero" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
@@ -1580,6 +1589,848 @@
             </summary>
             <div id="pendClosedRecentList" class="divide-y divide-slate-100 border-t border-slate-100"></div>
           </details>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- PESTAÑA: CONTROL DE OBRA (EXCLUSIVO PARA INVERSIONES TIPO OBRA) -->
+        <!-- =============================================================== -->
+        <section id="tab-control-obra" class="hidden space-y-5">
+          <!-- Cabecera de selección de Obra y acciones -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-unac-dark text-[10px] font-extrabold uppercase tracking-wider">
+                    <i data-lucide="building-2" class="w-3.5 h-3.5 text-unac-mid"></i>
+                    Exclusivo para Obras
+                  </span>
+                  <span id="coPermissionBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Solo lectura</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <label for="coCuiSelect" class="text-xs font-bold text-slate-600 shrink-0">Obra seleccionada:</label>
+                  <select id="coCuiSelect" class="w-full sm:max-w-xl px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-unac-dark focus:border-unac-mid focus:outline-none"></select>
+                </div>
+                <p id="coHeaderMeta" class="text-[11px] text-slate-500">Seleccione una obra para consultar o actualizar su control técnico-financiero.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+                <button type="button" id="btnExportControlObraExcel" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                  <span>Exportar Excel Obra (5 hojas)</span>
+                </button>
+                <button type="button" id="btnBackToCartera" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-unac-dark text-xs font-bold transition flex items-center gap-1.5">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Volver a Cartera</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Barra de 5 Sub-Pestañas -->
+            <div id="coSubTabBar" class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-2xl no-print">
+              <button type="button" data-co-tab="resumen" class="co-subtab-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-unac-dark shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                <span>1. Resumen Ejecutivo</span>
+              </button>
+              <button type="button" data-co-tab="principal" class="co-subtab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-unac-dark transition flex items-center gap-1.5">
+                <i data-lucide="hard-hat" class="w-3.5 h-3.5"></i>
+                <span>2. Obra Principal</span>
+              </button>
+              <button type="button" data-co-tab="adicional" class="co-subtab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-unac-dark transition flex items-center gap-1.5">
+                <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+                <span>3. Adicionales</span>
+                <span id="coBadgeAdicionales" class="hidden px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold bg-unac-mid text-white">0</span>
+              </button>
+              <button type="button" data-co-tab="supervision" class="co-subtab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-unac-dark transition flex items-center gap-1.5">
+                <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+                <span>4. Supervisión</span>
+              </button>
+              <button type="button" data-co-tab="garantias" class="co-subtab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-unac-dark transition flex items-center gap-1.5">
+                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                <span>5. Adelantos, Garantías y Penalidades</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Estado vacío si no existen obras registradas -->
+          <div id="coEmptyObrasBox" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-10 text-center space-y-2">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-unac-mid flex items-center justify-center">
+              <i data-lucide="building-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-sm font-extrabold text-unac-dark">No hay inversiones de tipo OBRA registradas</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">El módulo de Control de Obra está habilitado únicamente para inversiones de tipo <strong>OBRA</strong>. Registre o clasifique una inversión como OBRA en la Cartera de Inversiones.</p>
+          </div>
+
+          <!-- Contenedor principal del Control de Obra -->
+          <div id="coContentWrap" class="space-y-5">
+
+            <!-- SUB-PESTAÑA 1: RESUMEN EJECUTIVO -->
+            <div id="co-pane-resumen" class="co-pane space-y-5">
+              <!-- 4 KPI Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-unac-mid p-4 space-y-1">
+                  <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Monto Vigente Obra (Inc. Adic. Neto)</div>
+                  <div id="coKpiMontoVigente" class="text-xl font-extrabold text-unac-dark">S/ 0.00</div>
+                  <div id="coKpiMontoVigenteSub" class="text-[11px] font-semibold text-emerald-700">Ejecutado Global: 0.00%</div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-amber-500 p-4 space-y-1">
+                  <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Saldo Adelantos por Amortizar</div>
+                  <div id="coKpiSaldoAdelantos" class="text-xl font-extrabold text-amber-700">S/ 0.00</div>
+                  <div id="coKpiSaldoAdelantosSub" class="text-[11px] font-semibold text-slate-500">AD: S/ 0.00 · AM: S/ 0.00</div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-red-500 p-4 space-y-1">
+                  <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Penalidades Contratista vs. Tope 10%</div>
+                  <div id="coKpiPenalidades" class="text-xl font-extrabold text-red-700">S/ 0.00</div>
+                  <div id="coKpiPenalidadesSub" class="text-[11px] font-semibold text-slate-500">Uso tope: 0.0% · Saldo: S/ 0.00</div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-indigo-500 p-4 space-y-1">
+                  <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Monto Vigente Supervisión</div>
+                  <div id="coKpiSupervision" class="text-xl font-extrabold text-indigo-800">S/ 0.00</div>
+                  <div id="coKpiSupervisionSub" class="text-[11px] font-semibold text-slate-500">Val.: S/ 0.00 · Pend.: S/ 0.00</div>
+                </div>
+              </div>
+
+              <!-- 2 Gráficos Chart.js -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                      <h3 class="text-sm font-extrabold text-unac-dark">Curva S — Contrato Principal</h3>
+                      <p class="text-[11px] text-slate-500">Programado Acumulado vs. Ejecutado Acumulado (S/)</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-unac-mid text-[10px] font-bold">Línea</span>
+                  </div>
+                  <div class="relative h-64">
+                    <canvas id="coCurvaSChart"></canvas>
+                  </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                      <h3 class="text-sm font-extrabold text-unac-dark">Comparativo Financiero (S/)</h3>
+                      <p class="text-[11px] text-slate-500">Monto Vigente vs. Ejecutado Acumulado por Componente</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-bold">Barras</span>
+                  </div>
+                  <div class="relative h-64">
+                    <canvas id="coFinBarChart"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tabla 1: Resumen Financiero Consolidado -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-unac-dark">Tabla 1 — Resumen Financiero Consolidado</h3>
+                    <p class="text-[11px] text-slate-500">Cálculo automático desde Obra Principal, Adicionales y Supervisión (sin doble digitación).</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">Autocalculado</span>
+                </div>
+                <div class="overflow-x-auto table-scroll">
+                  <table class="w-full min-w-[960px] text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="bg-unac-dark text-white text-[10px] uppercase tracking-wider">
+                        <th class="py-2.5 px-3 font-semibold">Componente</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right">Monto Original</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right">Modific. Netas</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right">Monto Vigente</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right">Ejecutado Acum.</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right">Saldo Contractual</th>
+                        <th class="py-2.5 px-2 font-semibold text-right">% Avance</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right">Retención FC 10%</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right">Penalidades</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right">Tope Penal. 10%</th>
+                        <th class="py-2.5 px-2.5 font-semibold">Situación Actual</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coResumenFinBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Tabla 2: Hitos Contractuales, Modificaciones de Plazo y Actos Resolutivos -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
+                  <h3 class="text-sm font-extrabold text-unac-dark">Tabla 2 — Hitos Contractuales, Modificaciones de Plazo y Actos Resolutivos</h3>
+                  <p class="text-[11px] text-slate-500">Suspensión de plazo, adicional/deductivo, ampliación de plazo, periodo de mora y resoluciones aprobatorias.</p>
+                </div>
+
+                <form id="coHitoContractForm" class="p-4 bg-slate-50/60 border-b border-slate-200 space-y-3 text-xs no-print">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Evento / Hito Contractual *</label>
+                      <input id="coHcEvento" type="text" required placeholder="Ej: Ampliación de Plazo N.° 01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Documento de Aprobación</label>
+                      <input id="coHcDoc" type="text" placeholder="Ej: R.D. N.° 045-2026-DIGA" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Fecha Doc.</label>
+                      <input id="coHcFecha" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Impacto en Plazo</label>
+                      <input id="coHcPlazo" type="text" placeholder="Ej: +15 d.c. / Susp. 20 d.c." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Periodo / Vigencia</label>
+                      <input id="coHcPeriodo" type="text" placeholder="Ej: 01/03/2026 al 15/03/2026" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Impacto Económico (S/ o texto)</label>
+                      <input id="coHcEconomico" type="text" placeholder="Ej: S/ 45,200.00 o Sin costo" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Alcance / Detalle</label>
+                      <div class="flex gap-2">
+                        <input id="coHcDetalle" type="text" placeholder="Resumen técnico o legal del acto resolutivo..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                        <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-unac-dark hover:bg-unac-mid text-white font-bold shrink-0 transition">Agregar</button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+
+                <div class="overflow-x-auto table-scroll">
+                  <table class="w-full min-w-[820px] text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="bg-slate-100 text-unac-dark text-[10px] uppercase tracking-wider border-b border-slate-200">
+                        <th class="py-2.5 px-3 font-bold">Evento / Hito</th>
+                        <th class="py-2.5 px-2.5 font-bold">Documento Aprobación</th>
+                        <th class="py-2.5 px-2.5 font-bold">Fecha Doc.</th>
+                        <th class="py-2.5 px-2.5 font-bold">Impacto Plazo</th>
+                        <th class="py-2.5 px-2.5 font-bold">Periodo / Vigencia</th>
+                        <th class="py-2.5 px-2.5 font-bold">Impacto Económico</th>
+                        <th class="py-2.5 px-2.5 font-bold">Alcance / Detalle</th>
+                        <th class="py-2.5 px-2 font-bold text-center no-print">Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coHitosContractBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-PESTAÑA 2: OBRA PRINCIPAL -->
+            <div id="co-pane-principal" class="co-pane hidden space-y-5">
+              <!-- Parámetros Contractuales -->
+              <form id="coPrincipalParamsForm" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-unac-dark">Parámetros Contractuales — Obra Principal</h3>
+                    <p class="text-[11px] text-slate-500">Montos en Soles (inc. IGV). Los campos calculados se actualizan en vivo.</p>
+                  </div>
+                  <button type="submit" id="btnSaveCoPrincipalParams" class="px-4 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold transition no-print">Guardar Parámetros</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Contratista / Consorcio</label>
+                    <input id="coOpContratista" type="text" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="Razón social del ejecutor" />
+                  </div>
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">N.° Contrato</label>
+                    <input id="coOpContrato" type="text" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="Ej: Contrato N.° 012-2025-UNAC" />
+                  </div>
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Corte / Mes</label>
+                    <input id="coOpCorte" type="text" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="Ej: Diciembre 2026" />
+                  </div>
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Monto Contractual Original (Inc. IGV)</label>
+                    <input id="coOpMontoOrig" type="number" step="0.01" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0.00" />
+                  </div>
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Deductivo Vinculante N.° 01 (S/)</label>
+                    <input id="coOpDeductivo" type="number" step="0.01" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0.00" />
+                  </div>
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Adelanto Directo Otorgado (10%)</label>
+                    <input id="coOpAdelantoDirecto" type="number" step="0.01" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0.00" />
+                  </div>
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Adelanto de Materiales Otorgado (20%)</label>
+                    <input id="coOpAdelantoMat" type="number" step="0.01" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0.00" />
+                  </div>
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Plazo Original (d.c.)</label>
+                    <input id="coOpPlazoOrig" type="number" step="1" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0" />
+                  </div>
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Plazo Vigente (d.c.)</label>
+                    <input id="coOpPlazoVig" type="number" step="1" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0" />
+                  </div>
+                </div>
+
+                <!-- Badges autocalculados -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
+                  <div class="rounded-xl bg-blue-50 border border-blue-200 p-2.5">
+                    <div class="text-[10px] font-semibold text-slate-600">Saldo Ejecutable (Orig. − Ded.)</div>
+                    <div id="coOpCalcSaldoEjec" class="text-sm font-extrabold text-unac-dark">S/ 0.00</div>
+                  </div>
+                  <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5">
+                    <div class="text-[10px] font-semibold text-slate-600">Total Adelantos (AD + AM)</div>
+                    <div id="coOpCalcTotalAdel" class="text-sm font-extrabold text-amber-800">S/ 0.00</div>
+                  </div>
+                  <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5">
+                    <div class="text-[10px] font-semibold text-slate-600">Garantía FC Req. (10% Orig.)</div>
+                    <div id="coOpCalcGarantiaReq" class="text-sm font-extrabold text-indigo-800">S/ 0.00</div>
+                  </div>
+                  <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
+                    <div class="text-[10px] font-semibold text-slate-600">Estado Contrato Principal</div>
+                    <div id="coOpCalcEstado" class="text-sm font-extrabold text-emerald-700">EN EJECUCIÓN</div>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Cuadro de Valorizaciones Mensuales — Contrato Principal -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
+                  <h3 class="text-sm font-extrabold text-unac-dark">Cuadro de Valorizaciones Mensuales — Contrato Principal</h3>
+                  <p class="text-[11px] text-slate-500">Se autocalculan acumulados, % de avance, monto facturable (Ejec. − AD − AM), detracción 4% ref. y saldo neto.</p>
+                </div>
+
+                <form id="coPrincipalValForm" class="p-4 bg-slate-50/60 border-b border-slate-200 space-y-2.5 text-xs no-print">
+                  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Val. N.° *</label>
+                      <input id="coOpValNum" type="number" step="1" min="1" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="1" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Mes de Ejecución *</label>
+                      <input id="coOpValMes" type="text" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Ej: Ene-2026" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Programado Mes (S/)</label>
+                      <input id="coOpValProg" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Ejecutado Mes (S/)</label>
+                      <input id="coOpValEjec" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Amort. AD (S/)</label>
+                      <input id="coOpValAmortAd" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Amort. AM (S/)</label>
+                      <input id="coOpValAmortAm" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Retención FC (S/)</label>
+                      <input id="coOpValRetFc" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Penalidades (S/)</label>
+                      <input id="coOpValPenal" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Tipo Penalidad</label>
+                      <select id="coOpValTipoPenal" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+                        <option value="Ninguna">Ninguna</option>
+                        <option value="Mora">Mora</option>
+                        <option value="Otra">Otra</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Observaciones</label>
+                      <div class="flex gap-1.5">
+                        <input id="coOpValObs" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Detalle..." />
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-unac-dark hover:bg-unac-mid text-white font-bold shrink-0">Añadir</button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+
+                <div class="overflow-x-auto table-scroll">
+                  <table class="w-full min-w-[1250px] text-left border-collapse text-[10.5px]">
+                    <thead>
+                      <tr class="bg-unac-dark text-white text-[9.5px] uppercase tracking-wider">
+                        <th class="py-2 px-2 text-center">Val.</th>
+                        <th class="py-2 px-2">Mes</th>
+                        <th class="py-2 px-2 text-right">Prog. Mes</th>
+                        <th class="py-2 px-2 text-right">Prog. Acum.</th>
+                        <th class="py-2 px-2 text-right">Ejec. Mes</th>
+                        <th class="py-2 px-2 text-right">Ejec. Acum.</th>
+                        <th class="py-2 px-2 text-right">% Neto</th>
+                        <th class="py-2 px-2 text-right">% Orig.</th>
+                        <th class="py-2 px-2 text-right">Amort. AD</th>
+                        <th class="py-2 px-2 text-right">Amort. AM</th>
+                        <th class="py-2 px-2 text-right">Facturable</th>
+                        <th class="py-2 px-2 text-right">Detrac. 4%</th>
+                        <th class="py-2 px-2 text-right">Ret. FC</th>
+                        <th class="py-2 px-2 text-right">Penalidad</th>
+                        <th class="py-2 px-2 text-right">Saldo Neto</th>
+                        <th class="py-2 px-2">Obs.</th>
+                        <th class="py-2 px-2 text-center no-print">Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coPrincipalValsBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-PESTAÑA 3: ADICIONALES (MÚLTIPLES ADICIONALES POR OBRA) -->
+            <div id="co-pane-adicional" class="co-pane hidden space-y-5">
+              <!-- Bloque A: Resumen Consolidado y Listado de Adicionales -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 class="text-sm font-extrabold text-unac-dark">Adicionales de Obra</h3>
+                      <p class="text-[11px] text-slate-500">Registre uno o varios adicionales (N.° 01, N.° 02, N.° 03, etc.) con sus resoluciones, deductivos vinculantes y valorizaciones independientes.</p>
+                    </div>
+                    <button type="button" id="btnNewCoAdicional" class="px-3.5 py-2 rounded-xl bg-unac-gold hover:bg-amber-500 text-unac-dark text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 no-print">
+                      <i data-lucide="plus" class="w-4 h-4"></i>
+                      <span>Nuevo Adicional</span>
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+                    <div class="rounded-xl bg-blue-50 border border-blue-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Total Bruto</div>
+                      <div id="coAdsTotBruto" class="text-sm font-extrabold text-unac-dark">S/ 0.00</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Total Deductivos Vinc.</div>
+                      <div id="coAdsTotDeductivo" class="text-sm font-extrabold text-slate-700">S/ 0.00</div>
+                    </div>
+                    <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Total Adicionales Neto</div>
+                      <div id="coAdsTotNeto" class="text-sm font-extrabold text-indigo-800">S/ 0.00</div>
+                    </div>
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Incidencia Acum. (CGR 15%)</div>
+                      <div id="coAdsTotIncidencia" class="text-sm font-extrabold text-amber-800">0.00%</div>
+                    </div>
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Total Ejecutado Acum.</div>
+                      <div id="coAdsTotEjecutado" class="text-sm font-extrabold text-emerald-700">S/ 0.00</div>
+                    </div>
+                  </div>
+
+                  <div id="coAdicionalesGlobalAlertBox" class="hidden rounded-xl border p-3 text-xs font-semibold"></div>
+                </div>
+
+                <div class="overflow-x-auto table-scroll">
+                  <table class="w-full min-w-[960px] text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="bg-unac-dark text-white text-[10px] uppercase tracking-wider">
+                        <th class="py-2 px-2.5 text-center">N.°</th>
+                        <th class="py-2 px-2.5">Nombre / Concepto</th>
+                        <th class="py-2 px-2.5">Resolución / Fecha</th>
+                        <th class="py-2 px-2.5 text-right">Bruto (S/)</th>
+                        <th class="py-2 px-2.5 text-right">Deductivo (S/)</th>
+                        <th class="py-2 px-2.5 text-right">Neto (S/)</th>
+                        <th class="py-2 px-2.5 text-right">Incid. %</th>
+                        <th class="py-2 px-2.5 text-right">Ejecutado (S/)</th>
+                        <th class="py-2 px-2.5 text-right">% Avance</th>
+                        <th class="py-2 px-2.5">Estado</th>
+                        <th class="py-2 px-2.5 text-center no-print">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coAdicionalesListBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+
+                <div id="coAdicionalesEmptyBox" class="hidden p-8 text-center text-xs text-slate-500">
+                  Esta obra aún no tiene adicionales registrados. Haga clic en <strong>Nuevo Adicional</strong> para agregar el primero.
+                </div>
+              </div>
+
+              <!-- Bloque B: Detalle y Valorizaciones del Adicional Seleccionado -->
+              <div id="coAdicionalDetailWrap" class="hidden space-y-5">
+                <form id="coAdicionalParamsForm" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                      <h3 id="coAdDetailTitle" class="text-sm font-extrabold text-unac-dark">Parámetros — Adicional</h3>
+                      <p class="text-[11px] text-slate-500">Edite la resolución, el presupuesto adicional bruto y el deductivo vinculante correspondiente a este adicional.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                      <button type="submit" id="btnSaveCoAdicionalParams" class="px-4 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold transition">Guardar Cambios</button>
+                      <button type="button" id="btnDeleteCoAdicional" class="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold transition">Eliminar Adicional</button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">N.° Adicional *</label>
+                      <input id="coAdNumero" type="number" step="1" min="1" required class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="1" />
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-1">
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Nombre / Concepto *</label>
+                      <input id="coAdNombre" type="text" required class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="Ej: Adicional N.° 01" />
+                    </div>
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Resolución / Fecha</label>
+                      <input id="coAdResolucion" type="text" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="Ej: R.R. N.° 123-2026-R" />
+                    </div>
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Presupuesto Adicional Bruto (S/)</label>
+                      <input id="coAdBruto" type="number" step="0.01" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0.00" />
+                    </div>
+                    <div>
+                      <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Deductivo Vinculante (S/)</label>
+                      <input id="coAdDeductivo" type="number" step="0.01" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0.00" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100">
+                    <div class="rounded-xl bg-blue-50 border border-blue-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Adicional Neto</div>
+                      <div id="coAdCalcNeto" class="text-sm font-extrabold text-unac-dark">S/ 0.00</div>
+                    </div>
+                    <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Incidencia (Tope CGR 15%)</div>
+                      <div id="coAdCalcIncidencia" class="text-sm font-extrabold text-indigo-800">0.00%</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Garantía FC (10% Neto)</div>
+                      <div id="coAdCalcGarantiaReq" class="text-sm font-extrabold text-unac-dark">S/ 0.00</div>
+                    </div>
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Dif. Bruto vs. Ejecutado</div>
+                      <div id="coAdCalcDiferencia" class="text-sm font-extrabold text-amber-800">S/ 0.00</div>
+                    </div>
+                    <div class="rounded-xl bg-red-50 border border-red-200 p-2.5">
+                      <div class="text-[10px] font-semibold text-slate-600">Saldo Retención FC</div>
+                      <div id="coAdCalcSaldoRet" class="text-sm font-extrabold text-red-700">S/ 0.00</div>
+                    </div>
+                  </div>
+
+                  <div id="coAdicionalAlertBox" class="hidden rounded-xl border p-3 text-xs font-semibold"></div>
+                </form>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                  <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
+                    <h3 id="coAdValsTitle" class="text-sm font-extrabold text-unac-dark">Valorizaciones Mensuales — Adicional</h3>
+                    <p class="text-[11px] text-slate-500">Control independiente de valorizaciones del adicional seleccionado.</p>
+                  </div>
+
+                  <form id="coAdicionalValForm" class="p-4 bg-slate-50/60 border-b border-slate-200 text-xs no-print">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Val. Adicional *</label>
+                        <input id="coAdValNum" type="number" step="1" min="1" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="1" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Mes *</label>
+                        <input id="coAdValMes" type="text" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Ej: Mar-2026" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Programado Mes</label>
+                        <input id="coAdValProg" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Ejecutado Mes</label>
+                        <input id="coAdValEjec" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Retención FC</label>
+                        <input id="coAdValRetFc" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Observación</label>
+                        <div class="flex gap-1.5">
+                          <input id="coAdValObs" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Detalle..." />
+                          <button type="submit" class="px-3 py-1.5 rounded-lg bg-unac-dark hover:bg-unac-mid text-white font-bold shrink-0">Añadir</button>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+
+                  <div class="overflow-x-auto table-scroll">
+                    <table class="w-full min-w-[920px] text-left border-collapse text-[11px]">
+                      <thead>
+                        <tr class="bg-unac-dark text-white text-[10px] uppercase tracking-wider">
+                          <th class="py-2 px-2.5 text-center">Val.</th>
+                          <th class="py-2 px-2.5">Mes</th>
+                          <th class="py-2 px-2.5 text-right">Prog. Mes</th>
+                          <th class="py-2 px-2.5 text-right">Prog. Acum.</th>
+                          <th class="py-2 px-2.5 text-right">Ejec. Mes</th>
+                          <th class="py-2 px-2.5 text-right">Ejec. Acum.</th>
+                          <th class="py-2 px-2.5 text-right">% s/ Bruto</th>
+                          <th class="py-2 px-2.5 text-right">Detrac. 4%</th>
+                          <th class="py-2 px-2.5 text-right">Ret. FC</th>
+                          <th class="py-2 px-2.5 text-right">Saldo Neto</th>
+                          <th class="py-2 px-2.5">Observación</th>
+                          <th class="py-2 px-2 text-center no-print">Acción</th>
+                        </tr>
+                      </thead>
+                      <tbody id="coAdicionalValsBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-PESTAÑA 4: SUPERVISIÓN -->
+            <div id="co-pane-supervision" class="co-pane hidden space-y-5">
+              <form id="coSupParamsForm" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-unac-dark">Estructura Económica del Contrato de Supervisión</h3>
+                    <p class="text-[11px] text-slate-500">Defina el consultor y los montos de Ejecución, Liquidación y Mayores Prestaciones.</p>
+                  </div>
+                  <button type="submit" id="btnSaveCoSupParams" class="px-4 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold transition no-print">Guardar Estructura</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Consultor / Supervisor</label>
+                    <input id="coSupConsultor" type="text" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="Nombre o consorcio supervisor" />
+                  </div>
+                  <div>
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">N.° Contrato Supervisión</label>
+                    <input id="coSupContrato" type="text" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="Ej: Contrato N.° 015-2025-UNAC" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                  <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                    <div class="text-[11px] font-extrabold text-unac-dark">Etapa Ejecución</div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[10px] text-slate-500">Plazo (d.c.)</label>
+                        <input id="coSupEjecPlazo" type="number" step="1" min="0" class="co-edit-field w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] text-slate-500">Tarifa Diaria</label>
+                        <input id="coSupEjecTarifa" type="number" step="0.01" min="0" class="co-edit-field w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] text-slate-500">Monto Ejecución (S/)</label>
+                      <input id="coSupEjecMonto" type="number" step="0.01" min="0" class="co-edit-field w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                    <div class="text-[11px] font-extrabold text-unac-dark">Etapa Liquidación (Suma Alzada)</div>
+                    <div>
+                      <label class="block text-[10px] text-slate-500">Plazo (d.c.)</label>
+                      <input id="coSupLiqPlazo" type="number" step="1" min="0" class="co-edit-field w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] text-slate-500">Monto Liquidación (S/)</label>
+                      <input id="coSupLiqMonto" type="number" step="0.01" min="0" class="co-edit-field w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                    <div class="text-[11px] font-extrabold text-unac-dark">Mayores Prestaciones (Adic.)</div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[10px] text-slate-500">Plazo (d.c.)</label>
+                        <input id="coSupMayPlazo" type="number" step="1" min="0" class="co-edit-field w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] text-slate-500">Tarifa Diaria</label>
+                        <input id="coSupMayTarifa" type="number" step="0.01" min="0" class="co-edit-field w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] text-slate-500">Monto Mayores Prest. (S/)</label>
+                      <input id="coSupMayMonto" type="number" step="0.01" min="0" class="co-edit-field w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tabla Resumen Autocalculada Supervisión -->
+                <div class="overflow-x-auto table-scroll border border-slate-200 rounded-xl">
+                  <table class="w-full min-w-[760px] text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="bg-slate-100 text-unac-dark text-[10px] uppercase tracking-wider border-b border-slate-200">
+                        <th class="py-2 px-3 font-bold">Etapa / Rubro</th>
+                        <th class="py-2 px-2.5 font-bold text-right">Monto Contract.</th>
+                        <th class="py-2 px-2.5 font-bold text-right">Ejecutado Acum.</th>
+                        <th class="py-2 px-2.5 font-bold text-right">Saldo</th>
+                        <th class="py-2 px-2.5 font-bold text-right">% Ejec.</th>
+                        <th class="py-2 px-2.5 font-bold text-right">Ret. FC 10% Req.</th>
+                        <th class="py-2 px-2.5 font-bold text-right">Ret. Aplicada</th>
+                        <th class="py-2 px-2.5 font-bold text-right">Saldo Ret.</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coSupResumenBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </form>
+
+              <!-- Detalle Mensual de Valorizaciones de Supervisión -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
+                  <h3 class="text-sm font-extrabold text-unac-dark">Detalle Mensual de Valorizaciones de Supervisión</h3>
+                  <p class="text-[11px] text-slate-500">Registro por rubro contractual, tarifa diaria, retenciones FC, penalidades y estado de pago.</p>
+                </div>
+
+                <form id="coSupValForm" class="p-4 bg-slate-50/60 border-b border-slate-200 text-xs no-print">
+                  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Val. N.° *</label>
+                      <input id="coSupValNum" type="number" step="1" min="1" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="1" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Periodo *</label>
+                      <input id="coSupValPeriodo" type="text" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Ej: Ene-2026" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Rubro Contractual</label>
+                      <select id="coSupValRubro" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+                        <option value="Contrato Principal">Contrato Principal</option>
+                        <option value="Extensión por Mora">Extensión por Mora</option>
+                        <option value="Mayores Prestaciones (Adic.)">Mayores Prestaciones (Adic.)</option>
+                        <option value="Liquidación de Obra">Liquidación de Obra</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Días Val.</label>
+                      <input id="coSupValDias" type="number" step="1" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Tarifa Diaria (S/)</label>
+                      <input id="coSupValTarifa" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Ejecutado Mes (S/)</label>
+                      <input id="coSupValEjec" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Retención FC (S/)</label>
+                      <input id="coSupValRetFc" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Penalidades (S/)</label>
+                      <input id="coSupValPenal" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Estado de Pago</label>
+                      <select id="coSupValEstado" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+                        <option value="PAGADO">PAGADO</option>
+                        <option value="CONFORME">CONFORME</option>
+                        <option value="EN TRÁMITE">EN TRÁMITE</option>
+                        <option value="ASUMIDO POR CONTRATISTA">ASUMIDO POR CONTRATISTA</option>
+                        <option value="PENDIENTE">PENDIENTE</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Observaciones</label>
+                      <div class="flex gap-1.5">
+                        <input id="coSupValObs" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Detalle..." />
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-unac-dark hover:bg-unac-mid text-white font-bold shrink-0">Añadir</button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+
+                <div class="overflow-x-auto table-scroll">
+                  <table class="w-full min-w-[1050px] text-left border-collapse text-[10.5px]">
+                    <thead>
+                      <tr class="bg-unac-dark text-white text-[9.5px] uppercase tracking-wider">
+                        <th class="py-2 px-2 text-center">Val.</th>
+                        <th class="py-2 px-2">Periodo</th>
+                        <th class="py-2 px-2">Rubro Contractual</th>
+                        <th class="py-2 px-2 text-right">Días</th>
+                        <th class="py-2 px-2 text-right">Tarifa</th>
+                        <th class="py-2 px-2 text-right">Ejec. Mes</th>
+                        <th class="py-2 px-2 text-right">Ejec. Acum.</th>
+                        <th class="py-2 px-2 text-right">Ret. FC</th>
+                        <th class="py-2 px-2 text-right">Penalidad</th>
+                        <th class="py-2 px-2">Estado Pago</th>
+                        <th class="py-2 px-2">Obs.</th>
+                        <th class="py-2 px-2 text-center no-print">Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coSupValsBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-PESTAÑA 5: ADELANTOS, GARANTÍAS Y PENALIDADES (100% AUTOCALCULADO) -->
+            <div id="co-pane-garantias" class="co-pane hidden space-y-5">
+              <div class="rounded-2xl bg-blue-50 border border-blue-200 px-4 py-3 text-xs text-unac-dark flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-unac-mid shrink-0"></i>
+                <span>Esta pestaña es <strong>100% autocalculada</strong> a partir de Obra Principal, Adicionales y Supervisión. No requiere doble digitación.</span>
+              </div>
+
+              <!-- A. Control de Amortización de Adelantos (AD y AM) -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
+                  <h3 class="text-sm font-extrabold text-unac-dark">A. Control de Amortización de Adelantos (AD y AM)</h3>
+                  <p class="text-[11px] text-slate-500">Seguimiento mensual acumulado y saldos pendientes por amortizar de Adelanto Directo y de Materiales.</p>
+                </div>
+                <div class="overflow-x-auto table-scroll">
+                  <table class="w-full min-w-[920px] text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="bg-unac-dark text-white text-[10px] uppercase tracking-wider">
+                        <th class="py-2 px-2.5 text-center">Val.</th>
+                        <th class="py-2 px-2.5">Mes</th>
+                        <th class="py-2 px-2.5 text-right">Amort. AD Mes</th>
+                        <th class="py-2 px-2.5 text-right">Amort. AD Acum.</th>
+                        <th class="py-2 px-2.5 text-right">Saldo AD</th>
+                        <th class="py-2 px-2.5 text-right">Amort. AM Mes</th>
+                        <th class="py-2 px-2.5 text-right">Amort. AM Acum.</th>
+                        <th class="py-2 px-2.5 text-right">Saldo AM</th>
+                        <th class="py-2 px-2.5 text-right">Saldo Total</th>
+                        <th class="py-2 px-2.5">Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coAdelantosBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- B. Control de Retenciones por Garantía de Fiel Cumplimiento (10%) -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
+                  <h3 class="text-sm font-extrabold text-unac-dark">B. Control de Retenciones por Garantía de Fiel Cumplimiento (10%)</h3>
+                  <p class="text-[11px] text-slate-500">Comparativo entre retención exigible y retención efectivamente aplicada por componente contractual.</p>
+                </div>
+                <div class="overflow-x-auto table-scroll">
+                  <table class="w-full min-w-[820px] text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="bg-unac-dark text-white text-[10px] uppercase tracking-wider">
+                        <th class="py-2 px-3">Componente</th>
+                        <th class="py-2 px-2.5 text-right">Base Contractual</th>
+                        <th class="py-2 px-2.5 text-center">%</th>
+                        <th class="py-2 px-2.5 text-right">Exigible</th>
+                        <th class="py-2 px-2.5 text-right">Retenido</th>
+                        <th class="py-2 px-2.5 text-right">Saldo</th>
+                        <th class="py-2 px-2.5 text-right">% Cubierto</th>
+                        <th class="py-2 px-2.5">Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coGarantiasBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- C. Control de Penalidades Acumuladas vs. Tope Máximo Legal 10% -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
+                  <h3 class="text-sm font-extrabold text-unac-dark">C. Control de Penalidades Acumuladas vs. Tope Máximo Legal 10%</h3>
+                  <p class="text-[11px] text-slate-500">Referencia legal: Art. 119.2 RLGCP / Ley 32069. Alerta preventiva a partir del 75% (ALTO) y 90% (CRÍTICO).</p>
+                </div>
+                <div class="overflow-x-auto table-scroll">
+                  <table class="w-full min-w-[880px] text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="bg-unac-dark text-white text-[10px] uppercase tracking-wider">
+                        <th class="py-2 px-3">Contrato / Sujeto</th>
+                        <th class="py-2 px-2.5 text-right">Monto Vigente</th>
+                        <th class="py-2 px-2.5 text-right">Tope Legal 10%</th>
+                        <th class="py-2 px-2.5 text-right">Mora</th>
+                        <th class="py-2 px-2.5 text-right">Otras</th>
+                        <th class="py-2 px-2.5 text-right">Total Penal.</th>
+                        <th class="py-2 px-2.5 text-right">% Tope Usado</th>
+                        <th class="py-2 px-2.5 text-right">Saldo Hasta Tope</th>
+                        <th class="py-2 px-2.5">Nivel de Riesgo</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coPenalidadesBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </section>
 
       </main>
@@ -2541,7 +3392,20 @@
           saveDataCache();
           markOnline();
           if (currentUser) renderAll();
-        }, onFbErr("compras"))
+        }, onFbErr("compras")),
+
+        fbDb.collection("controles_obra").onSnapshot(snap => {
+          const nextMap = {};
+          snap.docs.forEach(d => {
+            const data = d.data() || {};
+            const key = String(data.cui || d.id).trim();
+            if (key) nextMap[key] = { ...data, cui: key };
+          });
+          controlesObra = nextMap;
+          saveDataCache();
+          markOnline();
+          if (currentUser) renderAll();
+        }, onFbErr("controles_obra"))
       );
     }
 
@@ -2556,6 +3420,12 @@
     let valorizaciones = [];
     let compras = [];
     let sugerencias = [];
+    let controlesObra = {}; // { [cui]: ControlObraDoc }
+    let activeCoCui = "";
+    let activeCoSubTab = "resumen";
+    let activeCoAdicionalId = "";
+    let coCurvaSChart = null;
+    let coFinBarChart = null;
     let hasCachedData = false;
     let sheetsReady = false;
     let cloudSyncedOk = false;
@@ -2628,6 +3498,7 @@
           valorizaciones,
           compras,
           sugerencias,
+          controlesObra,
           cachedAt: Date.now()
         });
         localStorage.setItem(DATA_CACHE_KEY, snapshot);
@@ -2645,6 +3516,9 @@
         valorizaciones = Array.isArray(parsed.valorizaciones) ? parsed.valorizaciones : [];
         compras = Array.isArray(parsed.compras) ? parsed.compras : [];
         sugerencias = Array.isArray(parsed.sugerencias) ? parsed.sugerencias : [];
+        controlesObra = (parsed.controlesObra && typeof parsed.controlesObra === "object" && !Array.isArray(parsed.controlesObra))
+          ? parsed.controlesObra
+          : {};
         hasCachedData = true;
         return true;
       } catch (_e) {
@@ -3055,7 +3929,21 @@
         };
       }
 
-      const allVals = valorizaciones.filter(v => String(v.cui).trim() === String(inv.cui).trim());
+      const cuiKey = String(inv.cui).trim();
+      const co = controlesObra && controlesObra[cuiKey];
+      if (co && Array.isArray(co.obraPrincipalVals) && co.obraPrincipalVals.length > 0) {
+        const coMetrics = computeControlObraMetrics(co);
+        if (coMetrics.opSaldoEjec > 0) {
+          return {
+            pct: Math.min(100, coMetrics.avanceGlobalObraPct),
+            source: "Control de Obra",
+            count: co.obraPrincipalVals.length,
+            mode: "CONTROL_OBRA"
+          };
+        }
+      }
+
+      const allVals = valorizaciones.filter(v => String(v.cui).trim() === cuiKey);
       const mainVals = allVals
         .filter(v => String(v.categoria || "OBRA").trim().toUpperCase() !== "SUPERVISION")
         .sort((a, b) => Number(b.numero || 0) - Number(a.numero || 0));
@@ -3350,7 +4238,7 @@
             : formatUserScopeLabel(currentUser.cuis);
 
       // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización, Mi Perfil, Buzón, Mis Pendientes ni Exportar Excel)
-      ["navPendientesBtn", "navCarteraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "navProfileBtn", "navSugerenciasBtn", "btnSidebarProfile", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
+      ["navPendientesBtn", "navCarteraBtn", "navControlObraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "navProfileBtn", "navSugerenciasBtn", "btnSidebarProfile", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
         if (el(id)) el(id).classList.toggle("hidden", isVisitor);
       });
       document.querySelectorAll(".kpi-jump-hint").forEach(node => {
@@ -3411,6 +4299,10 @@
         title: "Cartera Activa de Inversiones (CUI)",
         subtitle: "Control de avance físico por valorizaciones de obra y compras de equipamiento"
       },
+      "control-obra": {
+        title: "Control Integral de Obra",
+        subtitle: "Resumen ejecutivo, obra principal, adicionales, supervisión, adelantos, garantías y penalidades (solo OBRAS)"
+      },
       tablero: {
         title: "Matriz Maestra de Hitos y Entregables",
         subtitle: "Seguimiento operativo por semáforo, plazos, sustento SGD y próxima acción"
@@ -3451,7 +4343,7 @@
         btn.classList.toggle("text-blue-100", !active);
       });
 
-      ["dashboard", "pendientes", "cartera", "tablero", "guia", "usuarios", "sugerencias"].forEach(t => {
+      ["dashboard", "pendientes", "cartera", "control-obra", "tablero", "guia", "usuarios", "sugerencias"].forEach(t => {
         el(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
 
@@ -3460,6 +4352,7 @@
       el("pageHeaderSubtitle").textContent = meta.subtitle;
       if (tabName === "sugerencias") renderSugerencias();
       if (tabName === "pendientes") renderPendientes();
+      if (tabName === "control-obra") renderControlObra();
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -4089,6 +4982,7 @@
       el("sideCountVerde").textContent = verdes;
 
       el("navBadgeCartera").textContent = inversiones.length;
+      if (el("navBadgeObras")) el("navBadgeObras").textContent = inversiones.filter(i => getInvTipo(i) === "OBRA").length;
       el("navBadgeHitos").textContent = hitos.length;
 
       const urgentBadge = el("navBadgeUrgent");
@@ -4540,6 +5434,9 @@
         scopeEl.querySelectorAll(".btn-open-val").forEach(btn => {
           btn.addEventListener("click", () => openValModal(btn.dataset.val));
         });
+        scopeEl.querySelectorAll(".btn-open-control-obra").forEach(btn => {
+          btn.addEventListener("click", () => openControlObraForCui(btn.dataset.coCui));
+        });
         scopeEl.querySelectorAll(".btn-open-compras").forEach(btn => {
           btn.addEventListener("click", () => openComprasModal(btn.dataset.compras));
         });
@@ -4618,9 +5515,13 @@
                         <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-unac-gold"></i>
                         Compras (${avInfo.count})
                       </button>`
-                    : `<button data-val="${escapeHtml(inv.cui)}" class="btn-open-val px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition flex items-center gap-1.5">
+                    : `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra px-3 py-1.5 rounded-xl bg-unac-gold hover:bg-amber-500 text-unac-dark text-[11px] font-extrabold transition flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                        Control de Obra
+                      </button>
+                      <button data-val="${escapeHtml(inv.cui)}" class="btn-open-val px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition flex items-center gap-1.5">
                         <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-unac-gold"></i>
-                        Valorizaciones (${avInfo.count})
+                        Val. (${avInfo.count})
                       </button>`
                   }
                   ${editable
@@ -4680,7 +5581,8 @@
               <div class="flex flex-col gap-1 items-center">
                 ${getInvTipo(inv) === "EQUIPAMIENTO"
                   ? `<button data-compras="${escapeHtml(inv.cui)}" class="btn-open-compras w-full px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Compras (${avInfo.count})</button>`
-                  : `<button data-val="${escapeHtml(inv.cui)}" class="btn-open-val w-full px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Val. (${avInfo.count})</button>`
+                  : `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra w-full px-2 py-1 rounded-lg bg-unac-gold hover:bg-amber-500 text-unac-dark text-[10px] font-extrabold transition">Control de Obra</button>
+                     <button data-val="${escapeHtml(inv.cui)}" class="btn-open-val w-full px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Val. (${avInfo.count})</button>`
                 }
                 <div class="flex items-center gap-1 w-full justify-center">
                   ${editable ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-unac-dark text-[10px] font-bold">Editar</button>` : ``}
@@ -4718,7 +5620,8 @@
                 <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">A:${ambar}</span>
                 <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">V:${verde}</span>
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${getInvTipo(inv) === "OBRA" ? `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra px-2.5 py-1 rounded-lg bg-unac-gold text-unac-dark text-[10px] font-extrabold">Control Obra</button>` : ``}
                 ${editable ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2.5 py-1 rounded-lg bg-slate-100 text-unac-dark text-[10px] font-bold">Editar</button>` : ``}
                 <button data-goto="${escapeHtml(inv.cui)}" class="btn-goto px-2.5 py-1 rounded-lg bg-unac-dark text-white text-[10px] font-bold">Ver hitos →</button>
               </div>
@@ -5107,6 +6010,7 @@
       renderDashboard();
       renderCartera();
       renderTable();
+      if (currentTabName === "control-obra") renderControlObra();
       if (currentUser && !isVisitorUser()) {
         renderPendientes();
         renderSugerencias();
@@ -6737,6 +7641,1450 @@
         } finally {
           btn.disabled = false;
         }
+      });
+    }
+
+    // =========================================================================
+    // MÓDULO CONTROL INTEGRAL DE OBRA (5 PESTAÑAS · SOLO INVERSIONES TIPO OBRA)
+    // =========================================================================
+    function coNum(v) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function fmtSoles(n) {
+      const val = coNum(n);
+      return "S/ " + val.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtPct(n, dec = 2) {
+      return coNum(n).toFixed(dec) + "%";
+    }
+
+    function createEmptyControlObra(cui) {
+      return {
+        cui: String(cui || "").trim(),
+        obraPrincipal: {
+          contratista: "",
+          contrato: "",
+          corte: "",
+          montoOriginal: 0,
+          deductivoVinculante: 0,
+          adelantoDirecto: 0,
+          adelantoMateriales: 0,
+          plazoOriginal: 0,
+          plazoVigente: 0
+        },
+        obraPrincipalVals: [],
+        adicionales: [],
+        obraAdicional: {
+          resolucion: "",
+          montoBruto: 0,
+          deductivoVinculante: 0
+        },
+        obraAdicionalVals: [],
+        supervision: {
+          consultor: "",
+          contrato: "",
+          ejecPlazo: 0,
+          ejecTarifa: 0,
+          ejecMonto: 0,
+          liqPlazo: 0,
+          liqMonto: 0,
+          mayPlazo: 0,
+          mayTarifa: 0,
+          mayMonto: 0
+        },
+        supervisionVals: [],
+        hitosContractuales: [],
+        updatedBy: "",
+        updatedAt: ""
+      };
+    }
+
+    function getControlObra(cui) {
+      const key = String(cui || "").trim();
+      const base = createEmptyControlObra(key);
+      const raw = (controlesObra && controlesObra[key]) || {};
+      const obraPrincipal = { ...base.obraPrincipal, ...(raw.obraPrincipal || {}) };
+      const opDed = coNum(obraPrincipal.deductivoVinculante);
+
+      let adicionales = [];
+      if (Array.isArray(raw.adicionales)) {
+        adicionales = raw.adicionales
+          .filter(a => a && typeof a === "object")
+          .map((a, idx) => {
+            const num = coNum(a.numero) > 0 ? coNum(a.numero) : (idx + 1);
+            return {
+              id: String(a.id || ("ad-" + num + "-" + idx)),
+              numero: num,
+              nombre: String(a.nombre || ("Adicional N.° " + String(num).padStart(2, "0"))).trim(),
+              resolucion: String(a.resolucion || "").trim(),
+              montoBruto: coNum(a.montoBruto),
+              deductivoVinculante: coNum(a.deductivoVinculante),
+              vals: Array.isArray(a.vals) ? a.vals.slice() : []
+            };
+          });
+      } else {
+        const legacyAd = raw.obraAdicional || {};
+        const legacyVals = Array.isArray(raw.obraAdicionalVals) ? raw.obraAdicionalVals.slice() : [];
+        const hasLegacy = coNum(legacyAd.montoBruto) > 0 || coNum(legacyAd.deductivoVinculante) > 0 || String(legacyAd.resolucion || "").trim() !== "" || legacyVals.length > 0;
+        if (hasLegacy) {
+          adicionales = [{
+            id: "ad-legacy-1",
+            numero: 1,
+            nombre: "Adicional N.° 01",
+            resolucion: String(legacyAd.resolucion || "").trim(),
+            montoBruto: coNum(legacyAd.montoBruto),
+            deductivoVinculante: coNum(legacyAd.deductivoVinculante) > 0 ? coNum(legacyAd.deductivoVinculante) : opDed,
+            vals: legacyVals
+          }];
+        }
+      }
+
+      return {
+        ...base,
+        ...raw,
+        cui: key,
+        obraPrincipal,
+        obraPrincipalVals: Array.isArray(raw.obraPrincipalVals) ? raw.obraPrincipalVals.slice() : [],
+        adicionales,
+        obraAdicional: { ...base.obraAdicional, ...(raw.obraAdicional || {}) },
+        obraAdicionalVals: Array.isArray(raw.obraAdicionalVals) ? raw.obraAdicionalVals.slice() : [],
+        supervision: { ...base.supervision, ...(raw.supervision || {}) },
+        supervisionVals: Array.isArray(raw.supervisionVals) ? raw.supervisionVals.slice() : [],
+        hitosContractuales: Array.isArray(raw.hitosContractuales) ? raw.hitosContractuales.slice() : []
+      };
+    }
+
+    async function saveControlObra(cui, record) {
+      const key = String(cui || "").trim();
+      if (!key) return false;
+      const toSave = {
+        ...record,
+        cui: key,
+        updatedBy: currentUser ? currentUser.username : "UEI",
+        updatedAt: new Date().toISOString()
+      };
+      controlesObra[key] = toSave;
+      saveDataCache();
+      renderCartera();
+      renderControlObra();
+      if (USE_FIREBASE && fbDb) {
+        const ok = await fbSaveDoc("controles_obra", key, toSave);
+        if (ok) showToast("Control de Obra guardado en tiempo real");
+        return ok;
+      }
+      showToast("Control de Obra guardado localmente");
+      return true;
+    }
+
+    function computeControlObraMetrics(co) {
+      const op = co.obraPrincipal || {};
+      const opMontoOrig = coNum(op.montoOriginal);
+      const opDeductivo = coNum(op.deductivoVinculante);
+      const opSaldoEjec = Math.max(0, opMontoOrig - opDeductivo);
+      const opAd = coNum(op.adelantoDirecto);
+      const opAm = coNum(op.adelantoMateriales);
+      const opTotalAdel = opAd + opAm;
+      const opGarantiaReq = opMontoOrig * 0.10;
+
+      const sortedOpVals = (co.obraPrincipalVals || [])
+        .slice()
+        .sort((a, b) => coNum(a.numero) - coNum(b.numero));
+
+      let opProgAcum = 0;
+      let opEjecAcum = 0;
+      let opAmortAdAcum = 0;
+      let opAmortAmAcum = 0;
+      let opFacturableTotal = 0;
+      let opDetraccionTotal = 0;
+      let opRetFcAcum = 0;
+      let opPenalTotal = 0;
+      let opPenalMora = 0;
+      let opPenalOtra = 0;
+      let opSaldoNetoTotal = 0;
+
+      const opRows = sortedOpVals.map(v => {
+        const progMes = coNum(v.programado);
+        const ejecMes = coNum(v.ejecutado);
+        const amortAd = coNum(v.amortAd);
+        const amortAm = coNum(v.amortAm);
+        const retFc = coNum(v.retencionFc);
+        const penal = coNum(v.penalidad);
+        const tipoPenal = String(v.tipoPenalidad || "Ninguna");
+
+        opProgAcum += progMes;
+        opEjecAcum += ejecMes;
+        opAmortAdAcum += amortAd;
+        opAmortAmAcum += amortAm;
+        opRetFcAcum += retFc;
+        opPenalTotal += penal;
+        if (tipoPenal === "Mora") opPenalMora += penal;
+        else if (tipoPenal === "Otra") opPenalOtra += penal;
+        else if (penal > 0) opPenalOtra += penal;
+
+        const facturable = ejecMes - amortAd - amortAm;
+        const detraccion = Math.round(facturable * 0.04);
+        const saldoNeto = facturable - retFc - penal;
+        opFacturableTotal += facturable;
+        opDetraccionTotal += detraccion;
+        opSaldoNetoTotal += saldoNeto;
+
+        const saldoAd = Math.max(0, opAd - opAmortAdAcum);
+        const saldoAm = Math.max(0, opAm - opAmortAmAcum);
+        const saldoTotalAdel = saldoAd + saldoAm;
+        let estadoAdel = "100% AMORTIZADO";
+        if (saldoTotalAdel > 0.01) {
+          if (saldoAm <= 0.01 && saldoAd > 0.01) estadoAdel = "AM CANCELADO / AD PEND.";
+          else estadoAdel = "EN AMORTIZACIÓN";
+        }
+
+        return {
+          ...v,
+          progMes,
+          progAcum: opProgAcum,
+          ejecMes,
+          ejecAcum: opEjecAcum,
+          pctNeto: opSaldoEjec > 0 ? (opEjecAcum / opSaldoEjec) * 100 : 0,
+          pctOrig: opMontoOrig > 0 ? (opEjecAcum / opMontoOrig) * 100 : 0,
+          amortAd,
+          amortAdAcum: opAmortAdAcum,
+          saldoAd,
+          amortAm,
+          amortAmAcum: opAmortAmAcum,
+          saldoAm,
+          saldoTotalAdel,
+          estadoAdel,
+          facturable,
+          detraccion,
+          retFc,
+          penal,
+          tipoPenal,
+          saldoNeto
+        };
+      });
+
+      const opSaldoContrato = Math.max(0, opSaldoEjec - opEjecAcum);
+      const opPctAvance = opSaldoEjec > 0 ? (opEjecAcum / opSaldoEjec) * 100 : 0;
+      const opEstado = (opSaldoEjec > 0 && opPctAvance >= 99.99) ? "CULMINADO 100%" : "EN EJECUCIÓN";
+      const saldoAdFinal = Math.max(0, opAd - opAmortAdAcum);
+      const saldoAmFinal = Math.max(0, opAm - opAmortAmAcum);
+      const saldoAdelantosTotal = saldoAdFinal + saldoAmFinal;
+
+      // Adicionales (múltiples adicionales por obra)
+      const sortedAds = (co.adicionales || [])
+        .slice()
+        .sort((a, b) => coNum(a.numero) - coNum(b.numero) || String(a.id).localeCompare(String(b.id)));
+
+      const adItems = sortedAds.map((adItem, idx) => {
+        const num = coNum(adItem.numero) > 0 ? coNum(adItem.numero) : (idx + 1);
+        const nombre = String(adItem.nombre || ("Adicional N.° " + String(num).padStart(2, "0"))).trim();
+        const bruto = coNum(adItem.montoBruto);
+        const ded = coNum(adItem.deductivoVinculante);
+        const neto = bruto - ded;
+        const incidenciaPct = opMontoOrig > 0 ? (neto / opMontoOrig) * 100 : 0;
+        const garantiaReq = Math.max(0, neto * 0.10);
+
+        const sortedVals = (Array.isArray(adItem.vals) ? adItem.vals : [])
+          .slice()
+          .sort((a, b) => coNum(a.numero) - coNum(b.numero));
+
+        let progAcum = 0;
+        let ejecAcum = 0;
+        let retFcAcum = 0;
+        let detracTotal = 0;
+        let saldoNetoTotal = 0;
+
+        const rows = sortedVals.map(v => {
+          const progMes = coNum(v.programado);
+          const ejecMes = coNum(v.ejecutado);
+          const retFc = coNum(v.retencionFc);
+          progAcum += progMes;
+          ejecAcum += ejecMes;
+          retFcAcum += retFc;
+          const detraccion = Math.round(ejecMes * 0.04);
+          const saldoNeto = ejecMes - retFc;
+          detracTotal += detraccion;
+          saldoNetoTotal += saldoNeto;
+          return {
+            ...v,
+            progMes,
+            progAcum,
+            ejecMes,
+            ejecAcum,
+            pctBruto: bruto > 0 ? (ejecAcum / bruto) * 100 : 0,
+            detraccion,
+            retFc,
+            saldoNeto
+          };
+        });
+
+        const difBrutoEjec = bruto - ejecAcum;
+        const saldoContrato = Math.max(0, bruto - ejecAcum);
+        const pctAvance = bruto > 0 ? (ejecAcum / bruto) * 100 : 0;
+        const saldoRet = Math.max(0, garantiaReq - retFcAcum);
+        const estado = bruto <= 0
+          ? "NO APLICA"
+          : (pctAvance >= 99.99 ? "CULMINADO 100%" : "EN EJECUCIÓN");
+
+        return {
+          id: adItem.id,
+          numero: num,
+          nombre,
+          resolucion: String(adItem.resolucion || "").trim(),
+          bruto,
+          ded,
+          neto,
+          incidenciaPct,
+          garantiaReq,
+          rows,
+          progAcum,
+          ejecAcum,
+          retFcAcum,
+          detracTotal,
+          saldoNetoTotal,
+          difBrutoEjec,
+          saldoContrato,
+          pctAvance,
+          saldoRet,
+          estado
+        };
+      });
+
+      const adBruto = adItems.reduce((s, x) => s + x.bruto, 0);
+      const adDed = adItems.reduce((s, x) => s + x.ded, 0);
+      const adNeto = adBruto - adDed;
+      const adIncidenciaPct = opMontoOrig > 0 ? (adNeto / opMontoOrig) * 100 : 0;
+      const adGarantiaReq = adItems.reduce((s, x) => s + x.garantiaReq, 0);
+      const adProgAcum = adItems.reduce((s, x) => s + x.progAcum, 0);
+      const adEjecAcum = adItems.reduce((s, x) => s + x.ejecAcum, 0);
+      const adRetFcAcum = adItems.reduce((s, x) => s + x.retFcAcum, 0);
+      const adDetracTotal = adItems.reduce((s, x) => s + x.detracTotal, 0);
+      const adSaldoNetoTotal = adItems.reduce((s, x) => s + x.saldoNetoTotal, 0);
+      const adDifBrutoEjec = adBruto - adEjecAcum;
+      const adSaldoContrato = Math.max(0, adBruto - adEjecAcum);
+      const adPctAvance = adBruto > 0 ? (adEjecAcum / adBruto) * 100 : 0;
+      const adSaldoRet = Math.max(0, adGarantiaReq - adRetFcAcum);
+      const adEstado = adItems.length === 0
+        ? "SIN ADICIONALES"
+        : (adBruto <= 0 ? "NO APLICA" : (adPctAvance >= 99.99 ? "CULMINADO 100%" : "EN EJECUCIÓN"));
+      const adRows = adItems.length ? adItems[0].rows : [];
+
+      // Subtotal Ejecución de Obra (consistencia contable entre deductivo principal y adicionales)
+      const effectiveDeductivo = opDeductivo > 0 ? Math.max(opDeductivo, adDed) : adDed;
+      const effectiveOpSaldoEjec = Math.max(0, opMontoOrig - effectiveDeductivo);
+      const effectiveOpSaldoContrato = Math.max(0, effectiveOpSaldoEjec - opEjecAcum);
+      const effectiveOpPctAvance = effectiveOpSaldoEjec > 0 ? (opEjecAcum / effectiveOpSaldoEjec) * 100 : 0;
+      const obraMontoVigente = effectiveOpSaldoEjec + adBruto;
+      const obraMontoVigenteNeto = obraMontoVigente;
+      const obraEjecAcum = opEjecAcum + adEjecAcum;
+      const obraSaldoContrato = Math.max(0, obraMontoVigente - obraEjecAcum);
+      const avanceGlobalObraPct = obraMontoVigente > 0 ? (obraEjecAcum / obraMontoVigente) * 100 : 0;
+      const obraRetFcTotal = opRetFcAcum + adRetFcAcum;
+      const obraTopePenal = obraMontoVigenteNeto * 0.10;
+
+      // Supervisión
+      const sup = co.supervision || {};
+      const supEjecMonto = coNum(sup.ejecMonto);
+      const supLiqMonto = coNum(sup.liqMonto);
+      const supMayMonto = coNum(sup.mayMonto);
+      const supOrigTotal = supEjecMonto + supLiqMonto;
+      const supMontoVigente = supOrigTotal + supMayMonto;
+
+      const sortedSupVals = (co.supervisionVals || [])
+        .slice()
+        .sort((a, b) => coNum(a.numero) - coNum(b.numero));
+
+      let supEjecAcum = 0;
+      let supRetFcTotal = 0;
+      let supPenalTotal = 0;
+      let supPenalMora = 0;
+      let supPenalOtra = 0;
+
+      let supRubroEjec = 0, supRubroEjecRet = 0;
+      let supRubroLiq = 0, supRubroLiqRet = 0;
+      let supRubroMay = 0, supRubroMayRet = 0;
+
+      const supRows = sortedSupVals.map(v => {
+        const ejecMes = coNum(v.ejecutado);
+        const retFc = coNum(v.retencionFc);
+        const penal = coNum(v.penalidad);
+        const rubro = String(v.rubro || "Contrato Principal");
+
+        supEjecAcum += ejecMes;
+        supRetFcTotal += retFc;
+        supPenalTotal += penal;
+        if (rubro === "Extensión por Mora") supPenalMora += penal;
+        else supPenalOtra += penal;
+
+        if (rubro === "Liquidación de Obra") {
+          supRubroLiq += ejecMes;
+          supRubroLiqRet += retFc;
+        } else if (rubro === "Mayores Prestaciones (Adic.)") {
+          supRubroMay += ejecMes;
+          supRubroMayRet += retFc;
+        } else {
+          supRubroEjec += ejecMes;
+          supRubroEjecRet += retFc;
+        }
+
+        return {
+          ...v,
+          dias: coNum(v.dias),
+          tarifa: coNum(v.tarifa),
+          ejecMes,
+          ejecAcum: supEjecAcum,
+          retFc,
+          penal,
+          rubro,
+          estadoPago: String(v.estadoPago || "PENDIENTE")
+        };
+      });
+
+      const supSaldo = Math.max(0, supMontoVigente - supEjecAcum);
+      const supPctAvance = supMontoVigente > 0 ? (supEjecAcum / supMontoVigente) * 100 : 0;
+      const supTopePenal = supMontoVigente * 0.10;
+      const supOrigRetAplicada = supRubroEjecRet + supRubroLiqRet;
+      const supOrigRetReq = supOrigTotal * 0.10;
+      const supMayRetReq = supMayMonto * 0.10;
+
+      // Totales Inversión
+      const totalOrig = opMontoOrig + supOrigTotal;
+      const totalModif = adNeto + supMayMonto;
+      const totalVigente = obraMontoVigente + supMontoVigente;
+      const totalEjec = obraEjecAcum + supEjecAcum;
+      const totalSaldo = Math.max(0, totalVigente - totalEjec);
+      const totalPct = totalVigente > 0 ? (totalEjec / totalVigente) * 100 : 0;
+      const totalRetFc = obraRetFcTotal + supRetFcTotal;
+      const totalPenal = opPenalTotal + supPenalTotal;
+      const totalTopePenal = obraTopePenal + supTopePenal;
+
+      const calcRiesgo = (penal, tope) => {
+        if (penal <= 0) return { label: "SIN PENALIDAD", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" };
+        if (tope <= 0) return { label: "REVISAR TOPE", cls: "bg-amber-50 text-amber-800 border-amber-200" };
+        const pct = (penal / tope) * 100;
+        if (pct >= 90) return { label: "CRÍTICO (>=90%)", cls: "bg-red-100 text-red-800 border-red-300" };
+        if (pct >= 75) return { label: "ALTO (>=75%)", cls: "bg-amber-100 text-amber-800 border-amber-300" };
+        return { label: "MODERADO", cls: "bg-blue-50 text-unac-mid border-blue-200" };
+      };
+
+      const opPenalPct = obraTopePenal > 0 ? (opPenalTotal / obraTopePenal) * 100 : 0;
+      const supPenalPct = supTopePenal > 0 ? (supPenalTotal / supTopePenal) * 100 : 0;
+      const totalPenalPct = totalTopePenal > 0 ? (totalPenal / totalTopePenal) * 100 : 0;
+
+      return {
+        opMontoOrig, opDeductivo, opSaldoEjec, opAd, opAm, opTotalAdel, opGarantiaReq,
+        effectiveDeductivo, effectiveOpSaldoEjec, effectiveOpSaldoContrato, effectiveOpPctAvance,
+        opRows, opProgAcum, opEjecAcum, opAmortAdAcum, opAmortAmAcum, opFacturableTotal,
+        opDetraccionTotal, opRetFcAcum, opPenalTotal, opPenalMora, opPenalOtra,
+        opSaldoNetoTotal, opSaldoContrato, opPctAvance, opEstado,
+        saldoAdFinal, saldoAmFinal, saldoAdelantosTotal,
+        adItems, adBruto, adDed, adNeto, adIncidenciaPct, adGarantiaReq,
+        adRows, adProgAcum, adEjecAcum, adRetFcAcum, adDetracTotal, adSaldoNetoTotal,
+        adDifBrutoEjec, adSaldoContrato, adPctAvance, adSaldoRet, adEstado,
+        obraMontoVigente, obraMontoVigenteNeto, obraEjecAcum, obraSaldoContrato,
+        avanceGlobalObraPct, obraRetFcTotal, obraTopePenal,
+        supEjecMonto, supLiqMonto, supMayMonto, supOrigTotal, supMontoVigente,
+        supRows, supEjecAcum, supRetFcTotal, supPenalTotal, supPenalMora, supPenalOtra,
+        supRubroEjec, supRubroEjecRet, supRubroLiq, supRubroLiqRet, supRubroMay, supRubroMayRet,
+        supSaldo, supPctAvance, supTopePenal, supOrigRetAplicada, supOrigRetReq, supMayRetReq,
+        totalOrig, totalModif, totalVigente, totalEjec, totalSaldo, totalPct,
+        totalRetFc, totalPenal, totalTopePenal,
+        opPenalPct, supPenalPct, totalPenalPct,
+        opRiesgo: calcRiesgo(opPenalTotal, obraTopePenal),
+        supRiesgo: calcRiesgo(supPenalTotal, supTopePenal),
+        totalRiesgo: calcRiesgo(totalPenal, totalTopePenal)
+      };
+    }
+
+    function openControlObraForCui(cui) {
+      if (isVisitorUser()) return;
+      activeCoCui = String(cui || "").trim();
+      activeCoSubTab = "resumen";
+      activeCoAdicionalId = "";
+      switchTab("control-obra");
+    }
+
+    function setControlObraSubTab(subTab) {
+      activeCoSubTab = subTab || "resumen";
+      document.querySelectorAll(".co-subtab-btn").forEach(btn => {
+        const active = btn.dataset.coTab === activeCoSubTab;
+        btn.className = active
+          ? "co-subtab-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-unac-dark shadow-sm transition flex items-center gap-1.5"
+          : "co-subtab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-unac-dark transition flex items-center gap-1.5";
+      });
+      ["resumen", "principal", "adicional", "supervision", "garantias"].forEach(t => {
+        const pane = el(`co-pane-${t}`);
+        if (pane) pane.classList.toggle("hidden", t !== activeCoSubTab);
+      });
+      if (activeCoSubTab === "resumen" && activeCoCui) {
+        const co = getControlObra(activeCoCui);
+        renderControlObraCharts(computeControlObraMetrics(co));
+      }
+      lucide.createIcons();
+    }
+
+    function renderControlObraCharts(m) {
+      const dark = document.documentElement.classList.contains("dark");
+      const textCol = dark ? "#CBD5E1" : "#475569";
+      const gridCol = dark ? "rgba(148,163,184,0.18)" : "rgba(15,41,74,0.08)";
+
+      const cCanvas = el("coCurvaSChart");
+      if (cCanvas && typeof Chart !== "undefined") {
+        if (coCurvaSChart) coCurvaSChart.destroy();
+        const labels = m.opRows.length ? m.opRows.map(r => `V${r.numero} (${r.mes || ""})`) : ["Sin datos"];
+        const progData = m.opRows.length ? m.opRows.map(r => Number(r.progAcum.toFixed(2))) : [0];
+        const ejecData = m.opRows.length ? m.opRows.map(r => Number(r.ejecAcum.toFixed(2))) : [0];
+        coCurvaSChart = new Chart(cCanvas.getContext("2d"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Programado Acum. (S/)",
+                data: progData,
+                borderColor: "#1A436E",
+                backgroundColor: "rgba(26,67,110,0.12)",
+                tension: 0.28,
+                fill: true,
+                borderWidth: 2.5
+              },
+              {
+                label: "Ejecutado Acum. (S/)",
+                data: ejecData,
+                borderColor: "#C89D2A",
+                backgroundColor: "rgba(200,157,42,0.12)",
+                tension: 0.28,
+                fill: false,
+                borderWidth: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textCol, font: { size: 11 } } } },
+            scales: {
+              x: { ticks: { color: textCol, font: { size: 10 } }, grid: { color: gridCol } },
+              y: { ticks: { color: textCol, font: { size: 10 } }, grid: { color: gridCol } }
+            }
+          }
+        });
+      }
+
+      const bCanvas = el("coFinBarChart");
+      if (bCanvas && typeof Chart !== "undefined") {
+        if (coFinBarChart) coFinBarChart.destroy();
+        coFinBarChart = new Chart(bCanvas.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: ["Obra Principal", "Adicionales", "Supervisión"],
+            datasets: [
+              {
+                label: "Monto Vigente (S/)",
+                data: [
+                  Number(m.effectiveOpSaldoEjec.toFixed(2)),
+                  Number(m.adBruto.toFixed(2)),
+                  Number(m.supMontoVigente.toFixed(2))
+                ],
+                backgroundColor: "#0F294A",
+                borderRadius: 6
+              },
+              {
+                label: "Ejecutado Acum. (S/)",
+                data: [
+                  Number(m.opEjecAcum.toFixed(2)),
+                  Number(m.adEjecAcum.toFixed(2)),
+                  Number(m.supEjecAcum.toFixed(2))
+                ],
+                backgroundColor: "#10B981",
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textCol, font: { size: 11 } } } },
+            scales: {
+              x: { ticks: { color: textCol, font: { size: 10 } }, grid: { display: false } },
+              y: { ticks: { color: textCol, font: { size: 10 } }, grid: { color: gridCol } }
+            }
+          }
+        });
+      }
+    }
+
+    function updateCoLiveParamBadges() {
+      if (!activeCoCui) return;
+      const co = getControlObra(activeCoCui);
+      const opOrigInput = el("coOpMontoOrig");
+      const opOrig = opOrigInput ? coNum(opOrigInput.value) : coNum(co.obraPrincipal.montoOriginal);
+      co.obraPrincipal = {
+        ...co.obraPrincipal,
+        montoOriginal: opOrig,
+        deductivoVinculante: coNum(el("coOpDeductivo")?.value),
+        adelantoDirecto: coNum(el("coOpAdelantoDirecto")?.value),
+        adelantoMateriales: coNum(el("coOpAdelantoMat")?.value)
+      };
+      const m = computeControlObraMetrics(co);
+      if (el("coOpCalcSaldoEjec")) el("coOpCalcSaldoEjec").textContent = fmtSoles(m.opSaldoEjec);
+      if (el("coOpCalcTotalAdel")) el("coOpCalcTotalAdel").textContent = fmtSoles(m.opTotalAdel);
+      if (el("coOpCalcGarantiaReq")) el("coOpCalcGarantiaReq").textContent = fmtSoles(m.opGarantiaReq);
+      if (el("coOpCalcEstado")) el("coOpCalcEstado").textContent = m.opEstado;
+
+      const selAd = activeCoAdicionalId ? m.adItems.find(a => a.id === activeCoAdicionalId) : null;
+      if (selAd) {
+        const bruto = coNum(el("coAdBruto")?.value);
+        const ded = coNum(el("coAdDeductivo")?.value);
+        const neto = bruto - ded;
+        const inc = opOrig > 0 ? (neto / opOrig) * 100 : 0;
+        const garReq = Math.max(0, neto * 0.10);
+        const dif = bruto - selAd.ejecAcum;
+        const salRet = Math.max(0, garReq - selAd.retFcAcum);
+        if (el("coAdCalcNeto")) el("coAdCalcNeto").textContent = fmtSoles(neto);
+        if (el("coAdCalcIncidencia")) el("coAdCalcIncidencia").textContent = fmtPct(inc) + (inc > 15 ? " ⚠ >15%" : "");
+        if (el("coAdCalcGarantiaReq")) el("coAdCalcGarantiaReq").textContent = fmtSoles(garReq);
+        if (el("coAdCalcDiferencia")) el("coAdCalcDiferencia").textContent = fmtSoles(dif);
+        if (el("coAdCalcSaldoRet")) el("coAdCalcSaldoRet").textContent = fmtSoles(salRet);
+      }
+    }
+
+    function renderControlObra() {
+      const select = el("coCuiSelect");
+      const emptyBox = el("coEmptyObrasBox");
+      const contentWrap = el("coContentWrap");
+      if (!select || !emptyBox || !contentWrap) return;
+
+      const obrasList = inversiones.filter(inv => getInvTipo(inv) === "OBRA");
+      if (obrasList.length === 0) {
+        select.innerHTML = `<option value="">Sin obras registradas</option>`;
+        emptyBox.classList.remove("hidden");
+        contentWrap.classList.add("hidden");
+        if (el("btnExportControlObraExcel")) el("btnExportControlObraExcel").classList.add("hidden");
+        if (el("coHeaderMeta")) el("coHeaderMeta").textContent = "Registre una inversión de tipo OBRA para usar este módulo.";
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      contentWrap.classList.remove("hidden");
+      if (el("btnExportControlObraExcel")) el("btnExportControlObraExcel").classList.remove("hidden");
+
+      if (!activeCoCui || !obrasList.some(o => String(o.cui).trim() === activeCoCui)) {
+        activeCoCui = String(obrasList[0].cui).trim();
+      }
+
+      select.innerHTML = obrasList.map(inv => {
+        const sel = String(inv.cui).trim() === activeCoCui ? "selected" : "";
+        return `<option value="${escapeHtml(inv.cui)}" ${sel}>CUI ${escapeHtml(inv.cui)} — ${escapeHtml(inv.nombre)}</option>`;
+      }).join("");
+
+      const editable = canEditCui(activeCoCui);
+      const permBadge = el("coPermissionBadge");
+      if (permBadge) {
+        permBadge.textContent = editable ? "Edición habilitada" : "Solo lectura";
+        permBadge.className = editable
+          ? "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold"
+          : "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold";
+      }
+
+      // Mostrar/ocultar formularios de creación y botones de guardado según permisos
+      ["coHitoContractForm", "coPrincipalValForm", "coAdicionalValForm", "coSupValForm",
+       "btnSaveCoPrincipalParams", "btnSaveCoAdicionalParams", "btnSaveCoSupParams",
+       "btnNewCoAdicional", "btnDeleteCoAdicional"].forEach(id => {
+        if (el(id)) el(id).classList.toggle("hidden", !editable);
+      });
+      document.querySelectorAll(".co-edit-field").forEach(inp => { inp.disabled = !editable; });
+
+      const co = getControlObra(activeCoCui);
+      const m = computeControlObraMetrics(co);
+      const op = co.obraPrincipal;
+      const sup = co.supervision;
+
+      // Badge contador en sub-pestaña Adicionales
+      const adBadge = el("coBadgeAdicionales");
+      if (adBadge) {
+        adBadge.textContent = m.adItems.length;
+        adBadge.classList.toggle("hidden", m.adItems.length === 0);
+      }
+
+      if (el("coHeaderMeta")) {
+        el("coHeaderMeta").textContent = [
+          op.contratista ? `Contratista: ${op.contratista}` : "Contratista sin definir",
+          op.contrato ? `Contrato: ${op.contrato}` : "Contrato s/n",
+          op.corte ? `Corte: ${op.corte}` : "Corte pendiente",
+          `Estado: ${m.opEstado}`
+        ].join(" · ");
+      }
+
+      // KPIs Resumen Ejecutivo
+      el("coKpiMontoVigente").textContent = fmtSoles(m.obraMontoVigenteNeto);
+      el("coKpiMontoVigenteSub").textContent = `Ejecutado Global: ${fmtPct(m.avanceGlobalObraPct)} (${fmtSoles(m.obraEjecAcum)})`;
+      el("coKpiSaldoAdelantos").textContent = fmtSoles(m.saldoAdelantosTotal);
+      el("coKpiSaldoAdelantosSub").textContent = `AD: ${fmtSoles(m.saldoAdFinal)} · AM: ${fmtSoles(m.saldoAmFinal)}`;
+      el("coKpiPenalidades").textContent = fmtSoles(m.opPenalTotal);
+      el("coKpiPenalidadesSub").textContent = `Uso tope: ${fmtPct(m.opPenalPct, 1)} · Saldo: ${fmtSoles(Math.max(0, m.obraTopePenal - m.opPenalTotal))}`;
+      el("coKpiSupervision").textContent = fmtSoles(m.supMontoVigente);
+      el("coKpiSupervisionSub").textContent = `Val.: ${fmtSoles(m.supEjecAcum)} · Pend.: ${fmtSoles(m.supSaldo)}`;
+
+      // Tabla 1: Resumen Financiero Consolidado
+      const adSummaryRows = m.adItems.length > 0
+        ? m.adItems.map(a => ({
+            cls: "",
+            name: `Obra — ${a.nombre} (Bruto)`,
+            orig: 0,
+            mod: a.bruto,
+            vig: a.bruto,
+            ejec: a.ejecAcum,
+            sal: a.saldoContrato,
+            pct: a.pctAvance,
+            ret: a.retFcAcum,
+            pen: 0,
+            tope: a.bruto * 0.10,
+            est: a.estado
+          }))
+        : [{ cls: "", name: "Obra — Adicionales (Sin registros)", orig: 0, mod: 0, vig: 0, ejec: 0, sal: 0, pct: 0, ret: 0, pen: 0, tope: 0, est: "SIN ADICIONALES" }];
+
+      const resRows = [
+        { cls: "", name: "Obra — Contrato Principal (Neto)", orig: m.opMontoOrig, mod: -m.effectiveDeductivo, vig: m.effectiveOpSaldoEjec, ejec: m.opEjecAcum, sal: m.effectiveOpSaldoContrato, pct: m.effectiveOpPctAvance, ret: m.opRetFcAcum, pen: m.opPenalTotal, tope: m.effectiveOpSaldoEjec * 0.10, est: m.opEstado },
+        ...adSummaryRows,
+        { cls: "bg-blue-50/70 font-bold", name: "SUBTOTAL EJECUCIÓN DE OBRA", orig: m.opMontoOrig, mod: m.adBruto - m.effectiveDeductivo, vig: m.obraMontoVigente, ejec: m.obraEjecAcum, sal: m.obraSaldoContrato, pct: m.avanceGlobalObraPct, ret: m.obraRetFcTotal, pen: m.opPenalTotal, tope: m.obraTopePenal, est: m.avanceGlobalObraPct >= 99.99 ? "CULMINADO" : "EN EJECUCIÓN" },
+        { cls: "", name: "Supervisión de Obra (Inc. Liq.)", orig: m.supOrigTotal, mod: m.supMayMonto, vig: m.supMontoVigente, ejec: m.supEjecAcum, sal: m.supSaldo, pct: m.supPctAvance, ret: m.supRetFcTotal, pen: m.supPenalTotal, tope: m.supTopePenal, est: m.supMontoVigente > 0 && m.supPctAvance >= 99.99 ? "CULMINADO" : "EN EJECUCIÓN" },
+        { cls: "bg-unac-dark/5 font-extrabold", name: "TOTAL INVERSIÓN (OBRA + SUPERVISIÓN)", orig: m.totalOrig, mod: m.totalModif, vig: m.totalVigente, ejec: m.totalEjec, sal: m.totalSaldo, pct: m.totalPct, ret: m.totalRetFc, pen: m.totalPenal, tope: m.totalTopePenal, est: m.totalPct >= 99.99 ? "CULMINADO" : "EN CURSO" }
+      ];
+      el("coResumenFinBody").innerHTML = resRows.map(r => `
+        <tr class="${r.cls}">
+          <td class="py-2.5 px-3 text-unac-dark">${escapeHtml(r.name)}</td>
+          <td class="py-2.5 px-2.5 text-right tabular-nums">${fmtSoles(r.orig)}</td>
+          <td class="py-2.5 px-2.5 text-right tabular-nums">${fmtSoles(r.mod)}</td>
+          <td class="py-2.5 px-2.5 text-right tabular-nums font-bold">${fmtSoles(r.vig)}</td>
+          <td class="py-2.5 px-2.5 text-right tabular-nums">${fmtSoles(r.ejec)}</td>
+          <td class="py-2.5 px-2.5 text-right tabular-nums">${fmtSoles(r.sal)}</td>
+          <td class="py-2.5 px-2 text-right tabular-nums font-bold">${fmtPct(r.pct, 1)}</td>
+          <td class="py-2.5 px-2.5 text-right tabular-nums">${fmtSoles(r.ret)}</td>
+          <td class="py-2.5 px-2.5 text-right tabular-nums text-red-700">${fmtSoles(r.pen)}</td>
+          <td class="py-2.5 px-2.5 text-right tabular-nums">${fmtSoles(r.tope)}</td>
+          <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[9.5px] font-bold">${escapeHtml(r.est)}</span></td>
+        </tr>
+      `).join("");
+
+      // Tabla 2: Hitos Contractuales
+      const hcBody = el("coHitosContractBody");
+      if (!co.hitosContractuales.length) {
+        hcBody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Aún no hay hitos contractuales ni actos resolutivos registrados para esta obra.</td></tr>`;
+      } else {
+        hcBody.innerHTML = co.hitosContractuales.map(hc => `
+          <tr class="hover:bg-slate-50/70 align-top">
+            <td class="py-2.5 px-3 font-bold text-unac-dark">${escapeHtml(hc.evento || "—")}</td>
+            <td class="py-2.5 px-2.5">${escapeHtml(hc.documento || "—")}</td>
+            <td class="py-2.5 px-2.5 whitespace-nowrap">${hc.fecha ? formatDatePE(hc.fecha) : "—"}</td>
+            <td class="py-2.5 px-2.5">${escapeHtml(hc.impactoPlazo || "—")}</td>
+            <td class="py-2.5 px-2.5">${escapeHtml(hc.periodo || "—")}</td>
+            <td class="py-2.5 px-2.5">${escapeHtml(hc.impactoEconomico || "—")}</td>
+            <td class="py-2.5 px-2.5">${escapeHtml(hc.detalle || "—")}</td>
+            <td class="py-2.5 px-2 text-center no-print">
+              ${editable ? `<button type="button" data-del-hc="${escapeHtml(hc.id)}" class="btn-del-co-hc px-2 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 text-[10px] font-bold">Eliminar</button>` : `<span class="text-slate-300">—</span>`}
+            </td>
+          </tr>
+        `).join("");
+        hcBody.querySelectorAll(".btn-del-co-hc").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const next = getControlObra(activeCoCui);
+            next.hitosContractuales = next.hitosContractuales.filter(x => x.id !== btn.dataset.delHc);
+            await saveControlObra(activeCoCui, next);
+          });
+        });
+      }
+
+      // Sub-tab 2: Obra Principal Params
+      el("coOpContratista").value = op.contratista || "";
+      el("coOpContrato").value = op.contrato || "";
+      el("coOpCorte").value = op.corte || "";
+      el("coOpMontoOrig").value = coNum(op.montoOriginal) || "";
+      el("coOpDeductivo").value = coNum(op.deductivoVinculante) || "";
+      el("coOpAdelantoDirecto").value = coNum(op.adelantoDirecto) || "";
+      el("coOpAdelantoMat").value = coNum(op.adelantoMateriales) || "";
+      el("coOpPlazoOrig").value = coNum(op.plazoOriginal) || "";
+      el("coOpPlazoVig").value = coNum(op.plazoVigente) || "";
+      el("coOpCalcSaldoEjec").textContent = fmtSoles(m.opSaldoEjec);
+      el("coOpCalcTotalAdel").textContent = fmtSoles(m.opTotalAdel);
+      el("coOpCalcGarantiaReq").textContent = fmtSoles(m.opGarantiaReq);
+      el("coOpCalcEstado").textContent = m.opEstado;
+
+      // Sub-tab 2: Obra Principal Valorizaciones
+      const opValBody = el("coPrincipalValsBody");
+      if (!m.opRows.length) {
+        opValBody.innerHTML = `<tr><td colspan="17" class="py-8 text-center text-slate-400">No hay valorizaciones mensuales registradas en el Contrato Principal.</td></tr>`;
+      } else {
+        const rowsHtml = m.opRows.map(r => `
+          <tr class="hover:bg-blue-50/40">
+            <td class="py-2 px-2 text-center font-bold text-unac-dark">${escapeHtml(r.numero)}</td>
+            <td class="py-2 px-2 whitespace-nowrap font-semibold">${escapeHtml(r.mes || "—")}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.progMes)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-slate-500">${fmtSoles(r.progAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums font-bold">${fmtSoles(r.ejecMes)}</td>
+            <td class="py-2 px-2 text-right tabular-nums font-bold text-unac-dark">${fmtSoles(r.ejecAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums font-bold text-emerald-700">${fmtPct(r.pctNeto, 1)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-slate-500">${fmtPct(r.pctOrig, 1)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.amortAd)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.amortAm)}</td>
+            <td class="py-2 px-2 text-right tabular-nums font-semibold">${fmtSoles(r.facturable)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.detraccion)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.retFc)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-red-700">${fmtSoles(r.penal)}${r.penal > 0 ? `<div class="text-[9px]">${escapeHtml(r.tipoPenal)}</div>` : ""}</td>
+            <td class="py-2 px-2 text-right tabular-nums font-bold">${fmtSoles(r.saldoNeto)}</td>
+            <td class="py-2 px-2 max-w-[160px] break-words">${escapeHtml(r.obs || "")}</td>
+            <td class="py-2 px-2 text-center no-print">
+              ${editable ? `<button type="button" data-del-opval="${escapeHtml(r.id)}" class="btn-del-opval px-1.5 py-0.5 rounded bg-red-50 hover:bg-red-100 text-red-700 text-[9.5px] font-bold">✕</button>` : `—`}
+            </td>
+          </tr>
+        `).join("");
+        const totalRow = `
+          <tr class="bg-unac-dark/5 font-extrabold border-t-2 border-slate-300">
+            <td colspan="2" class="py-2 px-2 text-unac-dark">TOTAL</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opProgAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">—</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opEjecAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opEjecAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtPct(m.opPctAvance, 1)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtPct(m.opMontoOrig > 0 ? (m.opEjecAcum / m.opMontoOrig) * 100 : 0, 1)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opAmortAdAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opAmortAmAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opFacturableTotal)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opDetraccionTotal)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opRetFcAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-red-700">${fmtSoles(m.opPenalTotal)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opSaldoNetoTotal)}</td>
+            <td colspan="2"></td>
+          </tr>
+        `;
+        opValBody.innerHTML = rowsHtml + totalRow;
+        opValBody.querySelectorAll(".btn-del-opval").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const next = getControlObra(activeCoCui);
+            next.obraPrincipalVals = next.obraPrincipalVals.filter(x => x.id !== btn.dataset.delOpval);
+            await saveControlObra(activeCoCui, next);
+          });
+        });
+      }
+
+      // Sub-tab 3: Adicionales (múltiples adicionales por obra)
+      el("coAdsTotBruto").textContent = fmtSoles(m.adBruto);
+      el("coAdsTotDeductivo").textContent = fmtSoles(m.adDed);
+      el("coAdsTotNeto").textContent = fmtSoles(m.adNeto);
+      el("coAdsTotIncidencia").textContent = fmtPct(m.adIncidenciaPct) + (m.adIncidenciaPct > 15 ? " ⚠ >15%" : "");
+      el("coAdsTotEjecutado").textContent = fmtSoles(m.adEjecAcum);
+
+      const adGlobalAlert = el("coAdicionalesGlobalAlertBox");
+      if (m.adIncidenciaPct > 15) {
+        adGlobalAlert.className = "rounded-xl border border-red-300 bg-red-50 text-red-800 p-3 text-xs font-semibold";
+        adGlobalAlert.textContent = `⚠ Alerta CGR: La incidencia acumulada de adicionales (${fmtPct(m.adIncidenciaPct)}) supera el tope del 15% respecto al monto contractual original.`;
+      } else {
+        adGlobalAlert.className = "hidden";
+        adGlobalAlert.textContent = "";
+      }
+
+      const adListBody = el("coAdicionalesListBody");
+      const adEmptyBox = el("coAdicionalesEmptyBox");
+      const adDetailWrap = el("coAdicionalDetailWrap");
+
+      if (!m.adItems.length) {
+        adListBody.innerHTML = "";
+        adEmptyBox.classList.remove("hidden");
+        adDetailWrap.classList.add("hidden");
+        activeCoAdicionalId = "";
+      } else {
+        adEmptyBox.classList.add("hidden");
+        adDetailWrap.classList.remove("hidden");
+        if (!activeCoAdicionalId || !m.adItems.some(a => a.id === activeCoAdicionalId)) {
+          activeCoAdicionalId = m.adItems[0].id;
+        }
+
+        const listRowsHtml = m.adItems.map(a => {
+          const isSel = a.id === activeCoAdicionalId;
+          return `
+            <tr class="${isSel ? "bg-blue-50/70" : "hover:bg-slate-50/80"} transition">
+              <td class="py-2 px-2.5 text-center font-extrabold text-unac-dark">${a.numero}</td>
+              <td class="py-2 px-2.5 font-bold text-unac-dark">${escapeHtml(a.nombre)}${isSel ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-unac-dark text-white text-[9px] font-bold">ABIERTO</span>` : ""}</td>
+              <td class="py-2 px-2.5 text-slate-600">${escapeHtml(a.resolucion || "—")}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(a.bruto)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(a.ded)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtSoles(a.neto)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums ${a.incidenciaPct > 15 ? "text-red-700 font-bold" : ""}">${fmtPct(a.incidenciaPct)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums font-bold text-unac-dark">${fmtSoles(a.ejecAcum)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums font-bold text-emerald-700">${fmtPct(a.pctAvance, 1)}</td>
+              <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[9.5px] font-bold">${escapeHtml(a.estado)}</span></td>
+              <td class="py-2 px-2.5 text-center no-print">
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" data-sel-ad="${escapeHtml(a.id)}" class="btn-sel-co-ad px-2 py-1 rounded ${isSel ? "bg-unac-dark text-white" : "bg-blue-50 hover:bg-blue-100 text-unac-mid"} text-[10px] font-bold">Ver / Editar</button>
+                  ${editable ? `<button type="button" data-del-ad="${escapeHtml(a.id)}" class="btn-del-co-ad px-1.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 text-[10px] font-bold">✕</button>` : ""}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        const listTotalRow = `
+          <tr class="bg-unac-dark/5 font-extrabold border-t-2 border-slate-300">
+            <td colspan="3" class="py-2 px-2.5 text-unac-dark">TOTAL ADICIONALES (${m.adItems.length})</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(m.adBruto)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(m.adDed)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(m.adNeto)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums ${m.adIncidenciaPct > 15 ? "text-red-700" : ""}">${fmtPct(m.adIncidenciaPct)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(m.adEjecAcum)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtPct(m.adPctAvance, 1)}</td>
+            <td colspan="2"></td>
+          </tr>
+        `;
+        adListBody.innerHTML = listRowsHtml + listTotalRow;
+
+        adListBody.querySelectorAll(".btn-sel-co-ad").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCoAdicionalId = btn.dataset.selAd;
+            renderControlObra();
+            const wrap = el("coAdicionalDetailWrap");
+            if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+        });
+        adListBody.querySelectorAll(".btn-del-co-ad").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const targetId = btn.dataset.delAd;
+            const target = m.adItems.find(x => x.id === targetId);
+            if (!confirm(`¿Eliminar "${target ? target.nombre : "este adicional"}" y todas sus valorizaciones?`)) return;
+            const next = getControlObra(activeCoCui);
+            next.adicionales = next.adicionales.filter(x => x.id !== targetId);
+            if (activeCoAdicionalId === targetId) activeCoAdicionalId = "";
+            await saveControlObra(activeCoCui, next);
+          });
+        });
+
+        // Poblar detalle del adicional seleccionado
+        const selAd = m.adItems.find(a => a.id === activeCoAdicionalId) || m.adItems[0];
+        el("coAdDetailTitle").textContent = `Parámetros — ${selAd.nombre}`;
+        el("coAdValsTitle").textContent = `Valorizaciones Mensuales — ${selAd.nombre}`;
+        el("coAdNumero").value = selAd.numero || 1;
+        el("coAdNombre").value = selAd.nombre || "";
+        el("coAdResolucion").value = selAd.resolucion || "";
+        el("coAdBruto").value = selAd.bruto || "";
+        el("coAdDeductivo").value = selAd.ded || "";
+        el("coAdCalcNeto").textContent = fmtSoles(selAd.neto);
+        el("coAdCalcIncidencia").textContent = fmtPct(selAd.incidenciaPct) + (selAd.incidenciaPct > 15 ? " ⚠ >15%" : "");
+        el("coAdCalcGarantiaReq").textContent = fmtSoles(selAd.garantiaReq);
+        el("coAdCalcDiferencia").textContent = fmtSoles(selAd.difBrutoEjec);
+        el("coAdCalcSaldoRet").textContent = fmtSoles(selAd.saldoRet);
+
+        const adAlert = el("coAdicionalAlertBox");
+        const alerts = [];
+        if (selAd.bruto > 0 && Math.abs(selAd.difBrutoEjec) > 0.01) {
+          alerts.push(`Diferencia técnica entre Bruto y Ejecutado en ${selAd.nombre}: ${fmtSoles(selAd.difBrutoEjec)}.`);
+        }
+        if (selAd.incidenciaPct > 15) {
+          alerts.push(`Alerta CGR: La incidencia neta de ${selAd.nombre} (${fmtPct(selAd.incidenciaPct)}) supera el tope del 15%.`);
+        }
+        if (alerts.length) {
+          adAlert.className = "rounded-xl border border-amber-300 bg-amber-50 text-amber-900 p-3 text-xs font-semibold";
+          adAlert.textContent = "⚠ " + alerts.join(" ");
+        } else {
+          adAlert.className = "hidden";
+          adAlert.textContent = "";
+        }
+
+        const adValBody = el("coAdicionalValsBody");
+        if (!selAd.rows.length) {
+          adValBody.innerHTML = `<tr><td colspan="12" class="py-8 text-center text-slate-400">No hay valorizaciones registradas para ${escapeHtml(selAd.nombre)}.</td></tr>`;
+        } else {
+          const rowsHtml = selAd.rows.map(r => `
+            <tr class="hover:bg-blue-50/40">
+              <td class="py-2 px-2.5 text-center font-bold">${escapeHtml(r.numero)}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap">${escapeHtml(r.mes || "—")}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.progMes)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums text-slate-500">${fmtSoles(r.progAcum)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtSoles(r.ejecMes)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums font-bold text-unac-dark">${fmtSoles(r.ejecAcum)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums text-emerald-700 font-bold">${fmtPct(r.pctBruto, 1)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.detraccion)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.retFc)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtSoles(r.saldoNeto)}</td>
+              <td class="py-2 px-2.5 max-w-[180px] break-words">${escapeHtml(r.obs || "")}</td>
+              <td class="py-2 px-2 text-center no-print">
+                ${editable ? `<button type="button" data-del-adval="${escapeHtml(r.id)}" class="btn-del-adval px-1.5 py-0.5 rounded bg-red-50 hover:bg-red-100 text-red-700 text-[9.5px] font-bold">✕</button>` : `—`}
+              </td>
+            </tr>
+          `).join("");
+          const totalRow = `
+            <tr class="bg-unac-dark/5 font-extrabold border-t-2 border-slate-300">
+              <td colspan="2" class="py-2 px-2.5 text-unac-dark">TOTAL</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(selAd.progAcum)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">—</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(selAd.ejecAcum)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(selAd.ejecAcum)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtPct(selAd.pctAvance, 1)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(selAd.detracTotal)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(selAd.retFcAcum)}</td>
+              <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(selAd.saldoNetoTotal)}</td>
+              <td colspan="2"></td>
+            </tr>
+          `;
+          adValBody.innerHTML = rowsHtml + totalRow;
+          adValBody.querySelectorAll(".btn-del-adval").forEach(btn => {
+            btn.addEventListener("click", async () => {
+              const next = getControlObra(activeCoCui);
+              const idx = next.adicionales.findIndex(x => x.id === selAd.id);
+              if (idx >= 0) {
+                next.adicionales[idx].vals = (next.adicionales[idx].vals || []).filter(x => x.id !== btn.dataset.delAdval);
+                await saveControlObra(activeCoCui, next);
+              }
+            });
+          });
+        }
+      }
+
+      // Sub-tab 4: Supervisión
+      el("coSupConsultor").value = sup.consultor || "";
+      el("coSupContrato").value = sup.contrato || "";
+      el("coSupEjecPlazo").value = coNum(sup.ejecPlazo) || "";
+      el("coSupEjecTarifa").value = coNum(sup.ejecTarifa) || "";
+      el("coSupEjecMonto").value = coNum(sup.ejecMonto) || "";
+      el("coSupLiqPlazo").value = coNum(sup.liqPlazo) || "";
+      el("coSupLiqMonto").value = coNum(sup.liqMonto) || "";
+      el("coSupMayPlazo").value = coNum(sup.mayPlazo) || "";
+      el("coSupMayTarifa").value = coNum(sup.mayTarifa) || "";
+      el("coSupMayMonto").value = coNum(sup.mayMonto) || "";
+
+      const supResRows = [
+        { name: "Etapa Ejecución", monto: m.supEjecMonto, ejec: m.supRubroEjec, retReq: m.supEjecMonto * 0.10, retAp: m.supRubroEjecRet },
+        { name: "Etapa Liquidación (Suma Alzada)", monto: m.supLiqMonto, ejec: m.supRubroLiq, retReq: m.supLiqMonto * 0.10, retAp: m.supRubroLiqRet },
+        { name: "Mayores Prestaciones (Adic.)", monto: m.supMayMonto, ejec: m.supRubroMay, retReq: m.supMayMonto * 0.10, retAp: m.supRubroMayRet },
+        { name: "TOTAL SUPERVISIÓN", monto: m.supMontoVigente, ejec: m.supEjecAcum, retReq: m.supMontoVigente * 0.10, retAp: m.supRetFcTotal, isTotal: true }
+      ];
+      el("coSupResumenBody").innerHTML = supResRows.map(r => `
+        <tr class="${r.isTotal ? "bg-unac-dark/5 font-extrabold border-t-2 border-slate-300" : ""}">
+          <td class="py-2 px-3 text-unac-dark">${escapeHtml(r.name)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.monto)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.ejec)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(Math.max(0, r.monto - r.ejec))}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtPct(r.monto > 0 ? (r.ejec / r.monto) * 100 : 0, 1)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.retReq)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.retAp)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(Math.max(0, r.retReq - r.retAp))}</td>
+        </tr>
+      `).join("");
+
+      const supValBody = el("coSupValsBody");
+      if (!m.supRows.length) {
+        supValBody.innerHTML = `<tr><td colspan="12" class="py-8 text-center text-slate-400">No hay valorizaciones registradas para Supervisión.</td></tr>`;
+      } else {
+        const rowsHtml = m.supRows.map(r => `
+          <tr class="hover:bg-blue-50/40">
+            <td class="py-2 px-2 text-center font-bold">${escapeHtml(r.numero)}</td>
+            <td class="py-2 px-2 whitespace-nowrap">${escapeHtml(r.periodo || "—")}</td>
+            <td class="py-2 px-2">${escapeHtml(r.rubro)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${r.dias}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.tarifa)}</td>
+            <td class="py-2 px-2 text-right tabular-nums font-bold">${fmtSoles(r.ejecMes)}</td>
+            <td class="py-2 px-2 text-right tabular-nums font-bold text-unac-dark">${fmtSoles(r.ejecAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.retFc)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-red-700">${fmtSoles(r.penal)}</td>
+            <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[9.5px] font-bold">${escapeHtml(r.estadoPago)}</span></td>
+            <td class="py-2 px-2 max-w-[160px] break-words">${escapeHtml(r.obs || "")}</td>
+            <td class="py-2 px-2 text-center no-print">
+              ${editable ? `<button type="button" data-del-supval="${escapeHtml(r.id)}" class="btn-del-supval px-1.5 py-0.5 rounded bg-red-50 hover:bg-red-100 text-red-700 text-[9.5px] font-bold">✕</button>` : `—`}
+            </td>
+          </tr>
+        `).join("");
+        const totalRow = `
+          <tr class="bg-unac-dark/5 font-extrabold border-t-2 border-slate-300">
+            <td colspan="5" class="py-2 px-2 text-unac-dark">TOTAL</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.supEjecAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.supEjecAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.supRetFcTotal)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-red-700">${fmtSoles(m.supPenalTotal)}</td>
+            <td colspan="3"></td>
+          </tr>
+        `;
+        supValBody.innerHTML = rowsHtml + totalRow;
+        supValBody.querySelectorAll(".btn-del-supval").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const next = getControlObra(activeCoCui);
+            next.supervisionVals = next.supervisionVals.filter(x => x.id !== btn.dataset.delSupval);
+            await saveControlObra(activeCoCui, next);
+          });
+        });
+      }
+
+      // Sub-tab 5A: Control de Amortización de Adelantos
+      const adelBody = el("coAdelantosBody");
+      if (!m.opRows.length) {
+        adelBody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">Registre valorizaciones en Obra Principal para ver el control de amortización de adelantos.</td></tr>`;
+      } else {
+        adelBody.innerHTML = m.opRows.map(r => `
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-2 px-2.5 text-center font-bold">${escapeHtml(r.numero)}</td>
+            <td class="py-2 px-2.5">${escapeHtml(r.mes || "—")}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.amortAd)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.amortAdAcum)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtSoles(r.saldoAd)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.amortAm)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.amortAmAcum)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtSoles(r.saldoAm)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums font-extrabold text-amber-800">${fmtSoles(r.saldoTotalAdel)}</td>
+            <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded text-[9.5px] font-bold ${r.saldoTotalAdel <= 0.01 ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}">${escapeHtml(r.estadoAdel)}</span></td>
+          </tr>
+        `).join("");
+      }
+
+      // Sub-tab 5B: Retenciones Garantía FC 10%
+      const gAdRows = m.adItems.length > 0
+        ? m.adItems.map(a => ({ name: `Obra — ${a.nombre} (Neto)`, base: Math.max(0, a.neto), req: a.garantiaReq, ret: a.retFcAcum }))
+        : [{ name: "Obra — Adicionales Neto", base: 0, req: 0, ret: 0 }];
+      const gRows = [
+        { name: "Obra — Contrato Principal", base: m.opMontoOrig, req: m.opGarantiaReq, ret: m.opRetFcAcum },
+        ...gAdRows,
+        { name: "Supervisión — Contrato Original", base: m.supOrigTotal, req: m.supOrigRetReq, ret: m.supOrigRetAplicada },
+        { name: "Supervisión — Mayores Prestaciones", base: m.supMayMonto, req: m.supMayRetReq, ret: m.supRubroMayRet }
+      ];
+      const gTotBase = gRows.reduce((a, b) => a + b.base, 0);
+      const gTotReq = gRows.reduce((a, b) => a + b.req, 0);
+      const gTotRet = gRows.reduce((a, b) => a + b.ret, 0);
+      const makeGRow = (r, isTotal = false) => {
+        const sal = Math.max(0, r.req - r.ret);
+        const pct = r.req > 0 ? (r.ret / r.req) * 100 : 100;
+        const est = r.req <= 0 ? "NO APLICA" : (sal <= 0.01 ? "CUBIERTO 100%" : "PENDIENTE");
+        return `
+          <tr class="${isTotal ? "bg-unac-dark/5 font-extrabold border-t-2 border-slate-300" : ""}">
+            <td class="py-2 px-3 text-unac-dark">${escapeHtml(r.name)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.base)}</td>
+            <td class="py-2 px-2.5 text-center">10%</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.req)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.ret)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtSoles(sal)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtPct(Math.min(100, pct), 1)}</td>
+            <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded text-[9.5px] font-bold ${est === "CUBIERTO 100%" ? "bg-emerald-50 text-emerald-700" : est === "NO APLICA" ? "bg-slate-100 text-slate-600" : "bg-amber-50 text-amber-800"}">${est}</span></td>
+          </tr>
+        `;
+      };
+      el("coGarantiasBody").innerHTML = gRows.map(r => makeGRow(r)).join("") + makeGRow({ name: "TOTAL GARANTÍAS FC", base: gTotBase, req: gTotReq, ret: gTotRet }, true);
+
+      // Sub-tab 5C: Penalidades vs Tope Legal 10%
+      const pRows = [
+        { name: "Ejecutor de Obra (Contratista)", vig: m.obraMontoVigenteNeto, tope: m.obraTopePenal, mora: m.opPenalMora, otras: m.opPenalOtra, tot: m.opPenalTotal, pct: m.opPenalPct, riesgo: m.opRiesgo },
+        { name: "Supervisión de Obra (Consultor)", vig: m.supMontoVigente, tope: m.supTopePenal, mora: m.supPenalMora, otras: m.supPenalOtra, tot: m.supPenalTotal, pct: m.supPenalPct, riesgo: m.supRiesgo },
+        { name: "TOTAL CONSOLIDADO", vig: m.obraMontoVigenteNeto + m.supMontoVigente, tope: m.totalTopePenal, mora: m.opPenalMora + m.supPenalMora, otras: m.opPenalOtra + m.supPenalOtra, tot: m.totalPenal, pct: m.totalPenalPct, riesgo: m.totalRiesgo, isTotal: true }
+      ];
+      el("coPenalidadesBody").innerHTML = pRows.map(r => `
+        <tr class="${r.isTotal ? "bg-unac-dark/5 font-extrabold border-t-2 border-slate-300" : ""}">
+          <td class="py-2 px-3 text-unac-dark">${escapeHtml(r.name)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.vig)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.tope)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.mora)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.otras)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums font-bold text-red-700">${fmtSoles(r.tot)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtPct(r.pct, 1)}</td>
+          <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(Math.max(0, r.tope - r.tot))}</td>
+          <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded border text-[9.5px] font-extrabold ${r.riesgo.cls}">${escapeHtml(r.riesgo.label)}</span></td>
+        </tr>
+      `).join("");
+
+      setControlObraSubTab(activeCoSubTab);
+      if (activeCoSubTab === "resumen") renderControlObraCharts(m);
+    }
+
+    function exportControlObraToExcel() {
+      if (!activeCoCui) return showToast("Seleccione una obra para exportar");
+      if (typeof XLSX === "undefined") {
+        return showToast("La librería Excel (SheetJS) no está disponible sin conexión");
+      }
+      const co = getControlObra(activeCoCui);
+      const m = computeControlObraMetrics(co);
+      const wb = XLSX.utils.book_new();
+
+      // Hoja 1: RESUMEN_EJECUTIVO
+      const s1 = [
+        ["RESUMEN EJECUTIVO — CONTROL DE OBRA", `CUI ${activeCoCui}`],
+        ["Obra", getInvName(activeCoCui)],
+        ["Contratista", co.obraPrincipal.contratista || ""],
+        ["N.° Contrato", co.obraPrincipal.contrato || ""],
+        ["Corte / Mes", co.obraPrincipal.corte || ""],
+        [],
+        ["Componente", "Monto Original", "Modific. Netas", "Monto Vigente", "Ejecutado Acum.", "Saldo Contractual", "% Avance", "Retención FC 10%", "Penalidades", "Tope Penal. 10%", "Situación"],
+        ["Obra — Contrato Principal (Neto)", m.opMontoOrig, -m.effectiveDeductivo, m.effectiveOpSaldoEjec, m.opEjecAcum, m.effectiveOpSaldoContrato, Number(m.effectiveOpPctAvance.toFixed(2)), m.opRetFcAcum, m.opPenalTotal, m.effectiveOpSaldoEjec * 0.1, m.opEstado],
+        ...(m.adItems.length
+          ? m.adItems.map(a => [`Obra — ${a.nombre} (Bruto)`, 0, a.bruto, a.bruto, a.ejecAcum, a.saldoContrato, Number(a.pctAvance.toFixed(2)), a.retFcAcum, 0, a.bruto * 0.1, a.estado])
+          : [["Obra — Adicionales (Sin registros)", 0, 0, 0, 0, 0, 0, 0, 0, 0, "SIN ADICIONALES"]]),
+        ["SUBTOTAL EJECUCIÓN DE OBRA", m.opMontoOrig, m.adBruto - m.effectiveDeductivo, m.obraMontoVigente, m.obraEjecAcum, m.obraSaldoContrato, Number(m.avanceGlobalObraPct.toFixed(2)), m.obraRetFcTotal, m.opPenalTotal, m.obraTopePenal, m.avanceGlobalObraPct >= 99.99 ? "CULMINADO" : "EN EJECUCIÓN"],
+        ["Supervisión de Obra (Inc. Liq.)", m.supOrigTotal, m.supMayMonto, m.supMontoVigente, m.supEjecAcum, m.supSaldo, Number(m.supPctAvance.toFixed(2)), m.supRetFcTotal, m.supPenalTotal, m.supTopePenal, m.supMontoVigente > 0 && m.supPctAvance >= 99.99 ? "CULMINADO" : "EN EJECUCIÓN"],
+        ["TOTAL INVERSIÓN", m.totalOrig, m.totalModif, m.totalVigente, m.totalEjec, m.totalSaldo, Number(m.totalPct.toFixed(2)), m.totalRetFc, m.totalPenal, m.totalTopePenal, m.totalPct >= 99.99 ? "CULMINADO" : "EN CURSO"],
+        [],
+        ["HITOS CONTRACTUALES Y ACTOS RESOLUTIVOS"],
+        ["Evento / Hito", "Documento Aprobación", "Fecha Doc.", "Impacto Plazo", "Periodo / Vigencia", "Impacto Económico", "Alcance / Detalle"],
+        ...co.hitosContractuales.map(h => [h.evento, h.documento, h.fecha, h.impactoPlazo, h.periodo, h.impactoEconomico, h.detalle])
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s1), "RESUMEN_EJECUTIVO");
+
+      // Hoja 2: OBRA_PRINCIPAL
+      const s2 = [
+        ["PARÁMETROS CONTRACTUALES — OBRA PRINCIPAL"],
+        ["Contratista", co.obraPrincipal.contratista || "", "N.° Contrato", co.obraPrincipal.contrato || "", "Corte", co.obraPrincipal.corte || ""],
+        ["Monto Original", m.opMontoOrig, "Deductivo Vinc.", m.opDeductivo, "Saldo Ejecutable", m.opSaldoEjec],
+        ["Adelanto Directo (10%)", m.opAd, "Adelanto Mat. (20%)", m.opAm, "Total Adelantos", m.opTotalAdel],
+        ["Plazo Original (d.c.)", coNum(co.obraPrincipal.plazoOriginal), "Plazo Vigente (d.c.)", coNum(co.obraPrincipal.plazoVigente), "Garantía FC Req.", m.opGarantiaReq],
+        [],
+        ["Val. N.°", "Mes", "Programado Mes", "Programado Acum.", "Ejecutado Mes", "Ejecutado Acum.", "% s/ Neto", "% s/ Orig.", "Amort. AD", "Amort. AM", "Facturable", "Detracción 4%", "Retención FC", "Penalidad", "Tipo Penal.", "Saldo Neto", "Observaciones"],
+        ...m.opRows.map(r => [r.numero, r.mes, r.progMes, r.progAcum, r.ejecMes, r.ejecAcum, Number(r.pctNeto.toFixed(2)), Number(r.pctOrig.toFixed(2)), r.amortAd, r.amortAm, r.facturable, r.detraccion, r.retFc, r.penal, r.tipoPenal, r.saldoNeto, r.obs || ""])
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s2), "OBRA_PRINCIPAL");
+
+      // Hoja 3: OBRA_ADICIONALES
+      const s3 = [
+        ["RESUMEN CONSOLIDADO — ADICIONALES DE OBRA"],
+        ["N.°", "Nombre / Concepto", "Resolución / Fecha", "Bruto", "Deductivo Vinc.", "Neto", "Incidencia (%)", "Garantía FC (10%)", "Ejecutado Acum.", "Saldo", "% Avance", "Estado"],
+        ...m.adItems.map(a => [a.numero, a.nombre, a.resolucion, a.bruto, a.ded, a.neto, Number(a.incidenciaPct.toFixed(2)), a.garantiaReq, a.ejecAcum, a.saldoContrato, Number(a.pctAvance.toFixed(2)), a.estado]),
+        ["TOTAL", `${m.adItems.length} adicional(es)`, "", m.adBruto, m.adDed, m.adNeto, Number(m.adIncidenciaPct.toFixed(2)), m.adGarantiaReq, m.adEjecAcum, m.adSaldoContrato, Number(m.adPctAvance.toFixed(2)), m.adEstado],
+        [],
+        ["VALORIZACIONES MENSUALES POR ADICIONAL"],
+        ["Adicional", "Val. Adic.", "Mes", "Programado Mes", "Programado Acum.", "Ejecutado Mes", "Ejecutado Acum.", "% s/ Bruto", "Detracción 4%", "Retención FC", "Saldo Neto", "Observación"],
+        ...m.adItems.flatMap(a => a.rows.map(r => [a.nombre, r.numero, r.mes, r.progMes, r.progAcum, r.ejecMes, r.ejecAcum, Number(r.pctBruto.toFixed(2)), r.detraccion, r.retFc, r.saldoNeto, r.obs || ""]))
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s3), "OBRA_ADICIONALES");
+
+      // Hoja 4: SUPERVISION
+      const s4 = [
+        ["ESTRUCTURA ECONÓMICA — SUPERVISIÓN"],
+        ["Consultor", co.supervision.consultor || "", "N.° Contrato", co.supervision.contrato || ""],
+        ["Ejecución (Monto)", m.supEjecMonto, "Liquidación (Monto)", m.supLiqMonto, "Mayores Prestaciones", m.supMayMonto, "Total Vigente", m.supMontoVigente],
+        [],
+        ["Val. N.°", "Periodo", "Rubro Contractual", "Días Val.", "Tarifa Diaria", "Ejecutado Mes", "Ejecutado Acum.", "Retención FC", "Penalidad", "Estado Pago", "Observaciones"],
+        ...m.supRows.map(r => [r.numero, r.periodo, r.rubro, r.dias, r.tarifa, r.ejecMes, r.ejecAcum, r.retFc, r.penal, r.estadoPago, r.obs || ""])
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s4), "SUPERVISION");
+
+      // Hoja 5: ADELANTOS_GARANT_PENAL
+      const s5 = [
+        ["A. CONTROL DE AMORTIZACIÓN DE ADELANTOS (AD y AM)"],
+        ["Val.", "Mes", "Amort. AD Mes", "Amort. AD Acum.", "Saldo AD", "Amort. AM Mes", "Amort. AM Acum.", "Saldo AM", "Saldo Total", "Estado"],
+        ...m.opRows.map(r => [r.numero, r.mes, r.amortAd, r.amortAdAcum, r.saldoAd, r.amortAm, r.amortAmAcum, r.saldoAm, r.saldoTotalAdel, r.estadoAdel]),
+        [],
+        ["B. CONTROL DE RETENCIONES FC (10%)"],
+        ["Componente", "Base", "Exigible 10%", "Retenido", "Saldo"],
+        ["Obra Principal", m.opMontoOrig, m.opGarantiaReq, m.opRetFcAcum, Math.max(0, m.opGarantiaReq - m.opRetFcAcum)],
+        ...(m.adItems.length
+          ? m.adItems.map(a => [`Obra ${a.nombre} Neto`, Math.max(0, a.neto), a.garantiaReq, a.retFcAcum, Math.max(0, a.garantiaReq - a.retFcAcum)])
+          : [["Obra Adicionales Neto", 0, 0, 0, 0]]),
+        ["Supervisión Original", m.supOrigTotal, m.supOrigRetReq, m.supOrigRetAplicada, Math.max(0, m.supOrigRetReq - m.supOrigRetAplicada)],
+        ["Supervisión Mayores Prest.", m.supMayMonto, m.supMayRetReq, m.supRubroMayRet, Math.max(0, m.supMayRetReq - m.supRubroMayRet)],
+        [],
+        ["C. CONTROL DE PENALIDADES VS. TOPE LEGAL 10%"],
+        ["Sujeto", "Monto Vigente", "Tope 10%", "Mora", "Otras", "Total", "% Usado", "Saldo Hasta Tope", "Riesgo"],
+        ["Ejecutor de Obra", m.obraMontoVigenteNeto, m.obraTopePenal, m.opPenalMora, m.opPenalOtra, m.opPenalTotal, Number(m.opPenalPct.toFixed(2)), Math.max(0, m.obraTopePenal - m.opPenalTotal), m.opRiesgo.label],
+        ["Supervisión de Obra", m.supMontoVigente, m.supTopePenal, m.supPenalMora, m.supPenalOtra, m.supPenalTotal, Number(m.supPenalPct.toFixed(2)), Math.max(0, m.supTopePenal - m.supPenalTotal), m.supRiesgo.label]
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s5), "ADELANTOS_GARANT_PENAL");
+
+      XLSX.writeFile(wb, `Control_Obra_CUI_${activeCoCui}.xlsx`);
+      showToast(`Excel de 5 hojas descargado (CUI ${activeCoCui})`);
+    }
+
+    // Eventos del Módulo Control de Obra
+    document.querySelectorAll(".co-subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => setControlObraSubTab(btn.dataset.coTab));
+    });
+    if (el("coCuiSelect")) {
+      el("coCuiSelect").addEventListener("change", () => {
+        activeCoCui = el("coCuiSelect").value;
+        activeCoAdicionalId = "";
+        renderControlObra();
+      });
+    }
+    if (el("btnBackToCartera")) el("btnBackToCartera").addEventListener("click", () => switchTab("cartera"));
+    if (el("btnExportControlObraExcel")) el("btnExportControlObraExcel").addEventListener("click", exportControlObraToExcel);
+
+    ["coOpMontoOrig", "coOpDeductivo", "coOpAdelantoDirecto", "coOpAdelantoMat", "coAdBruto", "coAdDeductivo"].forEach(id => {
+      if (el(id)) el(id).addEventListener("input", updateCoLiveParamBadges);
+    });
+
+    if (el("coHitoContractForm")) {
+      el("coHitoContractForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!activeCoCui || !canEditCui(activeCoCui)) return;
+        const next = getControlObra(activeCoCui);
+        next.hitosContractuales.push({
+          id: "hc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          evento: el("coHcEvento").value.trim(),
+          documento: el("coHcDoc").value.trim(),
+          fecha: el("coHcFecha").value,
+          impactoPlazo: el("coHcPlazo").value.trim(),
+          periodo: el("coHcPeriodo").value.trim(),
+          impactoEconomico: el("coHcEconomico").value.trim(),
+          detalle: el("coHcDetalle").value.trim()
+        });
+        e.target.reset();
+        await saveControlObra(activeCoCui, next);
+      });
+    }
+
+    if (el("coPrincipalParamsForm")) {
+      el("coPrincipalParamsForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!activeCoCui || !canEditCui(activeCoCui)) return;
+        const next = getControlObra(activeCoCui);
+        next.obraPrincipal = {
+          contratista: el("coOpContratista").value.trim(),
+          contrato: el("coOpContrato").value.trim(),
+          corte: el("coOpCorte").value.trim(),
+          montoOriginal: coNum(el("coOpMontoOrig").value),
+          deductivoVinculante: coNum(el("coOpDeductivo").value),
+          adelantoDirecto: coNum(el("coOpAdelantoDirecto").value),
+          adelantoMateriales: coNum(el("coOpAdelantoMat").value),
+          plazoOriginal: coNum(el("coOpPlazoOrig").value),
+          plazoVigente: coNum(el("coOpPlazoVig").value)
+        };
+        await saveControlObra(activeCoCui, next);
+      });
+    }
+
+    if (el("coPrincipalValForm")) {
+      el("coPrincipalValForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!activeCoCui || !canEditCui(activeCoCui)) return;
+        const next = getControlObra(activeCoCui);
+        next.obraPrincipalVals.push({
+          id: "opv-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          numero: coNum(el("coOpValNum").value),
+          mes: el("coOpValMes").value.trim(),
+          programado: coNum(el("coOpValProg").value),
+          ejecutado: coNum(el("coOpValEjec").value),
+          amortAd: coNum(el("coOpValAmortAd").value),
+          amortAm: coNum(el("coOpValAmortAm").value),
+          retencionFc: coNum(el("coOpValRetFc").value),
+          penalidad: coNum(el("coOpValPenal").value),
+          tipoPenalidad: el("coOpValTipoPenal").value,
+          obs: el("coOpValObs").value.trim()
+        });
+        e.target.reset();
+        await saveControlObra(activeCoCui, next);
+      });
+    }
+
+    if (el("btnNewCoAdicional")) {
+      el("btnNewCoAdicional").addEventListener("click", async () => {
+        if (!activeCoCui || !canEditCui(activeCoCui)) return;
+        const next = getControlObra(activeCoCui);
+        const maxNum = next.adicionales.reduce((mx, x) => Math.max(mx, coNum(x.numero)), 0);
+        const nextNum = maxNum + 1;
+        const newId = "ad-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+        next.adicionales.push({
+          id: newId,
+          numero: nextNum,
+          nombre: "Adicional N.° " + String(nextNum).padStart(2, "0"),
+          resolucion: "",
+          montoBruto: 0,
+          deductivoVinculante: 0,
+          vals: []
+        });
+        activeCoAdicionalId = newId;
+        await saveControlObra(activeCoCui, next);
+        const nameInp = el("coAdNombre");
+        if (nameInp) nameInp.focus();
+      });
+    }
+
+    if (el("btnDeleteCoAdicional")) {
+      el("btnDeleteCoAdicional").addEventListener("click", async () => {
+        if (!activeCoCui || !activeCoAdicionalId || !canEditCui(activeCoCui)) return;
+        const next = getControlObra(activeCoCui);
+        const target = next.adicionales.find(x => x.id === activeCoAdicionalId);
+        if (!target) return;
+        if (!confirm(`¿Eliminar "${target.nombre}" y todas sus valorizaciones?`)) return;
+        next.adicionales = next.adicionales.filter(x => x.id !== activeCoAdicionalId);
+        activeCoAdicionalId = "";
+        await saveControlObra(activeCoCui, next);
+      });
+    }
+
+    if (el("coAdicionalParamsForm")) {
+      el("coAdicionalParamsForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!activeCoCui || !activeCoAdicionalId || !canEditCui(activeCoCui)) return;
+        const next = getControlObra(activeCoCui);
+        const idx = next.adicionales.findIndex(x => x.id === activeCoAdicionalId);
+        if (idx < 0) return;
+        const num = coNum(el("coAdNumero").value) || 1;
+        next.adicionales[idx] = {
+          ...next.adicionales[idx],
+          numero: num,
+          nombre: el("coAdNombre").value.trim() || ("Adicional N.° " + String(num).padStart(2, "0")),
+          resolucion: el("coAdResolucion").value.trim(),
+          montoBruto: coNum(el("coAdBruto").value),
+          deductivoVinculante: coNum(el("coAdDeductivo").value)
+        };
+        await saveControlObra(activeCoCui, next);
+      });
+    }
+
+    if (el("coAdicionalValForm")) {
+      el("coAdicionalValForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!activeCoCui || !activeCoAdicionalId || !canEditCui(activeCoCui)) return;
+        const next = getControlObra(activeCoCui);
+        const idx = next.adicionales.findIndex(x => x.id === activeCoAdicionalId);
+        if (idx < 0) return;
+        if (!Array.isArray(next.adicionales[idx].vals)) next.adicionales[idx].vals = [];
+        next.adicionales[idx].vals.push({
+          id: "adv-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          numero: coNum(el("coAdValNum").value),
+          mes: el("coAdValMes").value.trim(),
+          programado: coNum(el("coAdValProg").value),
+          ejecutado: coNum(el("coAdValEjec").value),
+          retencionFc: coNum(el("coAdValRetFc").value),
+          obs: el("coAdValObs").value.trim()
+        });
+        e.target.reset();
+        await saveControlObra(activeCoCui, next);
+      });
+    }
+
+    if (el("coSupParamsForm")) {
+      el("coSupParamsForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!activeCoCui || !canEditCui(activeCoCui)) return;
+        const next = getControlObra(activeCoCui);
+        next.supervision = {
+          consultor: el("coSupConsultor").value.trim(),
+          contrato: el("coSupContrato").value.trim(),
+          ejecPlazo: coNum(el("coSupEjecPlazo").value),
+          ejecTarifa: coNum(el("coSupEjecTarifa").value),
+          ejecMonto: coNum(el("coSupEjecMonto").value),
+          liqPlazo: coNum(el("coSupLiqPlazo").value),
+          liqMonto: coNum(el("coSupLiqMonto").value),
+          mayPlazo: coNum(el("coSupMayPlazo").value),
+          mayTarifa: coNum(el("coSupMayTarifa").value),
+          mayMonto: coNum(el("coSupMayMonto").value)
+        };
+        await saveControlObra(activeCoCui, next);
+      });
+    }
+
+    if (el("coSupValForm")) {
+      el("coSupValForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!activeCoCui || !canEditCui(activeCoCui)) return;
+        const next = getControlObra(activeCoCui);
+        next.supervisionVals.push({
+          id: "supv-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          numero: coNum(el("coSupValNum").value),
+          periodo: el("coSupValPeriodo").value.trim(),
+          rubro: el("coSupValRubro").value,
+          dias: coNum(el("coSupValDias").value),
+          tarifa: coNum(el("coSupValTarifa").value),
+          ejecutado: coNum(el("coSupValEjec").value),
+          retencionFc: coNum(el("coSupValRetFc").value),
+          penalidad: coNum(el("coSupValPenal").value),
+          estadoPago: el("coSupValEstado").value,
+          obs: el("coSupValObs").value.trim()
+        });
+        e.target.reset();
+        await saveControlObra(activeCoCui, next);
       });
     }
 
