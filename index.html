@@ -1505,7 +1505,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.0</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.1</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1524,7 +1524,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.0</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.1</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">22/12/2026</span>
                   </div>
                 </div>
@@ -1633,6 +1633,42 @@
 
             <!-- SUB-PESTAÑA 1: RESUMEN EJECUTIVO -->
             <div id="co-pane-resumen" class="co-pane space-y-5">
+              <!-- Estado Contrato Principal y Modalidades de Garantía -->
+              <div id="coResEstadoGarantiasCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                  <div id="coResEstadoBox" class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Estado Contrato Principal</span>
+                      <span id="coResEstadoBadge" class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-emerald-100 text-emerald-700 border-emerald-300">EN EJECUCIÓN</span>
+                    </div>
+                    <select id="coResEstadoSelect" class="co-edit-field no-print w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-unac-dark focus:border-unac-mid focus:outline-none">
+                      <option value="EN EJECUCIÓN">EN EJECUCIÓN</option>
+                      <option value="PARALIZADO">PARALIZADO</option>
+                      <option value="SUSPENDIDO">SUSPENDIDO</option>
+                      <option value="CULMINADO">CULMINADO</option>
+                    </select>
+                  </div>
+
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-1.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Adelanto Directo (10%)</div>
+                    <div id="coResAdMonto" class="text-base font-extrabold text-unac-dark">S/ 0.00</div>
+                    <div><span id="coResAdModBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold bg-slate-100 text-slate-600 border-slate-200">No aplica</span></div>
+                  </div>
+
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-1.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Adelanto de Materiales (20%)</div>
+                    <div id="coResAmMonto" class="text-base font-extrabold text-unac-dark">S/ 0.00</div>
+                    <div><span id="coResAmModBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold bg-slate-100 text-slate-600 border-slate-200">No aplica</span></div>
+                  </div>
+
+                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-1.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Garantía Fiel Cumplimiento (10%)</div>
+                    <div id="coResFcMonto" class="text-base font-extrabold text-indigo-800">S/ 0.00</div>
+                    <div><span id="coResFcModBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold bg-amber-50 text-amber-800 border-amber-200">Retención</span></div>
+                  </div>
+                </div>
+              </div>
+
               <!-- 4 KPI Cards -->
               <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-unac-mid p-4 space-y-1">
@@ -1856,6 +1892,38 @@
                     <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Plazo Vigente (d.c.)</label>
                     <input id="coOpPlazoVig" type="number" step="1" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0" />
                   </div>
+                  <div>
+                    <label for="coOpEstado" class="block text-[10.5px] font-semibold text-slate-600 mb-1">Estado Contrato Principal</label>
+                    <select id="coOpEstado" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold">
+                      <option value="EN EJECUCIÓN">EN EJECUCIÓN</option>
+                      <option value="PARALIZADO">PARALIZADO</option>
+                      <option value="SUSPENDIDO">SUSPENDIDO</option>
+                      <option value="CULMINADO">CULMINADO</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="coOpAdelantoDirectoMod" class="block text-[10.5px] font-semibold text-slate-600 mb-1">Modalidad Adelanto Directo</label>
+                    <select id="coOpAdelantoDirectoMod" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                      <option value="No aplica">No aplica</option>
+                      <option value="Fideicomiso">Fideicomiso</option>
+                      <option value="Carta Fianza">Carta Fianza</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="coOpAdelantoMatMod" class="block text-[10.5px] font-semibold text-slate-600 mb-1">Modalidad Adelanto Materiales</label>
+                    <select id="coOpAdelantoMatMod" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                      <option value="No aplica">No aplica</option>
+                      <option value="Fideicomiso">Fideicomiso</option>
+                      <option value="Carta Fianza">Carta Fianza</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="coOpGarantiaFcMod" class="block text-[10.5px] font-semibold text-slate-600 mb-1">Modalidad Fiel Cumplimiento (10%)</label>
+                    <select id="coOpGarantiaFcMod" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                      <option value="Retención">Retención</option>
+                      <option value="Carta Fianza">Carta Fianza</option>
+                    </select>
+                  </div>
                 </div>
 
                 <!-- Badges autocalculados -->
@@ -1867,12 +1935,14 @@
                   <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5">
                     <div class="text-[10px] font-semibold text-slate-600">Total Adelantos (AD + AM)</div>
                     <div id="coOpCalcTotalAdel" class="text-sm font-extrabold text-amber-800">S/ 0.00</div>
+                    <div id="coOpCalcAdelMods" class="text-[10px] text-amber-700/90 mt-0.5">AD: No aplica · AM: No aplica</div>
                   </div>
                   <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5">
                     <div class="text-[10px] font-semibold text-slate-600">Garantía FC Req. (10% Orig.)</div>
                     <div id="coOpCalcGarantiaReq" class="text-sm font-extrabold text-indigo-800">S/ 0.00</div>
+                    <div id="coOpCalcGarantiaMod" class="text-[10px] text-indigo-700/90 mt-0.5">Modalidad: Retención</div>
                   </div>
-                  <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
+                  <div id="coOpCalcEstadoCard" class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
                     <div class="text-[10px] font-semibold text-slate-600">Estado Contrato Principal</div>
                     <div id="coOpCalcEstado" class="text-sm font-extrabold text-emerald-700">EN EJECUCIÓN</div>
                   </div>
@@ -2356,9 +2426,15 @@
 
               <!-- A. Control de Amortización de Adelantos (AD y AM) -->
               <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
-                  <h3 class="text-sm font-extrabold text-unac-dark">A. Control de Amortización de Adelantos (AD y AM)</h3>
-                  <p class="text-[11px] text-slate-500">Seguimiento mensual acumulado y saldos pendientes por amortizar de Adelanto Directo y de Materiales.</p>
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-unac-dark">A. Control de Amortización de Adelantos (AD y AM)</h3>
+                    <p class="text-[11px] text-slate-500">Seguimiento mensual acumulado y saldos pendientes por amortizar de Adelanto Directo y de Materiales.</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span id="coGarAdModBadge" class="px-2 py-0.5 rounded-full border text-[10px] font-bold bg-slate-100 text-slate-600 border-slate-200">AD: No aplica</span>
+                    <span id="coGarAmModBadge" class="px-2 py-0.5 rounded-full border text-[10px] font-bold bg-slate-100 text-slate-600 border-slate-200">AM: No aplica</span>
+                  </div>
                 </div>
                 <div class="overflow-x-auto table-scroll">
                   <table class="w-full min-w-[920px] text-left border-collapse text-[11px]">
@@ -2383,9 +2459,12 @@
 
               <!-- B. Control de Retenciones por Garantía de Fiel Cumplimiento (10%) -->
               <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
-                  <h3 class="text-sm font-extrabold text-unac-dark">B. Control de Retenciones por Garantía de Fiel Cumplimiento (10%)</h3>
-                  <p class="text-[11px] text-slate-500">Comparativo entre retención exigible y retención efectivamente aplicada por componente contractual.</p>
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-unac-dark">B. Control de Garantía de Fiel Cumplimiento (10%)</h3>
+                    <p class="text-[11px] text-slate-500">Comparativo entre garantía exigible y cobertura aplicada (retención o carta fianza) por componente contractual.</p>
+                  </div>
+                  <span id="coGarFcModBadge" class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold bg-amber-50 text-amber-800 border-amber-200">FC Obra: Retención</span>
                 </div>
                 <div class="overflow-x-auto table-scroll">
                   <table class="w-full min-w-[820px] text-left border-collapse text-[11px]">
@@ -2574,7 +2653,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.0</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.1</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3031,12 +3110,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.5.0",
+      version: "v1.5.1",
       releaseDate: "22/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
       changelog: [
+        {
+          version: "v1.5.1",
+          date: "22/12/2026",
+          notes: "Control de Obra: Estado Contrato Principal (En Ejecución, Paralizado, Suspendido, Culminado) visible y editable en Resumen Ejecutivo y Obra Principal; modalidades de garantía para Adelanto Directo/Materiales (Fideicomiso o Carta Fianza) y Fiel Cumplimiento (Retención o Carta Fianza)."
+        },
         {
           version: "v1.5.0",
           date: "22/12/2026",
@@ -6614,9 +6698,10 @@
       // Hoja 5: Resumen Consolidado de Control de Obra (solo OBRAS)
       const obrasExcel = inversiones.filter(inv => getInvTipo(inv) === "OBRA");
       const coHeaders = [
-        "CUI", "Obra", "Contratista", "N.° Contrato", "Corte / Mes",
+        "CUI", "Obra", "Contratista", "N.° Contrato", "Corte / Mes", "Estado Contrato Principal",
         "Monto Original (S/)", "Deductivos (S/)", "Adicionales Bruto (S/)",
         "Monto Vigente Obra (S/)", "Ejecutado Obra (S/)", "% Avance Obra",
+        "Mod. Adelanto Directo", "Mod. Adelanto Materiales", "Mod. Fiel Cumplimiento",
         "Saldo Adelantos (S/)", "Penalidades Obra (S/)", "Supervisión Vigente (S/)", "Supervisión Ejecutada (S/)"
       ];
       const coRows = obrasExcel.map(inv => {
@@ -6624,17 +6709,19 @@
         const m = computeControlObraMetrics(co);
         return [
           String(inv.cui), inv.nombre || "", co.obraPrincipal.contratista || "",
-          co.obraPrincipal.contrato || "", co.obraPrincipal.corte || "",
+          co.obraPrincipal.contrato || "", co.obraPrincipal.corte || "", m.opEstado,
           m.opMontoOrig, m.adDed, m.adBruto, m.obraMontoVigente, m.obraEjecAcum,
-          Number(m.avanceGlobalObraPct.toFixed(2)), m.saldoAdelantosTotal,
+          Number(m.avanceGlobalObraPct.toFixed(2)),
+          m.opAdMod, m.opAmMod, m.opFcMod,
+          m.saldoAdelantosTotal,
           m.opPenalTotal, m.supMontoVigente, m.supEjecAcum
         ];
       });
       const wsCo = XLSX.utils.aoa_to_sheet([coHeaders, ...coRows]);
       wsCo["!cols"] = [
-        { wch: 12 }, { wch: 36 }, { wch: 24 }, { wch: 18 }, { wch: 14 },
+        { wch: 12 }, { wch: 36 }, { wch: 24 }, { wch: 18 }, { wch: 14 }, { wch: 18 },
         { wch: 16 }, { wch: 14 }, { wch: 16 }, { wch: 18 }, { wch: 16 },
-        { wch: 13 }, { wch: 16 }, { wch: 16 }, { wch: 18 }, { wch: 18 }
+        { wch: 13 }, { wch: 16 }, { wch: 18 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 18 }, { wch: 18 }
       ];
       XLSX.utils.book_append_sheet(wb, wsCo, "Control_Obra_Resumen");
 
@@ -6812,6 +6899,58 @@
       return coNum(n).toFixed(dec) + "%";
     }
 
+    const CO_ESTADOS_VALIDOS = ["EN EJECUCIÓN", "PARALIZADO", "SUSPENDIDO", "CULMINADO"];
+
+    function getCoEstadoStyle(est) {
+      const s = String(est || "").toUpperCase();
+      if (s.includes("PARALIZADO")) {
+        return {
+          badge: "bg-red-100 text-red-700 border-red-300",
+          card: "rounded-xl bg-red-50 border border-red-200 p-2.5",
+          box: "rounded-xl border border-red-200 bg-red-50/70 p-3 flex flex-col justify-between gap-2",
+          text: "text-sm font-extrabold text-red-700"
+        };
+      }
+      if (s.includes("SUSPENDIDO")) {
+        return {
+          badge: "bg-amber-100 text-amber-800 border-amber-300",
+          card: "rounded-xl bg-amber-50 border border-amber-200 p-2.5",
+          box: "rounded-xl border border-amber-200 bg-amber-50/70 p-3 flex flex-col justify-between gap-2",
+          text: "text-sm font-extrabold text-amber-800"
+        };
+      }
+      if (s.includes("CULMINADO")) {
+        return {
+          badge: "bg-blue-100 text-unac-mid border-blue-300",
+          card: "rounded-xl bg-blue-50 border border-blue-200 p-2.5",
+          box: "rounded-xl border border-blue-200 bg-blue-50/70 p-3 flex flex-col justify-between gap-2",
+          text: "text-sm font-extrabold text-unac-mid"
+        };
+      }
+      if (s.includes("SIN ") || s.includes("NO APLICA")) {
+        return {
+          badge: "bg-slate-100 text-slate-600 border-slate-200",
+          card: "rounded-xl bg-slate-50 border border-slate-200 p-2.5",
+          box: "rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-2",
+          text: "text-sm font-extrabold text-slate-700"
+        };
+      }
+      return {
+        badge: "bg-emerald-100 text-emerald-700 border-emerald-300",
+        card: "rounded-xl bg-emerald-50 border border-emerald-200 p-2.5",
+        box: "rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 flex flex-col justify-between gap-2",
+        text: "text-sm font-extrabold text-emerald-700"
+      };
+    }
+
+    function getCoModBadgeClass(mod) {
+      const m = String(mod || "");
+      if (m === "Fideicomiso") return "bg-indigo-50 text-indigo-700 border-indigo-200";
+      if (m === "Carta Fianza") return "bg-blue-50 text-unac-mid border-blue-200";
+      if (m === "Retención") return "bg-amber-50 text-amber-800 border-amber-200";
+      return "bg-slate-100 text-slate-600 border-slate-200";
+    }
+
     function createEmptyControlObra(cui) {
       return {
         cui: String(cui || "").trim(),
@@ -6819,10 +6958,14 @@
           contratista: "",
           contrato: "",
           corte: "",
+          estado: "",
           montoOriginal: 0,
           deductivoVinculante: 0,
           adelantoDirecto: 0,
+          adelantoDirectoModalidad: "No aplica",
           adelantoMateriales: 0,
+          adelantoMaterialesModalidad: "No aplica",
+          garantiaFcModalidad: "Retención",
           plazoOriginal: 0,
           plazoVigente: 0
         },
@@ -7150,7 +7293,19 @@
 
       const opSaldoContrato = Math.max(0, opSaldoEjec - opEjecAcum);
       const opPctAvance = opSaldoEjec > 0 ? (opEjecAcum / opSaldoEjec) * 100 : 0;
-      const opEstado = (opSaldoEjec > 0 && opPctAvance >= 99.99) ? "CULMINADO 100%" : "EN EJECUCIÓN";
+      const rawOpEstado = String(op.estado || "").trim().toUpperCase();
+      const opEstado = CO_ESTADOS_VALIDOS.includes(rawOpEstado)
+        ? rawOpEstado
+        : ((opSaldoEjec > 0 && opPctAvance >= 99.99) ? "CULMINADO" : "EN EJECUCIÓN");
+      const opAdMod = ["Fideicomiso", "Carta Fianza", "No aplica"].includes(String(op.adelantoDirectoModalidad || ""))
+        ? String(op.adelantoDirectoModalidad)
+        : "No aplica";
+      const opAmMod = ["Fideicomiso", "Carta Fianza", "No aplica"].includes(String(op.adelantoMaterialesModalidad || ""))
+        ? String(op.adelantoMaterialesModalidad)
+        : "No aplica";
+      const opFcMod = ["Carta Fianza", "Retención"].includes(String(op.garantiaFcModalidad || ""))
+        ? String(op.garantiaFcModalidad)
+        : "Retención";
       const saldoAdFinal = Math.max(0, opAd - opAmortAdAcum);
       const saldoAmFinal = Math.max(0, opAm - opAmortAmAcum);
       const saldoAdelantosTotal = saldoAdFinal + saldoAmFinal;
@@ -7263,6 +7418,7 @@
         opRows, opProgAcum, opEjecAcum, opAmortAdAcum, opAmortAmAcum, opFacturableTotal,
         opDetraccionTotal, opRetFcAcum, opPenalTotal, opPenalMora, opPenalOtra,
         opSaldoNetoTotal, opSaldoContrato, opPctAvance, opEstado,
+        opAdMod, opAmMod, opFcMod,
         saldoAdFinal, saldoAmFinal, saldoAdelantosTotal,
         adItems, adBruto, adDed, adNeto, adIncidenciaPct, adGarantiaReq,
         adRows, adProgAcum, adEjecAcum, adRetFcAcum, adDetracTotal, adSaldoNetoTotal,
@@ -7407,15 +7563,26 @@
       const opOrig = opOrigInput ? coNum(opOrigInput.value) : coNum(co.obraPrincipal.montoOriginal);
       co.obraPrincipal = {
         ...co.obraPrincipal,
+        estado: el("coOpEstado")?.value || co.obraPrincipal.estado,
         montoOriginal: opOrig,
         adelantoDirecto: coNum(el("coOpAdelantoDirecto")?.value),
-        adelantoMateriales: coNum(el("coOpAdelantoMat")?.value)
+        adelantoDirectoModalidad: el("coOpAdelantoDirectoMod")?.value || co.obraPrincipal.adelantoDirectoModalidad,
+        adelantoMateriales: coNum(el("coOpAdelantoMat")?.value),
+        adelantoMaterialesModalidad: el("coOpAdelantoMatMod")?.value || co.obraPrincipal.adelantoMaterialesModalidad,
+        garantiaFcModalidad: el("coOpGarantiaFcMod")?.value || co.obraPrincipal.garantiaFcModalidad
       };
       const m = computeControlObraMetrics(co);
+      const estSty = getCoEstadoStyle(m.opEstado);
       if (el("coOpCalcSaldoEjec")) el("coOpCalcSaldoEjec").textContent = fmtSoles(m.opSaldoEjec);
       if (el("coOpCalcTotalAdel")) el("coOpCalcTotalAdel").textContent = fmtSoles(m.opTotalAdel);
+      if (el("coOpCalcAdelMods")) el("coOpCalcAdelMods").textContent = `AD: ${m.opAdMod} · AM: ${m.opAmMod}`;
       if (el("coOpCalcGarantiaReq")) el("coOpCalcGarantiaReq").textContent = fmtSoles(m.opGarantiaReq);
-      if (el("coOpCalcEstado")) el("coOpCalcEstado").textContent = m.opEstado;
+      if (el("coOpCalcGarantiaMod")) el("coOpCalcGarantiaMod").textContent = `Modalidad: ${m.opFcMod}`;
+      if (el("coOpCalcEstadoCard")) el("coOpCalcEstadoCard").className = estSty.card;
+      if (el("coOpCalcEstado")) {
+        el("coOpCalcEstado").textContent = m.opEstado;
+        el("coOpCalcEstado").className = estSty.text;
+      }
 
       const selAd = activeCoAdicionalId ? m.adItems.find(a => a.id === activeCoAdicionalId) : null;
       if (selAd) {
@@ -7510,6 +7677,30 @@
         ].join(" · ");
       }
 
+      // Resumen Ejecutivo: Estado Contrato Principal y Modalidades de Garantía
+      const opEstSty = getCoEstadoStyle(m.opEstado);
+      if (el("coResEstadoBox")) el("coResEstadoBox").className = opEstSty.box;
+      if (el("coResEstadoBadge")) {
+        el("coResEstadoBadge").textContent = m.opEstado;
+        el("coResEstadoBadge").className = `px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${opEstSty.badge}`;
+      }
+      if (el("coResEstadoSelect")) el("coResEstadoSelect").value = m.opEstado;
+      if (el("coResAdMonto")) el("coResAdMonto").textContent = fmtSoles(m.opAd);
+      if (el("coResAdModBadge")) {
+        el("coResAdModBadge").textContent = m.opAdMod;
+        el("coResAdModBadge").className = `inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold ${getCoModBadgeClass(m.opAdMod)}`;
+      }
+      if (el("coResAmMonto")) el("coResAmMonto").textContent = fmtSoles(m.opAm);
+      if (el("coResAmModBadge")) {
+        el("coResAmModBadge").textContent = m.opAmMod;
+        el("coResAmModBadge").className = `inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold ${getCoModBadgeClass(m.opAmMod)}`;
+      }
+      if (el("coResFcMonto")) el("coResFcMonto").textContent = fmtSoles(m.opGarantiaReq);
+      if (el("coResFcModBadge")) {
+        el("coResFcModBadge").textContent = m.opFcMod;
+        el("coResFcModBadge").className = `inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold ${getCoModBadgeClass(m.opFcMod)}`;
+      }
+
       // KPIs Resumen Ejecutivo
       el("coKpiMontoVigente").textContent = fmtSoles(m.obraMontoVigenteNeto);
       el("coKpiMontoVigenteSub").textContent = `Ejecutado Global: ${fmtPct(m.avanceGlobalObraPct)} (${fmtSoles(m.obraEjecAcum)})`;
@@ -7538,10 +7729,13 @@
           }))
         : [{ cls: "", name: "Obra — Adicionales (Sin registros)", orig: 0, mod: 0, vig: 0, ejec: 0, sal: 0, pct: 0, ret: 0, pen: 0, tope: 0, est: "SIN ADICIONALES" }];
 
+      const subtotalObraEst = (m.opEstado === "PARALIZADO" || m.opEstado === "SUSPENDIDO")
+        ? m.opEstado
+        : (m.avanceGlobalObraPct >= 99.99 ? "CULMINADO" : "EN EJECUCIÓN");
       const resRows = [
         { cls: "", name: "Obra — Contrato Principal (Neto)", orig: m.opMontoOrig, mod: -m.effectiveDeductivo, vig: m.effectiveOpSaldoEjec, ejec: m.opEjecAcum, sal: m.effectiveOpSaldoContrato, pct: m.effectiveOpPctAvance, ret: m.opRetFcAcum, pen: m.opPenalTotal, tope: m.effectiveOpSaldoEjec * 0.10, est: m.opEstado },
         ...adSummaryRows,
-        { cls: "bg-blue-50/70 font-bold", name: "SUBTOTAL EJECUCIÓN DE OBRA", orig: m.opMontoOrig, mod: m.adBruto - m.effectiveDeductivo, vig: m.obraMontoVigente, ejec: m.obraEjecAcum, sal: m.obraSaldoContrato, pct: m.avanceGlobalObraPct, ret: m.obraRetFcTotal, pen: m.opPenalTotal, tope: m.obraTopePenal, est: m.avanceGlobalObraPct >= 99.99 ? "CULMINADO" : "EN EJECUCIÓN" },
+        { cls: "bg-blue-50/70 font-bold", name: "SUBTOTAL EJECUCIÓN DE OBRA", orig: m.opMontoOrig, mod: m.adBruto - m.effectiveDeductivo, vig: m.obraMontoVigente, ejec: m.obraEjecAcum, sal: m.obraSaldoContrato, pct: m.avanceGlobalObraPct, ret: m.obraRetFcTotal, pen: m.opPenalTotal, tope: m.obraTopePenal, est: subtotalObraEst },
         { cls: "", name: "Supervisión de Obra (Inc. Liq.)", orig: m.supOrigTotal, mod: m.supMayMonto, vig: m.supMontoVigente, ejec: m.supEjecAcum, sal: m.supSaldo, pct: m.supPctAvance, ret: m.supRetFcTotal, pen: m.supPenalTotal, tope: m.supTopePenal, est: m.supMontoVigente > 0 && m.supPctAvance >= 99.99 ? "CULMINADO" : "EN EJECUCIÓN" },
         { cls: "bg-unac-dark/5 font-extrabold", name: "TOTAL INVERSIÓN (OBRA + SUPERVISIÓN)", orig: m.totalOrig, mod: m.totalModif, vig: m.totalVigente, ejec: m.totalEjec, sal: m.totalSaldo, pct: m.totalPct, ret: m.totalRetFc, pen: m.totalPenal, tope: m.totalTopePenal, est: m.totalPct >= 99.99 ? "CULMINADO" : "EN CURSO" }
       ];
@@ -7557,7 +7751,7 @@
           <td class="py-2.5 px-2.5 text-right tabular-nums">${fmtSoles(r.ret)}</td>
           <td class="py-2.5 px-2.5 text-right tabular-nums text-red-700">${fmtSoles(r.pen)}</td>
           <td class="py-2.5 px-2.5 text-right tabular-nums">${fmtSoles(r.tope)}</td>
-          <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[9.5px] font-bold">${escapeHtml(r.est)}</span></td>
+          <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded-full border text-[9.5px] font-bold whitespace-nowrap ${getCoEstadoStyle(r.est).badge}">${escapeHtml(r.est)}</span></td>
         </tr>
       `).join("");
 
@@ -7639,10 +7833,18 @@
       el("coOpAdelantoMat").value = coNum(op.adelantoMateriales) || "";
       el("coOpPlazoOrig").value = coNum(op.plazoOriginal) || "";
       el("coOpPlazoVig").value = coNum(op.plazoVigente) || "";
+      if (el("coOpEstado")) el("coOpEstado").value = m.opEstado;
+      if (el("coOpAdelantoDirectoMod")) el("coOpAdelantoDirectoMod").value = m.opAdMod;
+      if (el("coOpAdelantoMatMod")) el("coOpAdelantoMatMod").value = m.opAmMod;
+      if (el("coOpGarantiaFcMod")) el("coOpGarantiaFcMod").value = m.opFcMod;
       el("coOpCalcSaldoEjec").textContent = fmtSoles(m.opSaldoEjec);
       el("coOpCalcTotalAdel").textContent = fmtSoles(m.opTotalAdel);
+      if (el("coOpCalcAdelMods")) el("coOpCalcAdelMods").textContent = `AD: ${m.opAdMod} · AM: ${m.opAmMod}`;
       el("coOpCalcGarantiaReq").textContent = fmtSoles(m.opGarantiaReq);
+      if (el("coOpCalcGarantiaMod")) el("coOpCalcGarantiaMod").textContent = `Modalidad: ${m.opFcMod}`;
+      if (el("coOpCalcEstadoCard")) el("coOpCalcEstadoCard").className = opEstSty.card;
       el("coOpCalcEstado").textContent = m.opEstado;
+      el("coOpCalcEstado").className = opEstSty.text;
 
       // Sub-tab 2: Obra Principal Valorizaciones
       const opValBody = el("coPrincipalValsBody");
@@ -8011,6 +8213,14 @@
       }
 
       // Sub-tab 5A: Control de Amortización de Adelantos
+      if (el("coGarAdModBadge")) {
+        el("coGarAdModBadge").textContent = `AD: ${m.opAdMod}`;
+        el("coGarAdModBadge").className = `px-2 py-0.5 rounded-full border text-[10px] font-bold ${getCoModBadgeClass(m.opAdMod)}`;
+      }
+      if (el("coGarAmModBadge")) {
+        el("coGarAmModBadge").textContent = `AM: ${m.opAmMod}`;
+        el("coGarAmModBadge").className = `px-2 py-0.5 rounded-full border text-[10px] font-bold ${getCoModBadgeClass(m.opAmMod)}`;
+      }
       const adelBody = el("coAdelantosBody");
       if (!m.opRows.length) {
         adelBody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">Registre valorizaciones en Obra Principal para ver el control de amortización de adelantos.</td></tr>`;
@@ -8031,12 +8241,17 @@
         `).join("");
       }
 
-      // Sub-tab 5B: Retenciones Garantía FC 10%
+      // Sub-tab 5B: Retenciones / Garantía FC 10%
+      if (el("coGarFcModBadge")) {
+        el("coGarFcModBadge").textContent = `FC Obra: ${m.opFcMod}`;
+        el("coGarFcModBadge").className = `px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${getCoModBadgeClass(m.opFcMod)}`;
+      }
+      const opFcIsCarta = m.opFcMod === "Carta Fianza";
       const gAdRows = m.adItems.length > 0
         ? m.adItems.map(a => ({ name: `Obra — ${a.nombre} (Neto)`, base: Math.max(0, a.neto), req: a.garantiaReq, ret: a.retFcAcum }))
         : [{ name: "Obra — Adicionales Neto", base: 0, req: 0, ret: 0 }];
       const gRows = [
-        { name: "Obra — Contrato Principal", base: m.opMontoOrig, req: m.opGarantiaReq, ret: m.opRetFcAcum },
+        { name: `Obra — Contrato Principal (${m.opFcMod})`, base: m.opMontoOrig, req: m.opGarantiaReq, ret: m.opRetFcAcum, isCartaFianza: opFcIsCarta },
         ...gAdRows,
         { name: "Supervisión — Contrato Original", base: m.supOrigTotal, req: m.supOrigRetReq, ret: m.supOrigRetAplicada },
         { name: "Supervisión — Mayores Prestaciones", base: m.supMayMonto, req: m.supMayRetReq, ret: m.supRubroMayRet }
@@ -8044,20 +8259,31 @@
       const gTotBase = gRows.reduce((a, b) => a + b.base, 0);
       const gTotReq = gRows.reduce((a, b) => a + b.req, 0);
       const gTotRet = gRows.reduce((a, b) => a + b.ret, 0);
+      const gTotCovered = gRows.reduce((a, b) => a + (b.isCartaFianza && b.req > 0 ? b.req : Math.min(b.ret, b.req)), 0);
       const makeGRow = (r, isTotal = false) => {
-        const sal = Math.max(0, r.req - r.ret);
-        const pct = r.req > 0 ? (r.ret / r.req) * 100 : 100;
-        const est = r.req <= 0 ? "NO APLICA" : (sal <= 0.01 ? "CUBIERTO 100%" : "PENDIENTE");
+        const coveredAmt = isTotal ? gTotCovered : (r.isCartaFianza && r.req > 0 ? r.req : r.ret);
+        const sal = Math.max(0, r.req - coveredAmt);
+        const pct = r.req > 0 ? (coveredAmt / r.req) * 100 : 100;
+        const est = r.req <= 0
+          ? "NO APLICA"
+          : (r.isCartaFianza && !isTotal ? "CARTA FIANZA" : (sal <= 0.01 ? "CUBIERTO 100%" : "PENDIENTE"));
+        const badgeCls = est === "CUBIERTO 100%"
+          ? "bg-emerald-50 text-emerald-700"
+          : est === "CARTA FIANZA"
+            ? "bg-blue-50 text-unac-mid"
+            : est === "NO APLICA"
+              ? "bg-slate-100 text-slate-600"
+              : "bg-amber-50 text-amber-800";
         return `
           <tr class="${isTotal ? "bg-unac-dark/5 font-extrabold border-t-2 border-slate-300" : ""}">
             <td class="py-2 px-3 text-unac-dark">${escapeHtml(r.name)}</td>
             <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.base)}</td>
             <td class="py-2 px-2.5 text-center">10%</td>
             <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.req)}</td>
-            <td class="py-2 px-2.5 text-right tabular-nums">${fmtSoles(r.ret)}</td>
+            <td class="py-2 px-2.5 text-right tabular-nums">${r.isCartaFianza && r.ret <= 0.01 ? "Carta Fianza" : fmtSoles(r.ret)}</td>
             <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtSoles(sal)}</td>
             <td class="py-2 px-2.5 text-right tabular-nums font-bold">${fmtPct(Math.min(100, pct), 1)}</td>
-            <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded text-[9.5px] font-bold ${est === "CUBIERTO 100%" ? "bg-emerald-50 text-emerald-700" : est === "NO APLICA" ? "bg-slate-100 text-slate-600" : "bg-amber-50 text-amber-800"}">${est}</span></td>
+            <td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded text-[9.5px] font-bold ${badgeCls}">${est}</span></td>
           </tr>
         `;
       };
@@ -8103,6 +8329,8 @@
         ["Contratista", co.obraPrincipal.contratista || ""],
         ["N.° Contrato", co.obraPrincipal.contrato || ""],
         ["Corte / Mes", co.obraPrincipal.corte || ""],
+        ["Estado Contrato Principal", m.opEstado],
+        ["Modalidad Adelanto Directo", m.opAdMod, "Modalidad Adelanto Materiales", m.opAmMod, "Modalidad Fiel Cumplimiento", m.opFcMod],
         [],
         ["Componente", "Monto Original", "Modific. Netas", "Monto Vigente", "Ejecutado Acum.", "Saldo Contractual", "% Avance", "Retención FC 10%", "Penalidades", "Tope Penal. 10%", "Situación"],
         ["Obra — Contrato Principal (Neto)", m.opMontoOrig, -m.effectiveDeductivo, m.effectiveOpSaldoEjec, m.opEjecAcum, m.effectiveOpSaldoContrato, Number(m.effectiveOpPctAvance.toFixed(2)), m.opRetFcAcum, m.opPenalTotal, m.effectiveOpSaldoEjec * 0.1, m.opEstado],
@@ -8123,8 +8351,9 @@
       const s2 = [
         ["PARÁMETROS CONTRACTUALES — OBRA PRINCIPAL"],
         ["Contratista", co.obraPrincipal.contratista || "", "N.° Contrato", co.obraPrincipal.contrato || "", "Corte", co.obraPrincipal.corte || ""],
+        ["Estado Contrato Principal", m.opEstado, "Mod. Fiel Cumplimiento", m.opFcMod],
         ["Monto Original", m.opMontoOrig, "Deductivo Vinc.", m.opDeductivo, "Saldo Ejecutable", m.opSaldoEjec],
-        ["Adelanto Directo (10%)", m.opAd, "Adelanto Mat. (20%)", m.opAm, "Total Adelantos", m.opTotalAdel],
+        ["Adelanto Directo (10%)", m.opAd, `Mod. AD: ${m.opAdMod}`, "Adelanto Mat. (20%)", m.opAm, `Mod. AM: ${m.opAmMod}`, "Total Adelantos", m.opTotalAdel],
         ["Plazo Original (d.c.)", coNum(co.obraPrincipal.plazoOriginal), "Plazo Vigente (d.c.)", coNum(co.obraPrincipal.plazoVigente), "Garantía FC Req.", m.opGarantiaReq],
         [],
         ["Val. N.°", "Mes", "Programado Mes", "Programado Acum.", "Ejecutado Mes", "Ejecutado Acum.", "% s/ Neto", "% s/ Orig.", "Amort. AD", "Amort. AM", "Facturable", "Detracción 4%", "Retención FC", "Penalidad", "Tipo Penal.", "Saldo Neto", "Observaciones"],
@@ -8158,18 +8387,18 @@
 
       // Hoja 5: ADELANTOS_GARANT_PENAL
       const s5 = [
-        ["A. CONTROL DE AMORTIZACIÓN DE ADELANTOS (AD y AM)"],
+        ["A. CONTROL DE AMORTIZACIÓN DE ADELANTOS (AD y AM)", `Mod. AD: ${m.opAdMod}`, `Mod. AM: ${m.opAmMod}`],
         ["Val.", "Mes", "Amort. AD Mes", "Amort. AD Acum.", "Saldo AD", "Amort. AM Mes", "Amort. AM Acum.", "Saldo AM", "Saldo Total", "Estado"],
         ...m.opRows.map(r => [r.numero, r.mes, r.amortAd, r.amortAdAcum, r.saldoAd, r.amortAm, r.amortAmAcum, r.saldoAm, r.saldoTotalAdel, r.estadoAdel]),
         [],
-        ["B. CONTROL DE RETENCIONES FC (10%)"],
-        ["Componente", "Base", "Exigible 10%", "Retenido", "Saldo"],
-        ["Obra Principal", m.opMontoOrig, m.opGarantiaReq, m.opRetFcAcum, Math.max(0, m.opGarantiaReq - m.opRetFcAcum)],
+        ["B. CONTROL DE GARANTÍA FC (10%)", `Mod. Obra Principal: ${m.opFcMod}`],
+        ["Componente", "Base", "Exigible 10%", "Retenido", "Saldo", "Modalidad"],
+        ["Obra Principal", m.opMontoOrig, m.opGarantiaReq, m.opRetFcAcum, m.opFcMod === "Carta Fianza" ? 0 : Math.max(0, m.opGarantiaReq - m.opRetFcAcum), m.opFcMod],
         ...(m.adItems.length
-          ? m.adItems.map(a => [`Obra ${a.nombre} Neto`, Math.max(0, a.neto), a.garantiaReq, a.retFcAcum, Math.max(0, a.garantiaReq - a.retFcAcum)])
-          : [["Obra Adicionales Neto", 0, 0, 0, 0]]),
-        ["Supervisión Original", m.supOrigTotal, m.supOrigRetReq, m.supOrigRetAplicada, Math.max(0, m.supOrigRetReq - m.supOrigRetAplicada)],
-        ["Supervisión Mayores Prest.", m.supMayMonto, m.supMayRetReq, m.supRubroMayRet, Math.max(0, m.supMayRetReq - m.supRubroMayRet)],
+          ? m.adItems.map(a => [`Obra ${a.nombre} Neto`, Math.max(0, a.neto), a.garantiaReq, a.retFcAcum, Math.max(0, a.garantiaReq - a.retFcAcum), "Retención"])
+          : [["Obra Adicionales Neto", 0, 0, 0, 0, "No aplica"]]),
+        ["Supervisión Original", m.supOrigTotal, m.supOrigRetReq, m.supOrigRetAplicada, Math.max(0, m.supOrigRetReq - m.supOrigRetAplicada), "Retención"],
+        ["Supervisión Mayores Prest.", m.supMayMonto, m.supMayRetReq, m.supRubroMayRet, Math.max(0, m.supMayRetReq - m.supRubroMayRet), "Retención"],
         [],
         ["C. CONTROL DE PENALIDADES VS. TOPE LEGAL 10%"],
         ["Sujeto", "Monto Vigente", "Tope 10%", "Mora", "Otras", "Total", "% Usado", "Saldo Hasta Tope", "Riesgo"],
@@ -8204,6 +8433,18 @@
     ["coOpMontoOrig", "coOpAdelantoDirecto", "coOpAdelantoMat", "coAdBruto", "coAdDeductivo"].forEach(id => {
       if (el(id)) el(id).addEventListener("input", updateCoLiveParamBadges);
     });
+    ["coOpEstado", "coOpAdelantoDirectoMod", "coOpAdelantoMatMod", "coOpGarantiaFcMod"].forEach(id => {
+      if (el(id)) el(id).addEventListener("change", updateCoLiveParamBadges);
+    });
+    if (el("coResEstadoSelect")) {
+      el("coResEstadoSelect").addEventListener("change", async () => {
+        if (!activeCoCui || !canEditCui(activeCoCui)) return;
+        const newEstado = el("coResEstadoSelect").value;
+        const next = getControlObra(activeCoCui);
+        next.obraPrincipal = { ...next.obraPrincipal, estado: newEstado };
+        await saveControlObra(activeCoCui, next, { section: "Resumen Ejecutivo", action: "Cambiar estado", detail: `Estado Contrato Principal: ${newEstado}` });
+      });
+    }
 
     if (el("coHitoContractForm")) {
       el("coHitoContractForm").addEventListener("submit", async (e) => {
@@ -8241,14 +8482,18 @@
           contratista: el("coOpContratista").value.trim(),
           contrato: el("coOpContrato").value.trim(),
           corte: el("coOpCorte").value.trim(),
+          estado: el("coOpEstado") ? el("coOpEstado").value : "EN EJECUCIÓN",
           montoOriginal: coNum(el("coOpMontoOrig").value),
           deductivoVinculante: computeControlObraMetrics(next).adDed,
           adelantoDirecto: coNum(el("coOpAdelantoDirecto").value),
+          adelantoDirectoModalidad: el("coOpAdelantoDirectoMod") ? el("coOpAdelantoDirectoMod").value : "No aplica",
           adelantoMateriales: coNum(el("coOpAdelantoMat").value),
+          adelantoMaterialesModalidad: el("coOpAdelantoMatMod") ? el("coOpAdelantoMatMod").value : "No aplica",
+          garantiaFcModalidad: el("coOpGarantiaFcMod") ? el("coOpGarantiaFcMod").value : "Retención",
           plazoOriginal: coNum(el("coOpPlazoOrig").value),
           plazoVigente: coNum(el("coOpPlazoVig").value)
         };
-        await saveControlObra(activeCoCui, next, { section: "Obra Principal", action: "Actualizar parámetros", detail: `${next.obraPrincipal.contratista || "Sin contratista"} · ${fmtSoles(next.obraPrincipal.montoOriginal)}` });
+        await saveControlObra(activeCoCui, next, { section: "Obra Principal", action: "Actualizar parámetros", detail: `${next.obraPrincipal.contratista || "Sin contratista"} · ${next.obraPrincipal.estado} · ${fmtSoles(next.obraPrincipal.montoOriginal)} · AD:${next.obraPrincipal.adelantoDirectoModalidad} · AM:${next.obraPrincipal.adelantoMaterialesModalidad} · FC:${next.obraPrincipal.garantiaFcModalidad}` });
       });
     }
 
