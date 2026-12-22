@@ -716,11 +716,6 @@
 
           <div id="navSupportHeading" class="pt-4 px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-blue-300/70">Soporte y Administración</div>
 
-          <button id="navGuiaBtn" data-tab="guia" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
-            <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
-            <span>Guía de Uso PMO</span>
-          </button>
-
           <button id="navProfileBtn" type="button" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-blue-100 hover:bg-white/10">
             <i data-lucide="user-cog" class="w-4 h-4 shrink-0"></i>
             <span>Mi Perfil</span>
@@ -1281,97 +1276,6 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- PESTAÑA 4: GUÍA DE USO PMO                                        -->
-        <!-- ================================================================= -->
-        <section id="tab-guia" class="hidden space-y-5">
-          <div class="bg-unac-dark text-white rounded-2xl p-6 shadow-sm border-b-4 border-unac-gold">
-            <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-              <i data-lucide="book-open-check" class="w-6 h-6 text-unac-gold"></i>
-              Guía Rápida del Tablero de Control PMO – UEI UNAC
-            </h2>
-            <p class="text-xs sm:text-sm text-blue-100 mt-1 max-w-3xl">
-              Consulta cómo operan las alertas automáticas del semáforo, los niveles de permiso por usuario y el flujo recomendado para mantener actualizada la cartera de inversiones.
-            </p>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-            <h3 class="text-sm font-bold text-unac-dark flex items-center gap-2">
-              <i data-lucide="traffic-cone" class="w-4 h-4 text-unac-gold"></i>
-              1. ¿Cómo funciona el Semáforo PMO automático?
-            </h3>
-            <p class="text-xs text-slate-600">El sistema evalúa automáticamente el <strong>Estado de Trámite</strong> y la <strong>Fecha Límite</strong> de cada hito frente a la fecha actual:</p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              <div class="p-4 rounded-xl bg-red-50 border border-red-200">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold text-[10px] mb-2">ROJO · CRÍTICO</span>
-                <p class="text-red-900 leading-relaxed">
-                  Se activa cuando el estado es <strong>Paralizado / Resuelto</strong> o cuando la fecha límite ya venció (<strong>&lt; hoy</strong>) y el hito aún no está cerrado.
-                </p>
-              </div>
-              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-600 text-white font-bold text-[10px] mb-2">ÁMBAR · ALERTA</span>
-                <p class="text-amber-900 leading-relaxed">
-                  Se activa cuando el hito está abierto y faltan <strong>≤ 3 días</strong> para su vencimiento (incluyendo si vence hoy).
-                </p>
-              </div>
-              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[10px] mb-2">VERDE · EN PLAZO / CONFORME</span>
-                <p class="text-emerald-900 leading-relaxed">
-                  Se activa cuando el hito abierto tiene más de 3 días de plazo (<strong>&gt; 3 días</strong>) o cuando alcanzó estado <strong>Conforme UEI</strong>, <strong>Pagado</strong>, <strong>Cerrado</strong> o <strong>Atendido / Archivado</strong>.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-            <h3 class="text-sm font-bold text-unac-dark flex items-center gap-2">
-              <i data-lucide="shield" class="w-4 h-4 text-unac-gold"></i>
-              2. Roles y Permisos de Acceso
-            </h3>
-            <div class="table-scroll overflow-x-auto border border-slate-200 rounded-xl">
-              <table class="w-full text-left border-collapse text-xs min-w-[600px]">
-                <thead>
-                  <tr class="bg-unac-dark text-white uppercase tracking-wider text-[11px]">
-                    <th class="py-2.5 px-4 font-semibold">Rol</th>
-                    <th class="py-2.5 px-4 font-semibold">Alcance</th>
-                    <th class="py-2.5 px-4 font-semibold">Acciones Permitidas</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  <tr>
-                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-unac-dark font-bold border border-blue-200 text-[10px]">ADMINISTRADOR</span></td>
-                    <td class="py-3 px-4 text-slate-700 font-medium">Todos los CUI (<code>*</code>)</td>
-                    <td class="py-3 px-4 text-slate-600">Acceso total: crear/editar/eliminar hitos, valorizaciones, compras e inversiones (CUI), gestionar usuarios y contraseñas, e imprimir reportes.</td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-200 text-[10px]">USUARIO</span></td>
-                    <td class="py-3 px-4 text-slate-700 font-medium">CUI asignado(s)</td>
-                    <td class="py-3 px-4 text-slate-600">Visualiza el dashboard y toda la cartera en lectura, y puede crear y editar hitos, valorizaciones/compras e información de sus CUI asignados.</td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold border border-slate-200 text-[10px]">REVISOR</span></td>
-                    <td class="py-3 px-4 text-slate-700 font-medium">Todos los CUI (<code>*</code>)</td>
-                    <td class="py-3 px-4 text-slate-600">Solo lectura en todo el sistema (Dashboard, Cartera de Inversiones, Matriz de Hitos e impresión de vistas).</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-2.5">
-            <h3 class="text-sm font-bold text-unac-dark flex items-center gap-2">
-              <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-unac-gold"></i>
-              3. Atajos intuitivos de navegación
-            </h3>
-            <ul class="list-disc list-inside text-xs text-slate-600 space-y-1.5 leading-relaxed">
-              <li><strong>Tarjetas KPI interactivas:</strong> Haz clic en las tarjetas <em>Rojo</em>, <em>Ámbar</em>, <em>Verde</em> o <em>Total de Hitos</em> del inicio para saltar directamente a esos registros filtrados.</li>
-              <li><strong>Panel de Alertas Críticas:</strong> Desde la pantalla principal puedes identificar qué trámites ya vencieron o vencen en los próximos 3 días y abrir su edición con un solo clic.</li>
-              <li><strong>Gráficos interactivos:</strong> Haz clic sobre cualquier sector del gráfico circular o barra de CUI para inspeccionar sus hitos específicos.</li>
-              <li><strong>Sincronización en vivo:</strong> En la esquina inferior izquierda del menú lateral puedes verificar el estado de conexión con Google Sheets y pulsar el botón de recarga cuando desees traer cambios recientes de otros operadores.</li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- ================================================================= -->
         <!-- PESTAÑA 5: USUARIOS Y ACCESOS (SOLO ADMINISTRADOR)                -->
         <!-- ================================================================= -->
         <section id="tab-usuarios" class="hidden space-y-4">
@@ -1840,8 +1744,9 @@
                     <input id="coOpMontoOrig" type="number" step="0.01" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0.00" />
                   </div>
                   <div>
-                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Deductivo Vinculante N.° 01 (S/)</label>
-                    <input id="coOpDeductivo" type="number" step="0.01" min="0" class="co-edit-field w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" placeholder="0.00" />
+                    <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Deductivo Vinculante (Total Adicionales) (S/)</label>
+                    <input id="coOpDeductivo" type="number" step="0.01" min="0" readonly disabled class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 cursor-not-allowed" placeholder="0.00" />
+                    <div class="text-[9.5px] text-slate-400 mt-0.5">Autocalculado desde la pestaña Adicionales</div>
                   </div>
                   <div>
                     <label class="block text-[10.5px] font-semibold text-slate-600 mb-1">Adelanto Directo Otorgado (10%)</label>
@@ -4238,7 +4143,7 @@
             : formatUserScopeLabel(currentUser.cuis);
 
       // En modo Visitante solo queda visible Inicio · Dashboard e Imprimir (sin Documentos de Organización, Mi Perfil, Buzón, Mis Pendientes ni Exportar Excel)
-      ["navPendientesBtn", "navCarteraBtn", "navControlObraBtn", "navTableroBtn", "navSupportHeading", "navGuiaBtn", "navProfileBtn", "navSugerenciasBtn", "btnSidebarProfile", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
+      ["navPendientesBtn", "navCarteraBtn", "navControlObraBtn", "navTableroBtn", "navSupportHeading", "navProfileBtn", "navSugerenciasBtn", "btnSidebarProfile", "sidebarQuickFilterBox", "globalSearchWrap", "btnOrgDocsDrive", "btnExportExcel"].forEach(id => {
         if (el(id)) el(id).classList.toggle("hidden", isVisitor);
       });
       document.querySelectorAll(".kpi-jump-hint").forEach(node => {
@@ -4307,10 +4212,6 @@
         title: "Matriz Maestra de Hitos y Entregables",
         subtitle: "Seguimiento operativo por semáforo, plazos, sustento SGD y próxima acción"
       },
-      guia: {
-        title: "Guía de Uso del Tablero PMO",
-        subtitle: "Reglas del semáforo automático, roles de usuario y flujo de trabajo UEI"
-      },
       usuarios: {
         title: "Administración de Usuarios y Accesos",
         subtitle: "Gestión de operadores, contraseñas y asignación de códigos CUI"
@@ -4343,7 +4244,7 @@
         btn.classList.toggle("text-blue-100", !active);
       });
 
-      ["dashboard", "pendientes", "cartera", "control-obra", "tablero", "guia", "usuarios", "sugerencias"].forEach(t => {
+      ["dashboard", "pendientes", "cartera", "control-obra", "tablero", "usuarios", "sugerencias"].forEach(t => {
         el(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
 
@@ -5518,10 +5419,6 @@
                     : `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra px-3 py-1.5 rounded-xl bg-unac-gold hover:bg-amber-500 text-unac-dark text-[11px] font-extrabold transition flex items-center gap-1.5 shadow-sm">
                         <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                         Control de Obra
-                      </button>
-                      <button data-val="${escapeHtml(inv.cui)}" class="btn-open-val px-3 py-1.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-[11px] font-bold transition flex items-center gap-1.5">
-                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-unac-gold"></i>
-                        Val. (${avInfo.count})
                       </button>`
                   }
                   ${editable
@@ -5581,8 +5478,7 @@
               <div class="flex flex-col gap-1 items-center">
                 ${getInvTipo(inv) === "EQUIPAMIENTO"
                   ? `<button data-compras="${escapeHtml(inv.cui)}" class="btn-open-compras w-full px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Compras (${avInfo.count})</button>`
-                  : `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra w-full px-2 py-1 rounded-lg bg-unac-gold hover:bg-amber-500 text-unac-dark text-[10px] font-extrabold transition">Control de Obra</button>
-                     <button data-val="${escapeHtml(inv.cui)}" class="btn-open-val w-full px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Val. (${avInfo.count})</button>`
+                  : `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra w-full px-2 py-1 rounded-lg bg-unac-gold hover:bg-amber-500 text-unac-dark text-[10px] font-extrabold transition">Control de Obra</button>`
                 }
                 <div class="flex items-center gap-1 w-full justify-center">
                   ${editable ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-unac-dark text-[10px] font-bold">Editar</button>` : ``}
@@ -7782,97 +7678,8 @@
     function computeControlObraMetrics(co) {
       const op = co.obraPrincipal || {};
       const opMontoOrig = coNum(op.montoOriginal);
-      const opDeductivo = coNum(op.deductivoVinculante);
-      const opSaldoEjec = Math.max(0, opMontoOrig - opDeductivo);
-      const opAd = coNum(op.adelantoDirecto);
-      const opAm = coNum(op.adelantoMateriales);
-      const opTotalAdel = opAd + opAm;
-      const opGarantiaReq = opMontoOrig * 0.10;
 
-      const sortedOpVals = (co.obraPrincipalVals || [])
-        .slice()
-        .sort((a, b) => coNum(a.numero) - coNum(b.numero));
-
-      let opProgAcum = 0;
-      let opEjecAcum = 0;
-      let opAmortAdAcum = 0;
-      let opAmortAmAcum = 0;
-      let opFacturableTotal = 0;
-      let opDetraccionTotal = 0;
-      let opRetFcAcum = 0;
-      let opPenalTotal = 0;
-      let opPenalMora = 0;
-      let opPenalOtra = 0;
-      let opSaldoNetoTotal = 0;
-
-      const opRows = sortedOpVals.map(v => {
-        const progMes = coNum(v.programado);
-        const ejecMes = coNum(v.ejecutado);
-        const amortAd = coNum(v.amortAd);
-        const amortAm = coNum(v.amortAm);
-        const retFc = coNum(v.retencionFc);
-        const penal = coNum(v.penalidad);
-        const tipoPenal = String(v.tipoPenalidad || "Ninguna");
-
-        opProgAcum += progMes;
-        opEjecAcum += ejecMes;
-        opAmortAdAcum += amortAd;
-        opAmortAmAcum += amortAm;
-        opRetFcAcum += retFc;
-        opPenalTotal += penal;
-        if (tipoPenal === "Mora") opPenalMora += penal;
-        else if (tipoPenal === "Otra") opPenalOtra += penal;
-        else if (penal > 0) opPenalOtra += penal;
-
-        const facturable = ejecMes - amortAd - amortAm;
-        const detraccion = Math.round(facturable * 0.04);
-        const saldoNeto = facturable - retFc - penal;
-        opFacturableTotal += facturable;
-        opDetraccionTotal += detraccion;
-        opSaldoNetoTotal += saldoNeto;
-
-        const saldoAd = Math.max(0, opAd - opAmortAdAcum);
-        const saldoAm = Math.max(0, opAm - opAmortAmAcum);
-        const saldoTotalAdel = saldoAd + saldoAm;
-        let estadoAdel = "100% AMORTIZADO";
-        if (saldoTotalAdel > 0.01) {
-          if (saldoAm <= 0.01 && saldoAd > 0.01) estadoAdel = "AM CANCELADO / AD PEND.";
-          else estadoAdel = "EN AMORTIZACIÓN";
-        }
-
-        return {
-          ...v,
-          progMes,
-          progAcum: opProgAcum,
-          ejecMes,
-          ejecAcum: opEjecAcum,
-          pctNeto: opSaldoEjec > 0 ? (opEjecAcum / opSaldoEjec) * 100 : 0,
-          pctOrig: opMontoOrig > 0 ? (opEjecAcum / opMontoOrig) * 100 : 0,
-          amortAd,
-          amortAdAcum: opAmortAdAcum,
-          saldoAd,
-          amortAm,
-          amortAmAcum: opAmortAmAcum,
-          saldoAm,
-          saldoTotalAdel,
-          estadoAdel,
-          facturable,
-          detraccion,
-          retFc,
-          penal,
-          tipoPenal,
-          saldoNeto
-        };
-      });
-
-      const opSaldoContrato = Math.max(0, opSaldoEjec - opEjecAcum);
-      const opPctAvance = opSaldoEjec > 0 ? (opEjecAcum / opSaldoEjec) * 100 : 0;
-      const opEstado = (opSaldoEjec > 0 && opPctAvance >= 99.99) ? "CULMINADO 100%" : "EN EJECUCIÓN";
-      const saldoAdFinal = Math.max(0, opAd - opAmortAdAcum);
-      const saldoAmFinal = Math.max(0, opAm - opAmortAmAcum);
-      const saldoAdelantosTotal = saldoAdFinal + saldoAmFinal;
-
-      // Adicionales (múltiples adicionales por obra)
+      // Adicionales primero para jalar automáticamente el total de Deductivo Vinculante
       const sortedAds = (co.adicionales || [])
         .slice()
         .sort((a, b) => coNum(a.numero) - coNum(b.numero) || String(a.id).localeCompare(String(b.id)));
@@ -7971,11 +7778,102 @@
         : (adBruto <= 0 ? "NO APLICA" : (adPctAvance >= 99.99 ? "CULMINADO 100%" : "EN EJECUCIÓN"));
       const adRows = adItems.length ? adItems[0].rows : [];
 
-      // Subtotal Ejecución de Obra (consistencia contable entre deductivo principal y adicionales)
-      const effectiveDeductivo = opDeductivo > 0 ? Math.max(opDeductivo, adDed) : adDed;
-      const effectiveOpSaldoEjec = Math.max(0, opMontoOrig - effectiveDeductivo);
-      const effectiveOpSaldoContrato = Math.max(0, effectiveOpSaldoEjec - opEjecAcum);
-      const effectiveOpPctAvance = effectiveOpSaldoEjec > 0 ? (opEjecAcum / effectiveOpSaldoEjec) * 100 : 0;
+      // Obra Principal: Deductivo Vinculante jalado automáticamente desde Adicionales
+      const opDeductivo = adDed;
+      const opSaldoEjec = Math.max(0, opMontoOrig - opDeductivo);
+      const opAd = coNum(op.adelantoDirecto);
+      const opAm = coNum(op.adelantoMateriales);
+      const opTotalAdel = opAd + opAm;
+      const opGarantiaReq = opMontoOrig * 0.10;
+
+      const sortedOpVals = (co.obraPrincipalVals || [])
+        .slice()
+        .sort((a, b) => coNum(a.numero) - coNum(b.numero));
+
+      let opProgAcum = 0;
+      let opEjecAcum = 0;
+      let opAmortAdAcum = 0;
+      let opAmortAmAcum = 0;
+      let opFacturableTotal = 0;
+      let opDetraccionTotal = 0;
+      let opRetFcAcum = 0;
+      let opPenalTotal = 0;
+      let opPenalMora = 0;
+      let opPenalOtra = 0;
+      let opSaldoNetoTotal = 0;
+
+      const opRows = sortedOpVals.map(v => {
+        const progMes = coNum(v.programado);
+        const ejecMes = coNum(v.ejecutado);
+        const amortAd = coNum(v.amortAd);
+        const amortAm = coNum(v.amortAm);
+        const retFc = coNum(v.retencionFc);
+        const penal = coNum(v.penalidad);
+        const tipoPenal = String(v.tipoPenalidad || "Ninguna");
+
+        opProgAcum += progMes;
+        opEjecAcum += ejecMes;
+        opAmortAdAcum += amortAd;
+        opAmortAmAcum += amortAm;
+        opRetFcAcum += retFc;
+        opPenalTotal += penal;
+        if (tipoPenal === "Mora") opPenalMora += penal;
+        else if (tipoPenal === "Otra") opPenalOtra += penal;
+        else if (penal > 0) opPenalOtra += penal;
+
+        const facturable = ejecMes - amortAd - amortAm;
+        const detraccion = Math.round(facturable * 0.04);
+        const saldoNeto = facturable - retFc - penal;
+        opFacturableTotal += facturable;
+        opDetraccionTotal += detraccion;
+        opSaldoNetoTotal += saldoNeto;
+
+        const saldoAd = Math.max(0, opAd - opAmortAdAcum);
+        const saldoAm = Math.max(0, opAm - opAmortAmAcum);
+        const saldoTotalAdel = saldoAd + saldoAm;
+        let estadoAdel = "100% AMORTIZADO";
+        if (saldoTotalAdel > 0.01) {
+          if (saldoAm <= 0.01 && saldoAd > 0.01) estadoAdel = "AM CANCELADO / AD PEND.";
+          else estadoAdel = "EN AMORTIZACIÓN";
+        }
+
+        return {
+          ...v,
+          progMes,
+          progAcum: opProgAcum,
+          ejecMes,
+          ejecAcum: opEjecAcum,
+          pctNeto: opSaldoEjec > 0 ? (opEjecAcum / opSaldoEjec) * 100 : 0,
+          pctOrig: opMontoOrig > 0 ? (opEjecAcum / opMontoOrig) * 100 : 0,
+          amortAd,
+          amortAdAcum: opAmortAdAcum,
+          saldoAd,
+          amortAm,
+          amortAmAcum: opAmortAmAcum,
+          saldoAm,
+          saldoTotalAdel,
+          estadoAdel,
+          facturable,
+          detraccion,
+          retFc,
+          penal,
+          tipoPenal,
+          saldoNeto
+        };
+      });
+
+      const opSaldoContrato = Math.max(0, opSaldoEjec - opEjecAcum);
+      const opPctAvance = opSaldoEjec > 0 ? (opEjecAcum / opSaldoEjec) * 100 : 0;
+      const opEstado = (opSaldoEjec > 0 && opPctAvance >= 99.99) ? "CULMINADO 100%" : "EN EJECUCIÓN";
+      const saldoAdFinal = Math.max(0, opAd - opAmortAdAcum);
+      const saldoAmFinal = Math.max(0, opAm - opAmortAmAcum);
+      const saldoAdelantosTotal = saldoAdFinal + saldoAmFinal;
+
+      // Subtotal Ejecución de Obra
+      const effectiveDeductivo = opDeductivo;
+      const effectiveOpSaldoEjec = opSaldoEjec;
+      const effectiveOpSaldoContrato = opSaldoContrato;
+      const effectiveOpPctAvance = opPctAvance;
       const obraMontoVigente = effectiveOpSaldoEjec + adBruto;
       const obraMontoVigenteNeto = obraMontoVigente;
       const obraEjecAcum = opEjecAcum + adEjecAcum;
@@ -8224,7 +8122,6 @@
       co.obraPrincipal = {
         ...co.obraPrincipal,
         montoOriginal: opOrig,
-        deductivoVinculante: coNum(el("coOpDeductivo")?.value),
         adelantoDirecto: coNum(el("coOpAdelantoDirecto")?.value),
         adelantoMateriales: coNum(el("coOpAdelantoMat")?.value)
       };
@@ -8402,7 +8299,7 @@
       el("coOpContrato").value = op.contrato || "";
       el("coOpCorte").value = op.corte || "";
       el("coOpMontoOrig").value = coNum(op.montoOriginal) || "";
-      el("coOpDeductivo").value = coNum(op.deductivoVinculante) || "";
+      el("coOpDeductivo").value = m.adDed.toFixed(2);
       el("coOpAdelantoDirecto").value = coNum(op.adelantoDirecto) || "";
       el("coOpAdelantoMat").value = coNum(op.adelantoMateriales) || "";
       el("coOpPlazoOrig").value = coNum(op.plazoOriginal) || "";
@@ -8899,7 +8796,7 @@
     if (el("btnBackToCartera")) el("btnBackToCartera").addEventListener("click", () => switchTab("cartera"));
     if (el("btnExportControlObraExcel")) el("btnExportControlObraExcel").addEventListener("click", exportControlObraToExcel);
 
-    ["coOpMontoOrig", "coOpDeductivo", "coOpAdelantoDirecto", "coOpAdelantoMat", "coAdBruto", "coAdDeductivo"].forEach(id => {
+    ["coOpMontoOrig", "coOpAdelantoDirecto", "coOpAdelantoMat", "coAdBruto", "coAdDeductivo"].forEach(id => {
       if (el(id)) el(id).addEventListener("input", updateCoLiveParamBadges);
     });
 
@@ -8933,7 +8830,7 @@
           contrato: el("coOpContrato").value.trim(),
           corte: el("coOpCorte").value.trim(),
           montoOriginal: coNum(el("coOpMontoOrig").value),
-          deductivoVinculante: coNum(el("coOpDeductivo").value),
+          deductivoVinculante: computeControlObraMetrics(next).adDed,
           adelantoDirecto: coNum(el("coOpAdelantoDirecto").value),
           adelantoMateriales: coNum(el("coOpAdelantoMat").value),
           plazoOriginal: coNum(el("coOpPlazoOrig").value),
