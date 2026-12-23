@@ -1027,6 +1027,12 @@
                   <button type="button" data-cartera-tipo="OBRA" class="cartera-tipo-btn px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-unac-dark">Obras</button>
                   <button type="button" data-cartera-tipo="EQUIPAMIENTO" class="cartera-tipo-btn px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-unac-dark">Equipamiento</button>
                 </div>
+                <select id="filterCarteraEstadoInv" aria-label="Filtrar por estado de inversión" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-unac-dark focus:bg-white focus:border-unac-mid focus:outline-none">
+                  <option value="ALL">Todas las fases</option>
+                  <option value="Expediente Técnico">Expediente Técnico</option>
+                  <option value="Ejecución">Ejecución</option>
+                  <option value="Liquidación">Liquidación</option>
+                </select>
                 <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs">
                   <button type="button" id="btnCarteraViewGrid" data-cartera-view="GRID" class="cartera-view-btn px-2.5 py-1 rounded-lg font-bold bg-white text-unac-dark shadow-sm inline-flex items-center gap-1 transition">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
@@ -1505,7 +1511,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.2</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.3</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1524,7 +1530,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.2</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.3</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">22/12/2026</span>
                   </div>
                 </div>
@@ -1624,8 +1630,8 @@
             <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-unac-mid flex items-center justify-center">
               <i data-lucide="building-2" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-sm font-extrabold text-unac-dark">No hay inversiones de tipo OBRA registradas</h3>
-            <p class="text-xs text-slate-500 max-w-md mx-auto">El módulo de Control de Obra está habilitado únicamente para inversiones de tipo <strong>OBRA</strong>. Registre o clasifique una inversión como OBRA en la Cartera de Inversiones.</p>
+            <h3 class="text-sm font-extrabold text-unac-dark">No hay obras en Ejecución o Liquidación</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">El módulo de Control de Obra está habilitado únicamente para inversiones de tipo <strong>OBRA</strong> cuyo Estado de Inversión sea <strong>Ejecución</strong> o <strong>Liquidación</strong>. Las obras en <strong>Expediente Técnico</strong> no habilitan Control de Obra.</p>
           </div>
 
           <!-- Contenedor principal del Control de Obra -->
@@ -2653,7 +2659,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.2</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.3</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -2958,7 +2964,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tipo de Inversión *</label>
             <select id="invTipo" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
@@ -2967,8 +2973,17 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Estado Operativo *</label>
-            <input id="invEstado" required type="text" placeholder="Ej. En ejecución / En estudios" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
+            <label for="invEstadoInversion" class="block text-[11px] font-semibold text-slate-600 mb-1">Estado de Inversión *</label>
+            <select id="invEstadoInversion" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none font-semibold">
+              <option value="Expediente Técnico">Expediente Técnico</option>
+              <option value="Ejecución">Ejecución</option>
+              <option value="Liquidación">Liquidación</option>
+            </select>
+            <p class="text-[10px] text-slate-400 mt-1">Solo obras en Ejecución o Liquidación habilitan Control de Obra.</p>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Estado Operativo / Detalle *</label>
+            <input id="invEstado" required type="text" placeholder="Ej. En ejecución / Elaboración de ET" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-unac-mid focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Avance Físico Ref. (%)</label>
@@ -3110,12 +3125,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.5.2",
-      releaseDate: "22/12/2026",
+      version: "v1.5.3",
+      releaseDate: "23/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
       changelog: [
+        {
+          version: "v1.5.3",
+          date: "23/12/2026",
+          notes: "Cartera de Inversiones: nuevo Estado de Inversión (Expediente Técnico, Ejecución, Liquidación), independiente del Estado Contrato Principal, con filtro por fase y restricción de Control de Obra únicamente para obras en Ejecución o Liquidación."
+        },
         {
           version: "v1.5.2",
           date: "22/12/2026",
@@ -3410,7 +3430,7 @@
           inversiones = snap.docs
             .map(d => ({ ...d.data(), cui: String(d.data().cui || d.id).trim() }))
             .filter(inv => inv.cui !== "")
-            .map(inv => ({ ...inv, tipo: getInvTipo(inv) }));
+            .map(inv => ({ ...inv, tipo: getInvTipo(inv), estadoInversion: getInvEstadoInversion(inv) }));
           saveDataCache();
           markOnline();
           if (currentUser) scheduleRenderAll();
@@ -3750,6 +3770,34 @@
 
     function getInvTipo(inv) {
       return String((inv && inv.tipo) || "OBRA").trim().toUpperCase() === "EQUIPAMIENTO" ? "EQUIPAMIENTO" : "OBRA";
+    }
+
+    const INV_ESTADOS_VALIDOS = ["Expediente Técnico", "Ejecución", "Liquidación"];
+
+    function getInvEstadoInversion(inv) {
+      if (!inv) return "Ejecución";
+      const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+      const raw = norm(inv.estadoInversion);
+      if (raw.includes("expediente")) return "Expediente Técnico";
+      if (raw.includes("liquidac")) return "Liquidación";
+      if (raw.includes("ejecuc")) return "Ejecución";
+      // Respaldo compatible para registros previos sin campo estadoInversion
+      const op = norm(inv.estadoOperativo);
+      if (op.includes("expediente") || op.includes("estudio")) return "Expediente Técnico";
+      if (op.includes("liquidac")) return "Liquidación";
+      return "Ejecución";
+    }
+
+    function canHaveControlObra(inv) {
+      if (!inv || getInvTipo(inv) !== "OBRA") return false;
+      const fase = getInvEstadoInversion(inv);
+      return fase === "Ejecución" || fase === "Liquidación";
+    }
+
+    function getInvEstadoBadgeClass(estInv) {
+      if (estInv === "Expediente Técnico") return "bg-sky-50 text-sky-700 border-sky-200";
+      if (estInv === "Liquidación") return "bg-indigo-50 text-indigo-700 border-indigo-200";
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
     }
 
     function getAvanceRealInversion(inv) {
@@ -4287,6 +4335,13 @@
       });
     });
 
+    if (el("filterCarteraEstadoInv")) {
+      el("filterCarteraEstadoInv").addEventListener("change", () => {
+        renderCartera();
+        lucide.createIcons();
+      });
+    }
+
     // Selector vista Tarjetas / Lista en Cartera
     function applyCarteraViewToggleUI() {
       document.querySelectorAll(".cartera-view-btn").forEach(b => {
@@ -4786,7 +4841,7 @@
       const rojos = hitos.filter(h => h._semaforo === "ROJO").length;
 
       el("navBadgeCartera").textContent = inversiones.length;
-      if (el("navBadgeObras")) el("navBadgeObras").textContent = inversiones.filter(i => getInvTipo(i) === "OBRA").length;
+      if (el("navBadgeObras")) el("navBadgeObras").textContent = inversiones.filter(canHaveControlObra).length;
       el("navBadgeHitos").textContent = hitos.length;
 
       const urgentBadge = el("navBadgeUrgent");
@@ -5023,6 +5078,7 @@
                 <span class="px-2 py-0.5 rounded-full border text-[9px] font-extrabold ${semCls}">${estGral}</span>
                 <span class="text-[11px] font-extrabold text-unac-mid">CUI ${escapeHtml(inv.cui)}</span>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${getInvTipo(inv) === "OBRA" ? "bg-blue-100 text-unac-dark" : "bg-purple-100 text-purple-800"}">${getInvTipo(inv)}</span>
+                <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold ${getInvEstadoBadgeClass(getInvEstadoInversion(inv))}">${escapeHtml(getInvEstadoInversion(inv))}</span>
               </div>
               <div class="text-xs font-bold text-unac-dark leading-snug break-words">${escapeHtml(inv.nombre)}</div>
               <div class="flex items-center gap-2 text-[10px] text-slate-500">
@@ -5167,9 +5223,13 @@
 
     function renderCartera() {
       applyCarteraViewToggleUI();
-      const visibleInvs = activeCarteraTipo === "ALL"
+      const faseFilter = el("filterCarteraEstadoInv") ? el("filterCarteraEstadoInv").value : "ALL";
+      let visibleInvs = activeCarteraTipo === "ALL"
         ? inversiones
         : inversiones.filter(inv => getInvTipo(inv) === activeCarteraTipo);
+      if (faseFilter && faseFilter !== "ALL") {
+        visibleInvs = visibleInvs.filter(inv => getInvEstadoInversion(inv) === faseFilter);
+      }
 
       el("carteraCountLabel").textContent = visibleInvs.length;
       const grid = el("carteraGrid");
@@ -5203,7 +5263,10 @@
           : "bg-slate-100 text-slate-500 border-slate-200";
         const editable = canEditCui(inv.cui);
         const imm = getInversionImmediateAction(inv);
-        return { inv, list, rojo, ambar, verde, estGral, badgeCls, avInfo, avBadgeCls, editable, imm };
+        const estadoInv = getInvEstadoInversion(inv);
+        const estadoInvCls = getInvEstadoBadgeClass(estadoInv);
+        const hasCo = canHaveControlObra(inv);
+        return { inv, list, rojo, ambar, verde, estGral, badgeCls, avInfo, avBadgeCls, editable, imm, estadoInv, estadoInvCls, hasCo };
       });
 
       const bindCarteraEvents = (scopeEl) => {
@@ -5229,7 +5292,7 @@
       };
 
       if (!isList) {
-        grid.innerHTML = itemsData.map(({ inv, list, rojo, ambar, verde, estGral, badgeCls, avInfo, avBadgeCls, editable, imm }) => {
+        grid.innerHTML = itemsData.map(({ inv, list, rojo, ambar, verde, estGral, badgeCls, avInfo, avBadgeCls, editable, imm, estadoInv, estadoInvCls, hasCo }) => {
           const immTag = imm.isFromHito
             ? `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-unac-dark text-[9px] font-bold">Último hito</span>`
             : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-semibold">Referencial</span>`;
@@ -5240,6 +5303,7 @@
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-unac-mid">CUI ${escapeHtml(inv.cui)}</span>
                     <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${getInvTipo(inv) === 'OBRA' ? 'bg-blue-100 text-unac-dark' : 'bg-purple-100 text-purple-800'}">${getInvTipo(inv)}</span>
+                    <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold ${estadoInvCls}">${escapeHtml(estadoInv)}</span>
                   </div>
                   <h3 class="text-sm font-bold text-unac-dark mt-1 leading-snug break-words">${escapeHtml(inv.nombre)}</h3>
                   <span class="inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
@@ -5298,10 +5362,12 @@
                         <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-unac-gold"></i>
                         Compras (${avInfo.count})
                       </button>`
-                    : `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra px-3 py-1.5 rounded-xl bg-unac-gold hover:bg-amber-500 text-unac-dark text-[11px] font-extrabold transition flex items-center gap-1.5 shadow-sm">
-                        <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
-                        Control de Obra
-                      </button>`
+                    : hasCo
+                      ? `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra px-3 py-1.5 rounded-xl bg-unac-gold hover:bg-amber-500 text-unac-dark text-[11px] font-extrabold transition flex items-center gap-1.5 shadow-sm">
+                          <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                          Control de Obra
+                        </button>`
+                      : `<span class="px-2.5 py-1.5 rounded-xl border text-[10px] font-bold ${estadoInvCls}" title="Control de Obra se habilita en Ejecución o Liquidación">En Expediente Técnico</span>`
                   }
                   ${editable
                     ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-unac-dark text-[11px] font-bold transition flex items-center gap-1">
@@ -5320,7 +5386,7 @@
         }).join("");
         bindCarteraEvents(grid);
       } else if (listWrap) {
-        const tableRows = itemsData.map(({ inv, list, rojo, ambar, verde, estGral, badgeCls, avInfo, editable, imm }) => `
+        const tableRows = itemsData.map(({ inv, list, rojo, ambar, verde, estGral, badgeCls, avInfo, editable, imm, estadoInv, estadoInvCls, hasCo }) => `
           <tr class="hover:bg-blue-50/40 transition align-top">
             <td class="py-3 px-2.5 break-words space-y-1">
               <div class="font-extrabold text-unac-mid">CUI ${escapeHtml(inv.cui)}</div>
@@ -5328,6 +5394,7 @@
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${getInvTipo(inv) === "OBRA" ? "bg-blue-100 text-unac-dark" : "bg-purple-100 text-purple-800"}">${getInvTipo(inv)}</span>
                 <span class="px-1.5 py-0.5 rounded-full border text-[9px] font-bold ${badgeCls}">${estGral}</span>
               </div>
+              <span class="inline-block px-1.5 py-0.5 rounded border text-[9px] font-bold ${estadoInvCls}">${escapeHtml(estadoInv)}</span>
             </td>
             <td class="py-3 px-2.5 break-words space-y-1">
               <div class="font-bold text-unac-dark leading-snug">${escapeHtml(inv.nombre)}</div>
@@ -5360,7 +5427,9 @@
               <div class="flex flex-col gap-1 items-center">
                 ${getInvTipo(inv) === "EQUIPAMIENTO"
                   ? `<button data-compras="${escapeHtml(inv.cui)}" class="btn-open-compras w-full px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Compras (${avInfo.count})</button>`
-                  : `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra w-full px-2 py-1 rounded-lg bg-unac-gold hover:bg-amber-500 text-unac-dark text-[10px] font-extrabold transition">Control de Obra</button>`
+                  : hasCo
+                    ? `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra w-full px-2 py-1 rounded-lg bg-unac-gold hover:bg-amber-500 text-unac-dark text-[10px] font-extrabold transition">Control de Obra</button>`
+                    : `<span class="w-full text-center px-2 py-1 rounded-lg border text-[9.5px] font-bold ${estadoInvCls}">En Expediente</span>`
                 }
                 <div class="flex items-center gap-1 w-full justify-center">
                   ${editable ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-unac-dark text-[10px] font-bold">Editar</button>` : ``}
@@ -5371,13 +5440,14 @@
           </tr>
         `).join("");
 
-        const mobileCards = itemsData.map(({ inv, rojo, ambar, verde, estGral, badgeCls, avInfo, editable, imm }) => `
+        const mobileCards = itemsData.map(({ inv, rojo, ambar, verde, estGral, badgeCls, avInfo, editable, imm, estadoInv, estadoInvCls, hasCo }) => `
           <div class="border border-slate-200 rounded-2xl p-3 bg-white space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-[11px] font-extrabold text-unac-mid">CUI ${escapeHtml(inv.cui)}</span>
                   <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${getInvTipo(inv) === "OBRA" ? "bg-blue-100 text-unac-dark" : "bg-purple-100 text-purple-800"}">${getInvTipo(inv)}</span>
+                  <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold ${estadoInvCls}">${escapeHtml(estadoInv)}</span>
                 </div>
                 <div class="text-xs font-bold text-unac-dark leading-snug mt-0.5 break-words">${escapeHtml(inv.nombre)}</div>
               </div>
@@ -5399,7 +5469,7 @@
                 <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">V:${verde}</span>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                ${getInvTipo(inv) === "OBRA" ? `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra px-2.5 py-1 rounded-lg bg-unac-gold text-unac-dark text-[10px] font-extrabold">Control Obra</button>` : ``}
+                ${getInvTipo(inv) === "OBRA" ? (hasCo ? `<button data-co-cui="${escapeHtml(inv.cui)}" class="btn-open-control-obra px-2.5 py-1 rounded-lg bg-unac-gold text-unac-dark text-[10px] font-extrabold">Control Obra</button>` : `<span class="px-2 py-1 rounded-lg border text-[9.5px] font-bold ${estadoInvCls}">En Expediente</span>`) : ``}
                 ${editable ? `<button data-edit-inv="${escapeHtml(inv.cui)}" class="btn-edit-inv px-2.5 py-1 rounded-lg bg-slate-100 text-unac-dark text-[10px] font-bold">Editar</button>` : ``}
                 <button data-goto="${escapeHtml(inv.cui)}" class="btn-goto px-2.5 py-1 rounded-lg bg-unac-dark text-white text-[10px] font-bold">Ver hitos →</button>
               </div>
@@ -6257,6 +6327,7 @@
       el("invCui").value = "";
       el("invCui").disabled = false;
       el("invTipo").value = "OBRA";
+      if (el("invEstadoInversion")) el("invEstadoInversion").value = "Expediente Técnico";
       el("invNombre").value = "";
       el("invEstado").value = "";
       el("invAvance").value = "0";
@@ -6275,6 +6346,7 @@
       el("invCui").value = inv.cui;
       el("invCui").disabled = true;
       el("invTipo").value = getInvTipo(inv);
+      if (el("invEstadoInversion")) el("invEstadoInversion").value = getInvEstadoInversion(inv);
       el("invNombre").value = inv.nombre || "";
       el("invEstado").value = inv.estadoOperativo || "";
       el("invAvance").value = inv.avance ?? 0;
@@ -6301,6 +6373,7 @@
       const data = {
         cui,
         tipo: el("invTipo").value || "OBRA",
+        estadoInversion: el("invEstadoInversion") ? el("invEstadoInversion").value : "Expediente Técnico",
         nombre: el("invNombre").value.trim(),
         estadoOperativo: el("invEstado").value.trim(),
         avance: parseFloat(el("invAvance").value) || 0,
@@ -6658,7 +6731,7 @@
 
       // Hoja 2: Cartera de Inversiones (CUI)
       const carteraHeaders = [
-        "CUI", "Tipo", "Proyecto", "Estado Operativo", "Avance Físico (%)",
+        "CUI", "Tipo", "Estado de Inversión", "Proyecto", "Estado Operativo", "Avance Físico (%)",
         "Fuente Avance", "Total Hitos", "Críticos (Rojo)", "Alertas (Ámbar)",
         "Conformes (Verde)", "Semáforo General", "Acción Inmediata PMO"
       ];
@@ -6671,14 +6744,14 @@
         const avInfo = getAvanceRealInversion(inv);
         const imm = getInversionImmediateAction(inv);
         return [
-          String(inv.cui), getInvTipo(inv), inv.nombre || "", inv.estadoOperativo || "",
+          String(inv.cui), getInvTipo(inv), getInvEstadoInversion(inv), inv.nombre || "", inv.estadoOperativo || "",
           Number(avInfo.pct.toFixed(2)), avInfo.source, list.length, rojo, ambar, verde,
           semGral, imm.text
         ];
       });
       const wsCartera = XLSX.utils.aoa_to_sheet([carteraHeaders, ...carteraRows]);
       wsCartera["!cols"] = [
-        { wch: 12 }, { wch: 14 }, { wch: 36 }, { wch: 26 }, { wch: 15 },
+        { wch: 12 }, { wch: 14 }, { wch: 20 }, { wch: 36 }, { wch: 26 }, { wch: 15 },
         { wch: 22 }, { wch: 11 }, { wch: 13 }, { wch: 13 }, { wch: 15 },
         { wch: 16 }, { wch: 44 }
       ];
@@ -6718,10 +6791,10 @@
       ];
       XLSX.utils.book_append_sheet(wb, wsComp, "Compras_Equipamiento");
 
-      // Hoja 5: Resumen Consolidado de Control de Obra (solo OBRAS)
-      const obrasExcel = inversiones.filter(inv => getInvTipo(inv) === "OBRA");
+      // Hoja 5: Resumen Consolidado de Control de Obra (solo OBRAS en Ejecución o Liquidación)
+      const obrasExcel = inversiones.filter(canHaveControlObra);
       const coHeaders = [
-        "CUI", "Obra", "Contratista", "N.° Contrato", "Corte / Mes", "Estado Contrato Principal",
+        "CUI", "Obra", "Estado de Inversión", "Contratista", "N.° Contrato", "Corte / Mes", "Estado Contrato Principal",
         "Monto Original (S/)", "Deductivos (S/)", "Adicionales Bruto (S/)",
         "Monto Vigente Obra (S/)", "Ejecutado Obra (S/)", "% Avance Obra",
         "Mod. Adelanto Directo", "Mod. Adelanto Materiales", "Mod. Fiel Cumplimiento",
@@ -6731,7 +6804,7 @@
         const co = getControlObra(inv.cui);
         const m = computeControlObraMetrics(co);
         return [
-          String(inv.cui), inv.nombre || "", co.obraPrincipal.contratista || "",
+          String(inv.cui), inv.nombre || "", getInvEstadoInversion(inv), co.obraPrincipal.contratista || "",
           co.obraPrincipal.contrato || "", co.obraPrincipal.corte || "", m.opEstado,
           m.opMontoOrig, m.adDed, m.adBruto, m.obraMontoVigente, m.obraEjecAcum,
           Number(m.avanceGlobalObraPct.toFixed(2)),
@@ -6742,7 +6815,7 @@
       });
       const wsCo = XLSX.utils.aoa_to_sheet([coHeaders, ...coRows]);
       wsCo["!cols"] = [
-        { wch: 12 }, { wch: 36 }, { wch: 24 }, { wch: 18 }, { wch: 14 }, { wch: 18 },
+        { wch: 12 }, { wch: 36 }, { wch: 18 }, { wch: 24 }, { wch: 18 }, { wch: 14 }, { wch: 18 },
         { wch: 16 }, { wch: 14 }, { wch: 16 }, { wch: 18 }, { wch: 16 },
         { wch: 13 }, { wch: 16 }, { wch: 18 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 18 }, { wch: 18 }
       ];
@@ -7462,7 +7535,13 @@
     }
 
     function openControlObraForCui(cui) {
-      activeCoCui = String(cui || "").trim();
+      const targetCui = String(cui || "").trim();
+      const inv = inversiones.find(x => String(x.cui).trim() === targetCui);
+      if (inv && !canHaveControlObra(inv)) {
+        showToast("Control de Obra solo está habilitado para obras en Ejecución o Liquidación");
+        return;
+      }
+      activeCoCui = targetCui;
       activeCoSubTab = "resumen";
       activeCoAdicionalId = "";
       resetCoRowEditStates(true);
@@ -7639,13 +7718,13 @@
         }
       }
 
-      const obrasList = inversiones.filter(inv => getInvTipo(inv) === "OBRA");
+      const obrasList = inversiones.filter(canHaveControlObra);
       if (obrasList.length === 0) {
-        select.innerHTML = `<option value="">Sin obras registradas</option>`;
+        select.innerHTML = `<option value="">Sin obras en Ejecución o Liquidación</option>`;
         emptyBox.classList.remove("hidden");
         contentWrap.classList.add("hidden");
         if (el("btnExportControlObraExcel")) el("btnExportControlObraExcel").classList.add("hidden");
-        if (el("coHeaderMeta")) el("coHeaderMeta").textContent = "Registre una inversión de tipo OBRA para usar este módulo.";
+        if (el("coHeaderMeta")) el("coHeaderMeta").textContent = "Registre una inversión de tipo OBRA en Ejecución o Liquidación para usar este módulo.";
         return;
       }
 
@@ -7659,7 +7738,7 @@
 
       select.innerHTML = obrasList.map(inv => {
         const sel = String(inv.cui).trim() === activeCoCui ? "selected" : "";
-        return `<option value="${escapeHtml(inv.cui)}" ${sel}>CUI ${escapeHtml(inv.cui)} — ${escapeHtml(inv.nombre)}</option>`;
+        return `<option value="${escapeHtml(inv.cui)}" ${sel}>CUI ${escapeHtml(inv.cui)} — ${escapeHtml(inv.nombre)} [${escapeHtml(getInvEstadoInversion(inv))}]</option>`;
       }).join("");
 
       const editable = canEditCui(activeCoCui);
@@ -7692,12 +7771,14 @@
       }
 
       if (el("coHeaderMeta")) {
+        const activeInv = inversiones.find(inv => String(inv.cui).trim() === activeCoCui);
         el("coHeaderMeta").textContent = [
+          activeInv ? `Fase Inversión: ${getInvEstadoInversion(activeInv)}` : "",
           op.contratista ? `Contratista: ${op.contratista}` : "Contratista sin definir",
           op.contrato ? `Contrato: ${op.contrato}` : "Contrato s/n",
           op.corte ? `Corte: ${op.corte}` : "Corte pendiente",
-          `Estado: ${m.opEstado}`
-        ].join(" · ");
+          `Estado Contrato: ${m.opEstado}`
+        ].filter(Boolean).join(" · ");
       }
 
       // Resumen Ejecutivo: Estado Contrato Principal y Modalidades de Garantía
