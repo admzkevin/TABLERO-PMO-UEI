@@ -1511,7 +1511,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.3</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.4</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1530,7 +1530,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.3</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.4</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">22/12/2026</span>
                   </div>
                 </div>
@@ -1655,22 +1655,40 @@
                     </select>
                   </div>
 
-                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-1.5">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Adelanto Directo (10%)</div>
+                  <div id="coResAdBox" class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-1.5">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Adelanto Directo (10%)</span>
+                      <span id="coResAdModBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9px] font-bold bg-slate-100 text-slate-600 border-slate-200 shrink-0">No aplica</span>
+                    </div>
                     <div id="coResAdMonto" class="text-base font-extrabold text-unac-dark">S/ 0.00</div>
-                    <div><span id="coResAdModBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold bg-slate-100 text-slate-600 border-slate-200">No aplica</span></div>
+                    <div class="space-y-1">
+                      <span id="coResAdStatusBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-slate-100 text-slate-600 border-slate-200">Sin adelanto</span>
+                      <div id="coResAdSaldoLine" class="text-[10px] font-semibold text-slate-500">Falta amortizar: S/ 0.00</div>
+                    </div>
                   </div>
 
-                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-1.5">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Adelanto de Materiales (20%)</div>
+                  <div id="coResAmBox" class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-1.5">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Adelanto de Materiales (20%)</span>
+                      <span id="coResAmModBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9px] font-bold bg-slate-100 text-slate-600 border-slate-200 shrink-0">No aplica</span>
+                    </div>
                     <div id="coResAmMonto" class="text-base font-extrabold text-unac-dark">S/ 0.00</div>
-                    <div><span id="coResAmModBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold bg-slate-100 text-slate-600 border-slate-200">No aplica</span></div>
+                    <div class="space-y-1">
+                      <span id="coResAmStatusBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-slate-100 text-slate-600 border-slate-200">Sin adelanto</span>
+                      <div id="coResAmSaldoLine" class="text-[10px] font-semibold text-slate-500">Falta amortizar: S/ 0.00</div>
+                    </div>
                   </div>
 
-                  <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-1.5">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Garantía Fiel Cumplimiento (10%)</div>
+                  <div id="coResFcBox" class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col justify-between gap-1.5">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Garantía Fiel Cumpl. (10%)</span>
+                      <span id="coResFcModBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9px] font-bold bg-amber-50 text-amber-800 border-amber-200 shrink-0">Retención</span>
+                    </div>
                     <div id="coResFcMonto" class="text-base font-extrabold text-indigo-800">S/ 0.00</div>
-                    <div><span id="coResFcModBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold bg-amber-50 text-amber-800 border-amber-200">Retención</span></div>
+                    <div class="space-y-1">
+                      <span id="coResFcStatusBadge" class="inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-slate-100 text-slate-600 border-slate-200">Vigente</span>
+                      <div id="coResFcSaldoLine" class="text-[10px] font-semibold text-slate-500">Se libera tras liquidación</div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1696,6 +1714,31 @@
                   <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Monto Vigente Supervisión</div>
                   <div id="coKpiSupervision" class="text-xl font-extrabold text-indigo-800">S/ 0.00</div>
                   <div id="coKpiSupervisionSub" class="text-[11px] font-semibold text-slate-500">Val.: S/ 0.00 · Pend.: S/ 0.00</div>
+                </div>
+              </div>
+
+              <!-- Franja compacta: Otras Retenciones y Descuento Automático Supervisión (Ley 32069) -->
+              <div id="coResRetencionesMoraStrip" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Otras Retenciones · Contratista</div>
+                    <div class="text-[10px] text-slate-400">Obligaciones distintas a penalidad</div>
+                  </div>
+                  <div id="coResOpOtrasRet" class="text-sm font-extrabold text-unac-dark tabular-nums shrink-0">S/ 0.00</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Otras Retenciones · Supervisión</div>
+                    <div class="text-[10px] text-slate-400">Obligaciones distintas a penalidad</div>
+                  </div>
+                  <div id="coResSupOtrasRet" class="text-sm font-extrabold text-unac-dark tabular-nums shrink-0">S/ 0.00</div>
+                </div>
+                <div class="rounded-xl bg-rose-50/70 border border-rose-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Sup. Adicional Asumida (Ley 32069)</div>
+                    <div id="coResSupAsumidoSub" class="text-[10px] text-rose-700/80">0 d.c. excedidos · Sin descuento</div>
+                  </div>
+                  <div id="coResSupAsumido" class="text-sm font-extrabold text-rose-700 tabular-nums shrink-0">S/ 0.00</div>
                 </div>
               </div>
 
@@ -1959,12 +2002,12 @@
               <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
                   <h3 class="text-sm font-extrabold text-unac-dark">Cuadro de Valorizaciones Mensuales — Contrato Principal</h3>
-                  <p class="text-[11px] text-slate-500">Se autocalculan acumulados, % de avance, monto facturable (Ejec. − AD − AM), detracción 4% ref. y saldo neto.</p>
+                  <p class="text-[11px] text-slate-500">Se autocalculan % de avance mensual y acumulado, monto facturable (Ejec. − AD − AM), otras retenciones, descuento de supervisión adicional y saldo neto.</p>
                 </div>
 
                 <form id="coPrincipalValForm" class="p-4 bg-slate-50/60 border-b border-slate-200 space-y-2.5 text-xs no-print">
                   <input type="hidden" id="coOpValEditId" />
-                  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
                     <div>
                       <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Val. N.° *</label>
                       <input id="coOpValNum" type="number" step="1" min="1" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="1" />
@@ -2006,6 +2049,10 @@
                       </select>
                     </div>
                     <div>
+                      <label for="coOpValOtrasRet" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Otras Retenciones (S/)</label>
+                      <input id="coOpValOtrasRet" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Otras obligaciones" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-2 lg:col-span-2">
                       <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Observaciones</label>
                       <div class="flex gap-1.5">
                         <input id="coOpValObs" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Detalle..." />
@@ -2017,7 +2064,7 @@
                 </form>
 
                 <div class="overflow-x-auto table-scroll">
-                  <table class="w-full min-w-[1250px] text-left border-collapse text-[10.5px]">
+                  <table class="w-full min-w-[1320px] text-left border-collapse text-[10.5px]">
                     <thead>
                       <tr class="bg-unac-dark text-white text-[9.5px] uppercase tracking-wider">
                         <th class="py-2 px-2 text-center">Val.</th>
@@ -2025,15 +2072,16 @@
                         <th class="py-2 px-2 text-right">Prog. Mes</th>
                         <th class="py-2 px-2 text-right">Prog. Acum.</th>
                         <th class="py-2 px-2 text-right">Ejec. Mes</th>
+                        <th class="py-2 px-2 text-right">% Mes</th>
                         <th class="py-2 px-2 text-right">Ejec. Acum.</th>
                         <th class="py-2 px-2 text-right">% Neto</th>
                         <th class="py-2 px-2 text-right">% Orig.</th>
                         <th class="py-2 px-2 text-right">Amort. AD</th>
                         <th class="py-2 px-2 text-right">Amort. AM</th>
                         <th class="py-2 px-2 text-right">Facturable</th>
-                        <th class="py-2 px-2 text-right">Detrac. 4%</th>
                         <th class="py-2 px-2 text-right">Ret. FC</th>
                         <th class="py-2 px-2 text-right">Penalidad</th>
+                        <th class="py-2 px-2 text-right">Otras Ret.</th>
                         <th class="py-2 px-2 text-right">Saldo Neto</th>
                         <th class="py-2 px-2">Obs.</th>
                         <th class="py-2 px-2 text-center no-print">Acción</th>
@@ -2041,6 +2089,22 @@
                     </thead>
                     <tbody id="coPrincipalValsBody" class="divide-y divide-slate-100 bg-white"></tbody>
                   </table>
+                </div>
+
+                <!-- Liquidación neta con descuento automático de Supervisión Adicional (Ley 32069) -->
+                <div id="coOpDescuentoSupBar" class="border-t border-slate-200 bg-slate-50/80 px-4 sm:px-5 py-3 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                  <div class="flex items-center justify-between gap-2 rounded-xl bg-white border border-slate-200 px-3 py-2">
+                    <span class="font-semibold text-slate-600">Saldo Neto Valorizaciones</span>
+                    <span id="coOpNetoValsTotal" class="font-extrabold text-unac-dark tabular-nums">S/ 0.00</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 rounded-xl bg-rose-50/70 border border-rose-200 px-3 py-2">
+                    <span class="font-semibold text-rose-700">(-) Sup. Adicional (<span id="coOpDescSupDias">0</span> d.c. · Ley 32069)</span>
+                    <span id="coOpDescSupAsumido" class="font-extrabold text-rose-700 tabular-nums">S/ 0.00</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 rounded-xl bg-unac-dark text-white px-3 py-2">
+                    <span class="font-semibold text-blue-100">(=) Neto Final Contratista</span>
+                    <span id="coOpNetoFinalContratista" class="font-extrabold text-unac-gold tabular-nums">S/ 0.00</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2331,16 +2395,49 @@
                 </div>
               </form>
 
+              <!-- Control de Extensión de Supervisión Asumida por el Contratista (Ley 32069) -->
+              <div id="coSupMoraContratistaCard" class="bg-white rounded-2xl shadow-sm border border-rose-200 overflow-hidden">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-rose-100 bg-rose-50/70 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-rose-800">Tiempo Adicional de Supervisión Asumido por el Contratista (Ley 32069)</h3>
+                    <p class="text-[11px] text-rose-700/80">Los días que excedan el plazo contractual de ejecución + mayores prestaciones (o registrados como <em>Extensión por Mora / Asumido por Contratista</em>) se descuentan automáticamente del pago neto al contratista.</p>
+                  </div>
+                  <span id="coSupMoraBadge" class="px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border-emerald-200">Dentro de plazo</span>
+                </div>
+                <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                  <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Plazo Contractual Sup.</div>
+                    <div id="coSupMoraPlazoContract" class="text-base font-extrabold text-unac-dark mt-0.5">0 d.c.</div>
+                    <div class="text-[10px] text-slate-400">Ejecución + May. Prest.</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Días Ejecutados Val.</div>
+                    <div id="coSupMoraDiasVal" class="text-base font-extrabold text-unac-dark mt-0.5">0 d.c.</div>
+                    <div class="text-[10px] text-slate-400">Excluye Liquidación</div>
+                  </div>
+                  <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-3">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Días Adicionales Asumidos</div>
+                    <div id="coSupMoraDiasExceso" class="text-base font-extrabold text-rose-700 mt-0.5">0 d.c.</div>
+                    <div class="text-[10px] text-rose-600/80">Cargo al contratista</div>
+                  </div>
+                  <div class="rounded-xl bg-unac-dark text-white p-3">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-blue-200">Descuento Automático</div>
+                    <div id="coSupMoraMonto" class="text-base font-extrabold text-unac-gold mt-0.5">S/ 0.00</div>
+                    <div class="text-[10px] text-blue-200/80">Aplicado en Obra Principal</div>
+                  </div>
+                </div>
+              </div>
+
               <!-- Detalle Mensual de Valorizaciones de Supervisión -->
               <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-slate-50/70">
                   <h3 class="text-sm font-extrabold text-unac-dark">Detalle Mensual de Valorizaciones de Supervisión</h3>
-                  <p class="text-[11px] text-slate-500">Registro por rubro contractual, tarifa diaria, retenciones FC, penalidades y estado de pago.</p>
+                  <p class="text-[11px] text-slate-500">Registro por rubro contractual, tarifa diaria, retenciones FC, penalidades, otras retenciones, saldo neto y estado de pago.</p>
                 </div>
 
                 <form id="coSupValForm" class="p-4 bg-slate-50/60 border-b border-slate-200 text-xs no-print">
                   <input type="hidden" id="coSupValEditId" />
-                  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
                     <div>
                       <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Val. N.° *</label>
                       <input id="coSupValNum" type="number" step="1" min="1" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="1" />
@@ -2379,6 +2476,10 @@
                       <input id="coSupValPenal" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
                     </div>
                     <div>
+                      <label for="coSupValOtrasRet" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Otras Retenciones (S/)</label>
+                      <input id="coSupValOtrasRet" type="number" step="0.01" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Otras obligaciones" />
+                    </div>
+                    <div>
                       <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Estado de Pago</label>
                       <select id="coSupValEstado" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
                         <option value="PAGADO">PAGADO</option>
@@ -2388,7 +2489,7 @@
                         <option value="PENDIENTE">PENDIENTE</option>
                       </select>
                     </div>
-                    <div>
+                    <div class="col-span-2 sm:col-span-1 lg:col-span-2">
                       <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Observaciones</label>
                       <div class="flex gap-1.5">
                         <input id="coSupValObs" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" placeholder="Detalle..." />
@@ -2400,7 +2501,7 @@
                 </form>
 
                 <div class="overflow-x-auto table-scroll">
-                  <table class="w-full min-w-[1050px] text-left border-collapse text-[10.5px]">
+                  <table class="w-full min-w-[1180px] text-left border-collapse text-[10.5px]">
                     <thead>
                       <tr class="bg-unac-dark text-white text-[9.5px] uppercase tracking-wider">
                         <th class="py-2 px-2 text-center">Val.</th>
@@ -2412,6 +2513,8 @@
                         <th class="py-2 px-2 text-right">Ejec. Acum.</th>
                         <th class="py-2 px-2 text-right">Ret. FC</th>
                         <th class="py-2 px-2 text-right">Penalidad</th>
+                        <th class="py-2 px-2 text-right">Otras Ret.</th>
+                        <th class="py-2 px-2 text-right">Saldo Neto</th>
                         <th class="py-2 px-2">Estado Pago</th>
                         <th class="py-2 px-2">Obs.</th>
                         <th class="py-2 px-2 text-center no-print">Acción</th>
@@ -2659,7 +2762,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.3</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.4</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3125,12 +3228,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.5.3",
+      version: "v1.5.4",
       releaseDate: "23/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
       changelog: [
+        {
+          version: "v1.5.4",
+          date: "23/12/2026",
+          notes: "Control de Obra: en Obra Principal se reemplazó Detracción 4% por % de Avance Mensual y se agregó Otras Retenciones; en Supervisión se añadió Otras Retenciones, Saldo Neto y el panel de Tiempo Adicional Asumido por el Contratista (Ley 32069) con descuento automático; en Resumen Ejecutivo se incorporaron indicadores de estado de liberación y saldo por amortizar en Adelantos y Fiel Cumplimiento."
+        },
         {
           version: "v1.5.3",
           date: "23/12/2026",
@@ -7325,6 +7433,7 @@
       let opPenalTotal = 0;
       let opPenalMora = 0;
       let opPenalOtra = 0;
+      let opOtrasRetTotal = 0;
       let opSaldoNetoTotal = 0;
 
       const opRows = sortedOpVals.map(v => {
@@ -7334,6 +7443,7 @@
         const amortAm = coNum(v.amortAm);
         const retFc = coNum(v.retencionFc);
         const penal = coNum(v.penalidad);
+        const otrasRet = coNum(v.otrasRetenciones);
         const tipoPenal = String(v.tipoPenalidad || "Ninguna");
 
         opProgAcum += progMes;
@@ -7342,13 +7452,15 @@
         opAmortAmAcum += amortAm;
         opRetFcAcum += retFc;
         opPenalTotal += penal;
+        opOtrasRetTotal += otrasRet;
         if (tipoPenal === "Mora") opPenalMora += penal;
         else if (tipoPenal === "Otra") opPenalOtra += penal;
         else if (penal > 0) opPenalOtra += penal;
 
         const facturable = ejecMes - amortAd - amortAm;
         const detraccion = Math.round(facturable * 0.04);
-        const saldoNeto = facturable - retFc - penal;
+        const saldoNeto = facturable - retFc - penal - otrasRet;
+        const pctMes = opSaldoEjec > 0 ? (ejecMes / opSaldoEjec) * 100 : 0;
         opFacturableTotal += facturable;
         opDetraccionTotal += detraccion;
         opSaldoNetoTotal += saldoNeto;
@@ -7368,6 +7480,7 @@
           progAcum: opProgAcum,
           ejecMes,
           ejecAcum: opEjecAcum,
+          pctMes,
           pctNeto: opSaldoEjec > 0 ? (opEjecAcum / opSaldoEjec) * 100 : 0,
           pctOrig: opMontoOrig > 0 ? (opEjecAcum / opMontoOrig) * 100 : 0,
           amortAd,
@@ -7382,6 +7495,7 @@
           detraccion,
           retFc,
           penal,
+          otrasRet,
           tipoPenal,
           saldoNeto
         };
@@ -7431,25 +7545,47 @@
         .slice()
         .sort((a, b) => coNum(a.numero) - coNum(b.numero));
 
+      const supPlazoContractual = coNum(sup.ejecPlazo) + coNum(sup.mayPlazo);
+      const supTarifaRef = coNum(sup.ejecTarifa) > 0
+        ? coNum(sup.ejecTarifa)
+        : (coNum(sup.ejecPlazo) > 0 ? supEjecMonto / coNum(sup.ejecPlazo) : 0);
+
       let supEjecAcum = 0;
       let supRetFcTotal = 0;
       let supPenalTotal = 0;
       let supPenalMora = 0;
       let supPenalOtra = 0;
+      let supOtrasRetTotal = 0;
+      let supSaldoNetoTotal = 0;
+      let supDiasEjecTotal = 0;
+      let supMoraValDias = 0;
+      let supMoraValMonto = 0;
 
       let supRubroEjec = 0, supRubroEjecRet = 0;
       let supRubroLiq = 0, supRubroLiqRet = 0;
       let supRubroMay = 0, supRubroMayRet = 0;
 
       const supRows = sortedSupVals.map(v => {
+        const dias = coNum(v.dias);
+        const tarifa = coNum(v.tarifa);
         const ejecMes = coNum(v.ejecutado);
         const retFc = coNum(v.retencionFc);
         const penal = coNum(v.penalidad);
+        const otrasRet = coNum(v.otrasRetenciones);
+        const saldoNeto = ejecMes - retFc - penal - otrasRet;
         const rubro = String(v.rubro || "Contrato Principal");
+        const estadoPago = String(v.estadoPago || "PENDIENTE");
 
         supEjecAcum += ejecMes;
         supRetFcTotal += retFc;
         supPenalTotal += penal;
+        supOtrasRetTotal += otrasRet;
+        supSaldoNetoTotal += saldoNeto;
+        if (rubro !== "Liquidación de Obra") supDiasEjecTotal += dias;
+        if (rubro === "Extensión por Mora" || estadoPago === "ASUMIDO POR CONTRATISTA") {
+          supMoraValDias += dias;
+          supMoraValMonto += ejecMes > 0 ? ejecMes : (dias * (tarifa || supTarifaRef));
+        }
         if (rubro === "Extensión por Mora") supPenalMora += penal;
         else supPenalOtra += penal;
 
@@ -7466,16 +7602,24 @@
 
         return {
           ...v,
-          dias: coNum(v.dias),
-          tarifa: coNum(v.tarifa),
+          dias,
+          tarifa,
           ejecMes,
           ejecAcum: supEjecAcum,
           retFc,
           penal,
+          otrasRet,
+          saldoNeto,
           rubro,
-          estadoPago: String(v.estadoPago || "PENDIENTE")
+          estadoPago
         };
       });
+
+      const supDiasExcesoPlazo = supPlazoContractual > 0 ? Math.max(0, supDiasEjecTotal - supPlazoContractual) : 0;
+      const extraUntaggedDias = Math.max(0, supDiasExcesoPlazo - supMoraValDias);
+      const supAsumidoDias = Math.max(supMoraValDias, supDiasExcesoPlazo);
+      const supAsumidoMonto = supMoraValMonto + (extraUntaggedDias * supTarifaRef);
+      const opNetoFinalContratista = opSaldoNetoTotal - supAsumidoMonto;
 
       const supSaldo = Math.max(0, supMontoVigente - supEjecAcum);
       const supPctAvance = supMontoVigente > 0 ? (supEjecAcum / supMontoVigente) * 100 : 0;
@@ -7512,8 +7656,8 @@
         opMontoOrig, opDeductivo, opSaldoEjec, opAd, opAm, opTotalAdel, opGarantiaReq,
         effectiveDeductivo, effectiveOpSaldoEjec, effectiveOpSaldoContrato, effectiveOpPctAvance,
         opRows, opProgAcum, opEjecAcum, opAmortAdAcum, opAmortAmAcum, opFacturableTotal,
-        opDetraccionTotal, opRetFcAcum, opPenalTotal, opPenalMora, opPenalOtra,
-        opSaldoNetoTotal, opSaldoContrato, opPctAvance, opEstado,
+        opDetraccionTotal, opRetFcAcum, opPenalTotal, opPenalMora, opPenalOtra, opOtrasRetTotal,
+        opSaldoNetoTotal, opNetoFinalContratista, opSaldoContrato, opPctAvance, opEstado,
         opAdMod, opAmMod, opFcMod,
         saldoAdFinal, saldoAmFinal, saldoAdelantosTotal,
         adItems, adBruto, adDed, adNeto, adIncidenciaPct, adGarantiaReq,
@@ -7523,6 +7667,8 @@
         avanceGlobalObraPct, obraRetFcTotal, obraTopePenal,
         supEjecMonto, supLiqMonto, supMayMonto, supOrigTotal, supMontoVigente,
         supRows, supEjecAcum, supRetFcTotal, supPenalTotal, supPenalMora, supPenalOtra,
+        supOtrasRetTotal, supSaldoNetoTotal,
+        supPlazoContractual, supDiasEjecTotal, supTarifaRef, supAsumidoDias, supAsumidoMonto,
         supRubroEjec, supRubroEjecRet, supRubroLiq, supRubroLiqRet, supRubroMay, supRubroMayRet,
         supSaldo, supPctAvance, supTopePenal, supOrigRetAplicada, supOrigRetReq, supMayRetReq,
         totalOrig, totalModif, totalVigente, totalEjec, totalSaldo, totalPct,
@@ -7770,8 +7916,8 @@
         adBadge.classList.toggle("hidden", m.adItems.length === 0);
       }
 
+      const activeInv = inversiones.find(inv => String(inv.cui).trim() === activeCoCui);
       if (el("coHeaderMeta")) {
-        const activeInv = inversiones.find(inv => String(inv.cui).trim() === activeCoCui);
         el("coHeaderMeta").textContent = [
           activeInv ? `Fase Inversión: ${getInvEstadoInversion(activeInv)}` : "",
           op.contratista ? `Contratista: ${op.contratista}` : "Contratista sin definir",
@@ -7781,7 +7927,7 @@
         ].filter(Boolean).join(" · ");
       }
 
-      // Resumen Ejecutivo: Estado Contrato Principal y Modalidades de Garantía
+      // Resumen Ejecutivo: Estado Contrato Principal y Modalidades de Garantía + Estado de Liberación
       const opEstSty = getCoEstadoStyle(m.opEstado);
       if (el("coResEstadoBox")) el("coResEstadoBox").className = opEstSty.box;
       if (el("coResEstadoBadge")) {
@@ -7789,20 +7935,103 @@
         el("coResEstadoBadge").className = `px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold ${opEstSty.badge}`;
       }
       if (el("coResEstadoSelect")) el("coResEstadoSelect").value = m.opEstado;
-      if (el("coResAdMonto")) el("coResAdMonto").textContent = fmtSoles(m.opAd);
-      if (el("coResAdModBadge")) {
-        el("coResAdModBadge").textContent = m.opAdMod;
-        el("coResAdModBadge").className = `inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold ${getCoModBadgeClass(m.opAdMod)}`;
-      }
-      if (el("coResAmMonto")) el("coResAmMonto").textContent = fmtSoles(m.opAm);
-      if (el("coResAmModBadge")) {
-        el("coResAmModBadge").textContent = m.opAmMod;
-        el("coResAmModBadge").className = `inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold ${getCoModBadgeClass(m.opAmMod)}`;
-      }
+
+      const applyAdelStatusCard = (prefix, monto, saldo, mod) => {
+        const box = el(`coRes${prefix}Box`);
+        const mEl = el(`coRes${prefix}Monto`);
+        const modEl = el(`coRes${prefix}ModBadge`);
+        const stEl = el(`coRes${prefix}StatusBadge`);
+        const lineEl = el(`coRes${prefix}SaldoLine`);
+        if (mEl) mEl.textContent = fmtSoles(monto);
+        if (modEl) {
+          modEl.textContent = mod;
+          modEl.className = `inline-block px-2 py-0.5 rounded-full border text-[9px] font-bold shrink-0 ${getCoModBadgeClass(mod)}`;
+        }
+        const boxBase = "rounded-xl border p-3 flex flex-col justify-between gap-1.5";
+        if (monto <= 0.01) {
+          if (box) box.className = `${boxBase} border-slate-200 bg-slate-50/70`;
+          if (stEl) {
+            stEl.textContent = "Sin adelanto";
+            stEl.className = "inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-slate-100 text-slate-600 border-slate-200";
+          }
+          if (lineEl) lineEl.textContent = "No aplica amortización";
+        } else if (saldo <= 0.01) {
+          if (box) box.className = `${boxBase} border-emerald-200 bg-emerald-50/60`;
+          if (stEl) {
+            stEl.textContent = mod === "Carta Fianza" ? "✓ Listo para liberar" : "✓ Amortizado 100%";
+            stEl.className = "inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-emerald-100 text-emerald-700 border-emerald-300";
+          }
+          if (lineEl) lineEl.textContent = "Saldo pendiente: S/ 0.00";
+        } else {
+          const pctAm = Math.min(100, ((monto - saldo) / monto) * 100);
+          if (box) box.className = `${boxBase} border-amber-200 bg-amber-50/60`;
+          if (stEl) {
+            stEl.textContent = `En amortización (${pctAm.toFixed(0)}%)`;
+            stEl.className = "inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-amber-100 text-amber-800 border-amber-300";
+          }
+          if (lineEl) lineEl.textContent = `Falta amortizar: ${fmtSoles(saldo)}`;
+        }
+      };
+      applyAdelStatusCard("Ad", m.opAd, m.saldoAdFinal, m.opAdMod);
+      applyAdelStatusCard("Am", m.opAm, m.saldoAmFinal, m.opAmMod);
+
       if (el("coResFcMonto")) el("coResFcMonto").textContent = fmtSoles(m.opGarantiaReq);
       if (el("coResFcModBadge")) {
         el("coResFcModBadge").textContent = m.opFcMod;
-        el("coResFcModBadge").className = `inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-bold ${getCoModBadgeClass(m.opFcMod)}`;
+        el("coResFcModBadge").className = `inline-block px-2 py-0.5 rounded-full border text-[9px] font-bold shrink-0 ${getCoModBadgeClass(m.opFcMod)}`;
+      }
+      const fcBox = el("coResFcBox");
+      const fcSt = el("coResFcStatusBadge");
+      const fcLine = el("coResFcSaldoLine");
+      const activeFase = activeInv ? getInvEstadoInversion(activeInv) : "Ejecución";
+      const fcBoxBase = "rounded-xl border p-3 flex flex-col justify-between gap-1.5";
+      if (m.opGarantiaReq <= 0.01) {
+        if (fcBox) fcBox.className = `${fcBoxBase} border-slate-200 bg-slate-50/70`;
+        if (fcSt) {
+          fcSt.textContent = "Sin garantía";
+          fcSt.className = "inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-slate-100 text-slate-600 border-slate-200";
+        }
+        if (fcLine) fcLine.textContent = "Defina monto original de obra";
+      } else if (m.opEstado === "CULMINADO" && activeFase === "Liquidación") {
+        if (fcBox) fcBox.className = `${fcBoxBase} border-emerald-200 bg-emerald-50/60`;
+        if (fcSt) {
+          fcSt.textContent = m.opFcMod === "Carta Fianza" ? "✓ Listo p/ liberar (liq.)" : "✓ Devolver tras liq.";
+          fcSt.className = "inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-emerald-100 text-emerald-700 border-emerald-300";
+        }
+        if (fcLine) fcLine.textContent = m.opFcMod === "Carta Fianza" ? "Contrato culminado · En Liquidación" : `Retenido: ${fmtSoles(m.opRetFcAcum)}`;
+      } else if (m.opFcMod === "Carta Fianza") {
+        if (fcBox) fcBox.className = `${fcBoxBase} border-blue-200 bg-blue-50/60`;
+        if (fcSt) {
+          fcSt.textContent = "Vigente · Carta Fianza";
+          fcSt.className = "inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-blue-100 text-unac-mid border-blue-300";
+        }
+        if (fcLine) fcLine.textContent = "Se libera al aprobar liquidación";
+      } else {
+        const fcSaldo = Math.max(0, m.opGarantiaReq - m.opRetFcAcum);
+        if (fcSaldo <= 0.01) {
+          if (fcBox) fcBox.className = `${fcBoxBase} border-emerald-200 bg-emerald-50/60`;
+          if (fcSt) {
+            fcSt.textContent = "Retención 100% cubierta";
+            fcSt.className = "inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-emerald-100 text-emerald-700 border-emerald-300";
+          }
+          if (fcLine) fcLine.textContent = "Se devuelve tras liquidación";
+        } else {
+          if (fcBox) fcBox.className = `${fcBoxBase} border-amber-200 bg-amber-50/60`;
+          if (fcSt) {
+            fcSt.textContent = "En retención";
+            fcSt.className = "inline-block px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold bg-amber-100 text-amber-800 border-amber-300";
+          }
+          if (fcLine) fcLine.textContent = `Falta retener: ${fmtSoles(fcSaldo)}`;
+        }
+      }
+
+      if (el("coResOpOtrasRet")) el("coResOpOtrasRet").textContent = fmtSoles(m.opOtrasRetTotal);
+      if (el("coResSupOtrasRet")) el("coResSupOtrasRet").textContent = fmtSoles(m.supOtrasRetTotal);
+      if (el("coResSupAsumido")) el("coResSupAsumido").textContent = fmtSoles(m.supAsumidoMonto);
+      if (el("coResSupAsumidoSub")) {
+        el("coResSupAsumidoSub").textContent = m.supAsumidoDias > 0
+          ? `${m.supAsumidoDias} d.c. excedidos · Descontado al contratista`
+          : "0 d.c. excedidos · Sin descuento";
       }
 
       // KPIs Resumen Ejecutivo
@@ -7953,7 +8182,7 @@
       // Sub-tab 2: Obra Principal Valorizaciones
       const opValBody = el("coPrincipalValsBody");
       if (!m.opRows.length) {
-        opValBody.innerHTML = `<tr><td colspan="17" class="py-8 text-center text-slate-400">No hay valorizaciones mensuales registradas en el Contrato Principal.</td></tr>`;
+        opValBody.innerHTML = `<tr><td colspan="18" class="py-8 text-center text-slate-400">No hay valorizaciones mensuales registradas en el Contrato Principal.</td></tr>`;
       } else {
         const rowsHtml = m.opRows.map(r => `
           <tr class="hover:bg-blue-50/40">
@@ -7962,15 +8191,16 @@
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.progMes)}</td>
             <td class="py-2 px-2 text-right tabular-nums text-slate-500">${fmtSoles(r.progAcum)}</td>
             <td class="py-2 px-2 text-right tabular-nums font-bold">${fmtSoles(r.ejecMes)}</td>
+            <td class="py-2 px-2 text-right tabular-nums font-bold text-unac-mid">${fmtPct(r.pctMes, 2)}</td>
             <td class="py-2 px-2 text-right tabular-nums font-bold text-unac-dark">${fmtSoles(r.ejecAcum)}</td>
             <td class="py-2 px-2 text-right tabular-nums font-bold text-emerald-700">${fmtPct(r.pctNeto, 1)}</td>
             <td class="py-2 px-2 text-right tabular-nums text-slate-500">${fmtPct(r.pctOrig, 1)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.amortAd)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.amortAm)}</td>
             <td class="py-2 px-2 text-right tabular-nums font-semibold">${fmtSoles(r.facturable)}</td>
-            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.detraccion)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.retFc)}</td>
             <td class="py-2 px-2 text-right tabular-nums text-red-700">${fmtSoles(r.penal)}${r.penal > 0 ? `<div class="text-[9px]">${escapeHtml(r.tipoPenal)}</div>` : ""}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-amber-800">${fmtSoles(r.otrasRet)}</td>
             <td class="py-2 px-2 text-right tabular-nums font-bold">${fmtSoles(r.saldoNeto)}</td>
             <td class="py-2 px-2 max-w-[160px] break-words">${escapeHtml(r.obs || "")}</td>
             <td class="py-2 px-2 text-center no-print whitespace-nowrap">
@@ -7984,15 +8214,16 @@
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opProgAcum)}</td>
             <td class="py-2 px-2 text-right tabular-nums">—</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opEjecAcum)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-unac-mid">${fmtPct(m.opPctAvance, 2)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opEjecAcum)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtPct(m.opPctAvance, 1)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtPct(m.opMontoOrig > 0 ? (m.opEjecAcum / m.opMontoOrig) * 100 : 0, 1)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opAmortAdAcum)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opAmortAmAcum)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opFacturableTotal)}</td>
-            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opDetraccionTotal)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opRetFcAcum)}</td>
             <td class="py-2 px-2 text-right tabular-nums text-red-700">${fmtSoles(m.opPenalTotal)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-amber-800">${fmtSoles(m.opOtrasRetTotal)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.opSaldoNetoTotal)}</td>
             <td colspan="2"></td>
           </tr>
@@ -8011,6 +8242,7 @@
             el("coOpValAmortAm").value = coNum(item.amortAm);
             el("coOpValRetFc").value = coNum(item.retencionFc);
             el("coOpValPenal").value = coNum(item.penalidad);
+            if (el("coOpValOtrasRet")) el("coOpValOtrasRet").value = coNum(item.otrasRetenciones);
             el("coOpValTipoPenal").value = item.tipoPenalidad || "Ninguna";
             el("coOpValObs").value = item.obs || "";
             el("coOpValSubmitBtn").textContent = "Actualizar";
@@ -8252,9 +8484,28 @@
         </tr>
       `).join("");
 
+      // Barra de descuento automático de Supervisión Adicional (Ley 32069) en Obra Principal
+      if (el("coOpNetoValsTotal")) el("coOpNetoValsTotal").textContent = fmtSoles(m.opSaldoNetoTotal);
+      if (el("coOpDescSupDias")) el("coOpDescSupDias").textContent = m.supAsumidoDias;
+      if (el("coOpDescSupAsumido")) el("coOpDescSupAsumido").textContent = fmtSoles(m.supAsumidoMonto);
+      if (el("coOpNetoFinalContratista")) el("coOpNetoFinalContratista").textContent = fmtSoles(m.opNetoFinalContratista);
+
+      // Panel Supervisión Adicional Asumida por Contratista (Ley 32069)
+      if (el("coSupMoraPlazoContract")) el("coSupMoraPlazoContract").textContent = `${m.supPlazoContractual} d.c.`;
+      if (el("coSupMoraDiasVal")) el("coSupMoraDiasVal").textContent = `${m.supDiasEjecTotal} d.c.`;
+      if (el("coSupMoraDiasExceso")) el("coSupMoraDiasExceso").textContent = `${m.supAsumidoDias} d.c.`;
+      if (el("coSupMoraMonto")) el("coSupMoraMonto").textContent = fmtSoles(m.supAsumidoMonto);
+      if (el("coSupMoraBadge")) {
+        const hayExceso = m.supAsumidoDias > 0 || m.supAsumidoMonto > 0.01;
+        el("coSupMoraBadge").textContent = hayExceso ? `Cargo al contratista: ${m.supAsumidoDias} d.c.` : "Dentro de plazo";
+        el("coSupMoraBadge").className = hayExceso
+          ? "px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold bg-rose-100 text-rose-700 border-rose-300"
+          : "px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border-emerald-200";
+      }
+
       const supValBody = el("coSupValsBody");
       if (!m.supRows.length) {
-        supValBody.innerHTML = `<tr><td colspan="12" class="py-8 text-center text-slate-400">No hay valorizaciones registradas para Supervisión.</td></tr>`;
+        supValBody.innerHTML = `<tr><td colspan="14" class="py-8 text-center text-slate-400">No hay valorizaciones registradas para Supervisión.</td></tr>`;
       } else {
         const rowsHtml = m.supRows.map(r => `
           <tr class="hover:bg-blue-50/40">
@@ -8267,6 +8518,8 @@
             <td class="py-2 px-2 text-right tabular-nums font-bold text-unac-dark">${fmtSoles(r.ejecAcum)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(r.retFc)}</td>
             <td class="py-2 px-2 text-right tabular-nums text-red-700">${fmtSoles(r.penal)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-amber-800">${fmtSoles(r.otrasRet)}</td>
+            <td class="py-2 px-2 text-right tabular-nums font-bold">${fmtSoles(r.saldoNeto)}</td>
             <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[9.5px] font-bold">${escapeHtml(r.estadoPago)}</span></td>
             <td class="py-2 px-2 max-w-[160px] break-words">${escapeHtml(r.obs || "")}</td>
             <td class="py-2 px-2 text-center no-print whitespace-nowrap">
@@ -8281,6 +8534,8 @@
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.supEjecAcum)}</td>
             <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.supRetFcTotal)}</td>
             <td class="py-2 px-2 text-right tabular-nums text-red-700">${fmtSoles(m.supPenalTotal)}</td>
+            <td class="py-2 px-2 text-right tabular-nums text-amber-800">${fmtSoles(m.supOtrasRetTotal)}</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtSoles(m.supSaldoNetoTotal)}</td>
             <td colspan="3"></td>
           </tr>
         `;
@@ -8298,6 +8553,7 @@
             el("coSupValEjec").value = coNum(item.ejecutado);
             el("coSupValRetFc").value = coNum(item.retencionFc);
             el("coSupValPenal").value = coNum(item.penalidad);
+            if (el("coSupValOtrasRet")) el("coSupValOtrasRet").value = coNum(item.otrasRetenciones);
             el("coSupValEstado").value = item.estadoPago || "PENDIENTE";
             el("coSupValObs").value = item.obs || "";
             el("coSupValSubmitBtn").textContent = "Actualizar";
@@ -8434,7 +8690,8 @@
         ["N.° Contrato", co.obraPrincipal.contrato || ""],
         ["Corte / Mes", co.obraPrincipal.corte || ""],
         ["Estado Contrato Principal", m.opEstado],
-        ["Modalidad Adelanto Directo", m.opAdMod, "Modalidad Adelanto Materiales", m.opAmMod, "Modalidad Fiel Cumplimiento", m.opFcMod],
+        ["Modalidad Adelanto Directo", m.opAdMod, "Saldo AD", m.saldoAdFinal, "Modalidad Adelanto Materiales", m.opAmMod, "Saldo AM", m.saldoAmFinal, "Modalidad Fiel Cumplimiento", m.opFcMod],
+        ["Otras Retenciones Contratista", m.opOtrasRetTotal, "Otras Retenciones Supervisión", m.supOtrasRetTotal, "Sup. Adicional Asumida (Ley 32069)", m.supAsumidoMonto, "Días Adicionales Asumidos", m.supAsumidoDias, "Neto Final Contratista", m.opNetoFinalContratista],
         [],
         ["Componente", "Monto Original", "Modific. Netas", "Monto Vigente", "Ejecutado Acum.", "Saldo Contractual", "% Avance", "Retención FC 10%", "Penalidades", "Tope Penal. 10%", "Situación"],
         ["Obra — Contrato Principal (Neto)", m.opMontoOrig, -m.effectiveDeductivo, m.effectiveOpSaldoEjec, m.opEjecAcum, m.effectiveOpSaldoContrato, Number(m.effectiveOpPctAvance.toFixed(2)), m.opRetFcAcum, m.opPenalTotal, m.effectiveOpSaldoEjec * 0.1, m.opEstado],
@@ -8460,8 +8717,11 @@
         ["Adelanto Directo (10%)", m.opAd, `Mod. AD: ${m.opAdMod}`, "Adelanto Mat. (20%)", m.opAm, `Mod. AM: ${m.opAmMod}`, "Total Adelantos", m.opTotalAdel],
         ["Plazo Original (d.c.)", coNum(co.obraPrincipal.plazoOriginal), "Plazo Vigente (d.c.)", coNum(co.obraPrincipal.plazoVigente), "Garantía FC Req.", m.opGarantiaReq],
         [],
-        ["Val. N.°", "Mes", "Programado Mes", "Programado Acum.", "Ejecutado Mes", "Ejecutado Acum.", "% s/ Neto", "% s/ Orig.", "Amort. AD", "Amort. AM", "Facturable", "Detracción 4%", "Retención FC", "Penalidad", "Tipo Penal.", "Saldo Neto", "Observaciones"],
-        ...m.opRows.map(r => [r.numero, r.mes, r.progMes, r.progAcum, r.ejecMes, r.ejecAcum, Number(r.pctNeto.toFixed(2)), Number(r.pctOrig.toFixed(2)), r.amortAd, r.amortAm, r.facturable, r.detraccion, r.retFc, r.penal, r.tipoPenal, r.saldoNeto, r.obs || ""])
+        ["Val. N.°", "Mes", "Programado Mes", "Programado Acum.", "Ejecutado Mes", "% Avance Mes", "Ejecutado Acum.", "% s/ Neto", "% s/ Orig.", "Amort. AD", "Amort. AM", "Facturable", "Retención FC", "Penalidad", "Tipo Penal.", "Otras Retenciones", "Saldo Neto", "Observaciones"],
+        ...m.opRows.map(r => [r.numero, r.mes, r.progMes, r.progAcum, r.ejecMes, Number(r.pctMes.toFixed(2)), r.ejecAcum, Number(r.pctNeto.toFixed(2)), Number(r.pctOrig.toFixed(2)), r.amortAd, r.amortAm, r.facturable, r.retFc, r.penal, r.tipoPenal, r.otrasRet, r.saldoNeto, r.obs || ""]),
+        [],
+        ["RESUMEN DESCUENTO AUTOMÁTICO SUPERVISIÓN ADICIONAL (LEY 32069)"],
+        ["Saldo Neto Valorizaciones", m.opSaldoNetoTotal, "(-) Sup. Adicional Asumida", m.supAsumidoMonto, "Días Asumidos", m.supAsumidoDias, "(=) Neto Final Contratista", m.opNetoFinalContratista]
       ];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s2), "OBRA_PRINCIPAL");
 
@@ -8483,9 +8743,10 @@
         ["ESTRUCTURA ECONÓMICA — SUPERVISIÓN"],
         ["Consultor", co.supervision.consultor || "", "N.° Contrato", co.supervision.contrato || ""],
         ["Ejecución (Monto)", m.supEjecMonto, "Liquidación (Monto)", m.supLiqMonto, "Mayores Prestaciones", m.supMayMonto, "Total Vigente", m.supMontoVigente],
+        ["Plazo Contractual Sup. (d.c.)", m.supPlazoContractual, "Días Ejecutados Val.", m.supDiasEjecTotal, "Días Adic. Asumidos Contratista (Ley 32069)", m.supAsumidoDias, "Monto Descontado Contratista", m.supAsumidoMonto],
         [],
-        ["Val. N.°", "Periodo", "Rubro Contractual", "Días Val.", "Tarifa Diaria", "Ejecutado Mes", "Ejecutado Acum.", "Retención FC", "Penalidad", "Estado Pago", "Observaciones"],
-        ...m.supRows.map(r => [r.numero, r.periodo, r.rubro, r.dias, r.tarifa, r.ejecMes, r.ejecAcum, r.retFc, r.penal, r.estadoPago, r.obs || ""])
+        ["Val. N.°", "Periodo", "Rubro Contractual", "Días Val.", "Tarifa Diaria", "Ejecutado Mes", "Ejecutado Acum.", "Retención FC", "Penalidad", "Otras Retenciones", "Saldo Neto", "Estado Pago", "Observaciones"],
+        ...m.supRows.map(r => [r.numero, r.periodo, r.rubro, r.dias, r.tarifa, r.ejecMes, r.ejecAcum, r.retFc, r.penal, r.otrasRet, r.saldoNeto, r.estadoPago, r.obs || ""])
       ];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s4), "SUPERVISION");
 
@@ -8617,6 +8878,7 @@
           amortAm: coNum(el("coOpValAmortAm").value),
           retencionFc: coNum(el("coOpValRetFc").value),
           penalidad: coNum(el("coOpValPenal").value),
+          otrasRetenciones: el("coOpValOtrasRet") ? coNum(el("coOpValOtrasRet").value) : 0,
           tipoPenalidad: el("coOpValTipoPenal").value,
           obs: el("coOpValObs").value.trim()
         };
@@ -8757,6 +9019,7 @@
           ejecutado: coNum(el("coSupValEjec").value),
           retencionFc: coNum(el("coSupValRetFc").value),
           penalidad: coNum(el("coSupValPenal").value),
+          otrasRetenciones: el("coSupValOtrasRet") ? coNum(el("coSupValOtrasRet").value) : 0,
           estadoPago: el("coSupValEstado").value,
           obs: el("coSupValObs").value.trim()
         };
