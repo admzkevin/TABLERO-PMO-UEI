@@ -14,8 +14,11 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- SheetJS (Exportación Excel .xlsx offline, carga diferida) -->
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (versión fijada para mayor estabilidad) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- Soporte PWA (instalable en celular y escritorio) -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#002B5C" />
   <!-- Firebase Compat SDK (Firestore en tiempo real + Auth seguro) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -126,6 +129,7 @@
       html.dark #inversionModal .bg-white,
       html.dark #userModal .bg-white,
       html.dark #closeHitoModal .bg-white,
+      html.dark #confirmModal .bg-white,
       html.dark #loginScreen .lg\:col-span-7,
       html.dark #loginScreen .lg\:col-span-7 .bg-white {
         background-color: #152033 !important;
@@ -147,6 +151,7 @@
       html.dark #comprasModal .bg-slate-50,
       html.dark #userModal .bg-slate-50,
       html.dark #closeHitoModal .bg-slate-50,
+      html.dark #confirmModal .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-50\/60 {
         background-color: #0F172A !important;
@@ -160,6 +165,7 @@
       html.dark #inversionModal .bg-slate-100,
       html.dark #userModal .bg-slate-100,
       html.dark #closeHitoModal .bg-slate-100,
+      html.dark #confirmModal .bg-slate-100,
       html.dark #loginScreen .lg\:col-span-7 .bg-slate-100,
       html.dark main .bg-slate-200,
       html.dark main .bg-slate-200\/70,
@@ -203,6 +209,8 @@
       html.dark #closeHitoModal .border-slate-100,
       html.dark #closeHitoModal .border-slate-200,
       html.dark #closeHitoModal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+      html.dark #confirmModal .border-slate-100,
+      html.dark #confirmModal .border-slate-200,
       html.dark #loginScreen .lg\:col-span-7 .border-slate-100,
       html.dark #loginScreen .lg\:col-span-7 .border-slate-200,
       html.dark #loginScreen .lg\:col-span-7 .border-slate-200\/70 {
@@ -409,6 +417,7 @@
       #inversionModal,
       #userModal,
       #closeHitoModal,
+      #confirmModal,
       .no-print {
         display: none !important;
       }
@@ -703,7 +712,7 @@
         </div>
       </div>
 
-      <!-- Parte inferior: Documentos de Organización + Estado Google Sheets + Perfil Usuario -->
+      <!-- Parte inferior: Documentos de Organización + Estado Firebase + Perfil Usuario -->
       <div class="p-3.5 border-t border-white/10 bg-unac-darker/80 space-y-2.5">
         <!-- Botón Documentos de Organización (Google Drive UEI) -->
         <a id="btnOrgDocsDrive" href="https://drive.google.com/drive/folders/1dA-BHtuEfE7qfaCCYSs6rBK-Cuk90KUm" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 hover:border-unac-gold/50 px-2.5 py-2.5 flex items-center justify-between gap-1.5 transition group">
@@ -718,12 +727,12 @@
           </div>
           <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-200 group-hover:text-unac-gold transition shrink-0"></i>
         </a>
-        <!-- Estado de Conexión a Google Sheets -->
+        <!-- Estado de Conexión a Firebase -->
         <div class="rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
             <div class="min-w-0">
-              <div id="syncStatusLabel" class="text-[11px] font-bold text-white truncate">Google Sheets activo</div>
+              <div id="syncStatusLabel" class="text-[11px] font-bold text-white truncate">Firebase en tiempo real</div>
               <div id="syncTimeLabel" class="text-[10px] text-blue-200/80 truncate">Sincronizado</div>
             </div>
           </div>
@@ -1576,7 +1585,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.5</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.6</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1595,8 +1604,8 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.5</span>
-                    <span id="cfgAppDate" class="text-[10.5px] text-slate-500">22/12/2026</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.6</span>
+                    <span id="cfgAppDate" class="text-[10.5px] text-slate-500">23/12/2026</span>
                   </div>
                 </div>
 
@@ -2827,7 +2836,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.5</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.6</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3273,6 +3282,32 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL: CONFIRMACIÓN INSTITUCIONAL UNAC                                -->
+  <!-- ===================================================================== -->
+  <div id="confirmModal" class="modal-dark-surface fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="bg-unac-dark text-white px-5 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <div id="confirmModalIconWrap" class="w-8 h-8 rounded-xl bg-unac-gold/20 text-unac-gold flex items-center justify-center shrink-0">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          </div>
+          <h3 id="confirmModalTitle" class="text-sm font-extrabold truncate">Confirmar acción</h3>
+        </div>
+        <button id="btnCloseConfirmModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="confirmModalMessage" class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed"></p>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="btnCancelConfirmModal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Cancelar</button>
+          <button id="btnOkConfirmModal" type="button" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm transition">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-unac-dark text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 border border-unac-gold/40">
     <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
@@ -3293,12 +3328,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.5.5",
+      version: "v1.5.6",
       releaseDate: "23/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
       changelog: [
+        {
+          version: "v1.5.6",
+          date: "23/12/2026",
+          notes: "Optimización de lecturas en Firestore (plan Spark): se eliminó la escucha obsoleta de valorizaciones, el directorio de usuarios pasó a carga única en caché y compras/controles_obra ahora usan consulta .get() con TTL de 2 min y actualización inmediata en memoria. Reglas de Firestore endurecidas, limpieza de código legado, CDN Lucide fijado (v0.460.0), modal institucional de confirmación UNAC y soporte PWA (manifest.json)."
+        },
         {
           version: "v1.5.5",
           date: "23/12/2026",
@@ -3390,14 +3430,7 @@
     })();
 
     // =========================================================================
-    // USUARIO ADMINISTRADOR DE RESPALDO (SOLO SI SHEETS NO TIENE USUARIOS)
-    // SIN PROYECTOS NI HITOS DE PRUEBA: TODO VIENE 100% DE GOOGLE SHEETS
-    // =========================================================================
-    const DEFAULT_USERS = [];
-
-    // =========================================================================
-    // CONFIGURACIÓN FIREBASE (PEGA AQUÍ TUS 6 CREDENCIALES DE FIREBASE CONSOLE)
-    // Mientras apiKey/projectId estén vacíos, la app sigue operando con Google Sheets.
+    // CONFIGURACIÓN FIREBASE (AUTENTICACIÓN SEGURA + CLOUD FIRESTORE)
     // =========================================================================
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAmsT4iEDs1j6U85ZHO5VTnBHHvv3g19_U",
@@ -3418,6 +3451,13 @@
     let fbUnsubs = [];
     let fbPrivateUnsubs = [];
     let fbPublicStarted = false;
+    let fbUsersLoadedForUid = "";
+    let fbUsersInFlight = null;
+    let fbComprasLoadedAt = 0;
+    let fbComprasInFlight = null;
+    let fbCoLoadedAt = 0;
+    let fbCoInFlight = null;
+    const LAZY_TTL_MS = 120000; // 2 minutos de caché para lecturas bajo demanda
 
     if (USE_FIREBASE) {
       try {
@@ -3446,40 +3486,6 @@
         if (!k.startsWith("_") && obj[k] !== undefined) clean[k] = obj[k];
       });
       return clean;
-    }
-
-    async function syncFirestoreCollection(collectionName, items, keyField = "id") {
-      if (!USE_FIREBASE || !fbDb) return false;
-      const list = Array.isArray(items) ? items : [];
-      const colRef = fbDb.collection(collectionName);
-      const snap = await colRef.get();
-      const nextIds = new Set();
-      const ops = [];
-
-      list.forEach(item => {
-        if (!item) return;
-        const docId = String(item[keyField] || "").trim();
-        if (!docId) return;
-        nextIds.add(docId);
-        ops.push({ type: "set", ref: colRef.doc(docId), data: stripPrivateFields(item) });
-      });
-
-      snap.docs.forEach(doc => {
-        if (!nextIds.has(doc.id)) {
-          ops.push({ type: "delete", ref: doc.ref });
-        }
-      });
-
-      const CHUNK = 400;
-      for (let i = 0; i < ops.length; i += CHUNK) {
-        const batch = fbDb.batch();
-        ops.slice(i, i + CHUNK).forEach(op => {
-          if (op.type === "set") batch.set(op.ref, op.data, { merge: false });
-          else batch.delete(op.ref);
-        });
-        await batch.commit();
-      }
-      return true;
     }
 
     async function fbSaveDoc(collectionName, docId, item) {
@@ -3532,53 +3538,127 @@
       fbPrivateUnsubs = [];
     }
 
+    async function loadUsersDirectoryOnce(force = false) {
+      if (!USE_FIREBASE || !fbDb || !currentUser || !currentUser.uid) return users;
+      const uid = currentUser.uid;
+      if (!force && fbUsersLoadedForUid === uid && users.length > 0) return users;
+      if (!force && fbUsersInFlight) return fbUsersInFlight;
+
+      fbUsersInFlight = (async () => {
+        try {
+          const snap = await fbDb.collection("users").get();
+          users = snap.docs.map(d => {
+            const data = d.data() || {};
+            return {
+              uid: d.id,
+              username: String(data.username || "").trim().toUpperCase(),
+              authEmail: String(data.authEmail || "").trim().toLowerCase(),
+              email: String(data.email || "").trim().toLowerCase(),
+              role: String(data.role || "REVISOR").trim().toUpperCase(),
+              cuis: Array.isArray(data.cuis) ? data.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
+              password: ""
+            };
+          }).sort((a, b) => a.username.localeCompare(b.username));
+          fbUsersLoadedForUid = uid;
+
+          // Sincronizar el perfil propio desde la misma lectura (evita listener duplicado)
+          const me = users.find(u => u.uid === uid);
+          if (me && currentUser) {
+            currentUser = {
+              ...currentUser,
+              uid: me.uid,
+              username: me.username || currentUser.username,
+              authEmail: me.authEmail || currentUser.authEmail,
+              email: me.email,
+              role: me.role || currentUser.role,
+              cuis: me.cuis
+            };
+            saveSession(currentUser, currentTabName);
+            applyUserRoleUI();
+          }
+
+          populateAssignedUserSelectors();
+          if (currentUser && currentUser.role === "ADMINISTRADOR" && currentTabName === "usuarios") {
+            renderUsersTable();
+            lucide.createIcons();
+          }
+          if (currentTabName === "configuracion") {
+            renderConfiguracion(false);
+          }
+        } catch (err) {
+          console.warn("Error leyendo directorio de usuarios:", err);
+          populateAssignedUserSelectors();
+        } finally {
+          fbUsersInFlight = null;
+        }
+        return users;
+      })();
+      return fbUsersInFlight;
+    }
+
     function startFirebasePrivateListeners(userObj) {
       stopFirebasePrivateListeners();
       if (!USE_FIREBASE || !fbDb || !userObj) return;
+      loadUsersDirectoryOnce(false);
+    }
 
-      // Directorio de usuarios para todos los usuarios autenticados (asignación de hitos y trámites)
-      const unsubUsers = fbDb.collection("users").onSnapshot(snap => {
-        users = snap.docs.map(d => {
-          const data = d.data() || {};
-          return {
-            uid: d.id,
-            username: String(data.username || "").trim().toUpperCase(),
-            authEmail: String(data.authEmail || "").trim().toLowerCase(),
-            email: String(data.email || "").trim().toLowerCase(),
-            role: String(data.role || "REVISOR").trim().toUpperCase(),
-            cuis: Array.isArray(data.cuis) ? data.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
-            password: ""
-          };
-        }).sort((a, b) => a.username.localeCompare(b.username));
-        populateAssignedUserSelectors();
-        if (currentUser && currentUser.role === "ADMINISTRADOR" && currentTabName === "usuarios") {
-          renderUsersTable();
-          lucide.createIcons();
+    async function loadComprasIfNeeded(force = false) {
+      if (!USE_FIREBASE || !fbDb) return compras;
+      if (!force && fbComprasLoadedAt > 0 && (Date.now() - fbComprasLoadedAt) < LAZY_TTL_MS) return compras;
+      if (!force && fbComprasInFlight) return fbComprasInFlight;
+
+      fbComprasInFlight = (async () => {
+        try {
+          const snap = await fbDb.collection("compras").get();
+          compras = snap.docs
+            .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
+            .filter(c => c && String(c.cui || "").trim() !== "")
+            .map(c => ({ ...c, cui: String(c.cui).trim() }));
+          fbComprasLoadedAt = Date.now();
+          saveDataCache();
+          if (currentUser) {
+            if (!el("comprasModal").classList.contains("hidden")) renderComprasTable();
+            scheduleRenderAll();
+          }
+        } catch (err) {
+          console.error("Error Firestore (compras):", err);
+        } finally {
+          fbComprasInFlight = null;
         }
-      }, err => {
-        console.warn("Error leyendo directorio de usuarios (¿firestore.rules sin publicar?):", err);
-        populateAssignedUserSelectors();
-      });
-      fbPrivateUnsubs.push(unsubUsers);
+        return compras;
+      })();
+      return fbComprasInFlight;
+    }
 
-      if (userObj.role !== "ADMINISTRADOR" && userObj.uid) {
-        const unsubMe = fbDb.collection("users").doc(userObj.uid).onSnapshot(doc => {
-          if (!doc.exists) return;
-          const data = doc.data() || {};
-          currentUser = {
-            ...currentUser,
-            uid: doc.id,
-            username: String(data.username || currentUser.username || "").trim().toUpperCase(),
-            email: String(data.email || "").trim().toLowerCase(),
-            role: String(data.role || currentUser.role || "REVISOR").trim().toUpperCase(),
-            cuis: Array.isArray(data.cuis) ? data.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"]
-          };
-          saveSession(currentUser, currentTabName);
-          applyUserRoleUI();
-        }, err => console.warn("Error leyendo perfil:", err));
+    async function loadControlesObraIfNeeded(force = false) {
+      if (!USE_FIREBASE || !fbDb) return controlesObra;
+      if (!force && fbCoLoadedAt > 0 && (Date.now() - fbCoLoadedAt) < LAZY_TTL_MS) return controlesObra;
+      if (!force && fbCoInFlight) return fbCoInFlight;
 
-        fbPrivateUnsubs.push(unsubMe);
-      }
+      fbCoInFlight = (async () => {
+        try {
+          const snap = await fbDb.collection("controles_obra").get();
+          const nextMap = {};
+          snap.docs.forEach(d => {
+            const data = d.data() || {};
+            const key = String(data.cui || d.id).trim();
+            if (key) nextMap[key] = { ...data, cui: key };
+          });
+          controlesObra = nextMap;
+          fbCoLoadedAt = Date.now();
+          saveDataCache();
+          if (currentUser) {
+            if (currentTabName === "control-obra") renderControlObra(true);
+            else scheduleRenderAll();
+          }
+        } catch (err) {
+          console.error("Error Firestore (controles_obra):", err);
+        } finally {
+          fbCoInFlight = null;
+        }
+        return controlesObra;
+      })();
+      return fbCoInFlight;
     }
 
     function startFirebasePublicListeners() {
@@ -3603,6 +3683,7 @@
         setSyncStatus("offline", "Sin conexión a Firebase");
       };
 
+      // Solo inversiones e hitos mantienen escucha en tiempo real (onSnapshot)
       fbUnsubs.push(
         fbDb.collection("inversiones").onSnapshot(snap => {
           inversiones = snap.docs
@@ -3629,41 +3710,12 @@
           saveDataCache();
           markOnline();
           if (currentUser) scheduleRenderAll();
-        }, onFbErr("hitos")),
-
-        fbDb.collection("valorizaciones").onSnapshot(snap => {
-          valorizaciones = snap.docs
-            .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
-            .filter(v => v && String(v.cui || "").trim() !== "")
-            .map(v => ({ ...v, cui: String(v.cui).trim() }));
-          saveDataCache();
-          markOnline();
-          if (currentUser) scheduleRenderAll();
-        }, onFbErr("valorizaciones")),
-
-        fbDb.collection("compras").onSnapshot(snap => {
-          compras = snap.docs
-            .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
-            .filter(c => c && String(c.cui || "").trim() !== "")
-            .map(c => ({ ...c, cui: String(c.cui).trim() }));
-          saveDataCache();
-          markOnline();
-          if (currentUser) scheduleRenderAll();
-        }, onFbErr("compras")),
-
-        fbDb.collection("controles_obra").onSnapshot(snap => {
-          const nextMap = {};
-          snap.docs.forEach(d => {
-            const data = d.data() || {};
-            const key = String(data.cui || d.id).trim();
-            if (key) nextMap[key] = { ...data, cui: key };
-          });
-          controlesObra = nextMap;
-          saveDataCache();
-          markOnline();
-          if (currentUser) scheduleRenderAll();
-        }, onFbErr("controles_obra"))
+        }, onFbErr("hitos"))
       );
+
+      // Carga única en segundo plano para exactitud del Dashboard sin escucha permanente
+      loadComprasIfNeeded(false);
+      loadControlesObraIfNeeded(false);
     }
 
     // =========================================================================
@@ -3914,12 +3966,18 @@
       }
     }
 
-    el("btnRefreshSheets").addEventListener("click", () => {
+    el("btnRefreshSheets").addEventListener("click", async () => {
       if (USE_FIREBASE && fbDb && currentUser) {
+        setSyncStatus("loading", "Actualizando datos...");
         startFirebasePublicListeners();
-        startFirebasePrivateListeners(currentUser);
+        await Promise.all([
+          loadUsersDirectoryOnce(true),
+          loadComprasIfNeeded(true),
+          loadControlesObraIfNeeded(true)
+        ]);
+        setSyncStatus("online", "Tiempo real");
         renderAll();
-        showToast("Sincronizado en tiempo real con Firebase");
+        showToast("Sincronización actualizada desde Firebase");
       } else {
         showToast("Inicia sesión para sincronizar con Firebase");
       }
@@ -4254,6 +4312,12 @@
       }
       clearSession();
       clearDataCache();
+      fbUsersLoadedForUid = "";
+      fbUsersInFlight = null;
+      fbComprasLoadedAt = 0;
+      fbComprasInFlight = null;
+      fbCoLoadedAt = 0;
+      fbCoInFlight = null;
       users = [];
       inversiones = [];
       hitos = [];
@@ -4387,9 +4451,16 @@
       el("pageHeaderSubtitle").textContent = meta.subtitle;
       if (tabName === "dashboard") renderDashboard();
       else if (tabName === "kpis") renderKpis();
-      else if (tabName === "cartera") renderCartera();
+      else if (tabName === "cartera") {
+        renderCartera();
+        loadComprasIfNeeded(false);
+        loadControlesObraIfNeeded(false);
+      }
       else if (tabName === "tablero") renderTable();
-      else if (tabName === "control-obra") renderControlObra(true);
+      else if (tabName === "control-obra") {
+        renderControlObra(true);
+        loadControlesObraIfNeeded(false);
+      }
       else if (tabName === "pendientes") renderPendientes();
       else if (tabName === "configuracion") renderConfiguracion(true);
       else if (tabName === "usuarios" && currentUser && currentUser.role === "ADMINISTRADOR") renderUsersTable();
@@ -4918,7 +4989,7 @@
               <div class="w-10 h-10 rounded-full bg-blue-50 text-unac-mid flex items-center justify-center mx-auto mb-2">
                 <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
               </div>
-              <p class="text-xs font-bold text-slate-700">Sincronizando con Google Sheets...</p>
+              <p class="text-xs font-bold text-slate-700">Sincronizando con Firebase...</p>
               <p class="text-[11px] text-slate-400 mt-0.5">Cargando los registros reales de la cartera.</p>
             </div>
           `;
@@ -5996,6 +6067,7 @@
             }
             try {
               await fbDb.collection("users").doc(targetUid).delete();
+              await loadUsersDirectoryOnce(true);
               showToast(`Perfil ${targetUsername} eliminado de Firestore`);
             } catch (err) {
               console.error("Error eliminando usuario:", err);
@@ -6394,6 +6466,7 @@
       el("comprasModal").classList.remove("hidden");
       el("comprasModal").classList.add("flex");
       lucide.createIcons();
+      loadComprasIfNeeded(false);
     }
 
     function closeComprasModal() {
@@ -6452,6 +6525,8 @@
             showToast("Sin conexión a Firebase");
             return;
           }
+          compras = compras.filter(c => String(c.id) !== String(delId));
+          saveDataCache();
           renderComprasTable();
           renderCartera();
           renderDashboard();
@@ -6484,6 +6559,8 @@
         showToast("Sin conexión a Firebase");
         return;
       }
+      compras.push(item);
+      saveDataCache();
       el("compraNumero").value = "";
       el("compraProveedor").value = "";
       el("compraMonto").value = "0";
@@ -6743,6 +6820,7 @@
             });
             showToast(`Usuario ${username} creado de forma segura en Firebase`);
           }
+          await loadUsersDirectoryOnce(true);
           closeUserModal();
         } catch (err) {
           console.error("Error guardando usuario en Firebase:", err);
@@ -6843,7 +6921,8 @@
       URL.revokeObjectURL(url);
     }
 
-    function exportToExcel() {
+    async function exportToExcel() {
+      await Promise.all([loadComprasIfNeeded(false), loadControlesObraIfNeeded(false)]);
       enrichHitos();
       const sourceHitos = currentTabName === "tablero" ? getFilteredHitos() : hitos;
       const fechaIso = new Date().toISOString().split("T")[0];
@@ -7230,14 +7309,18 @@
 
         const createdTxt = (parsed.meta && (parsed.meta.createdAtLima || parsed.meta.createdAt)) || "fecha desconocida";
         const srcTxt = (parsed.meta && parsed.meta.source) || "desconocido";
-        const okConfirm = confirm(
-          `¿Restaurar este respaldo en Firebase Firestore?\n\n` +
-          `Fecha del respaldo: ${createdTxt}\n` +
-          `Origen: ${srcTxt}\n` +
-          `${summaryLines.join("\n")}\n\n` +
-          `Total a restaurar: ${ops.length} documentos (modo seguro merge).\n` +
-          `Nota: la colección 'users' NO se modifica para proteger tus accesos.`
-        );
+        const okConfirm = await openConfirmModal({
+          title: "Restaurar respaldo JSON",
+          message:
+            `¿Restaurar este respaldo en Firebase Firestore?\n\n` +
+            `Fecha del respaldo: ${createdTxt}\n` +
+            `Origen: ${srcTxt}\n` +
+            `${summaryLines.join("\n")}\n\n` +
+            `Total a restaurar: ${ops.length} documentos (modo seguro merge).\n` +
+            `Nota: la colección 'users' NO se modifica para proteger tus accesos.`,
+          confirmLabel: "Restaurar respaldo",
+          danger: true
+        });
         if (!okConfirm) {
           setBackupStatus("", "");
           return;
@@ -7542,9 +7625,60 @@
       showErr("Sin conexión a Firebase. Inicia sesión nuevamente.");
     });
 
+    // =========================================================================
+    // MODAL DE CONFIRMACIÓN INSTITUCIONAL UNAC (reemplaza confirm() nativo)
+    // =========================================================================
+    let __confirmResolver = null;
+
+    function resolveConfirmModal(result) {
+      const modal = el("confirmModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      const fn = __confirmResolver;
+      __confirmResolver = null;
+      if (fn) fn(Boolean(result));
+    }
+
+    function openConfirmModal({ title = "Confirmar acción", message = "", confirmLabel = "Confirmar", cancelLabel = "Cancelar", danger = false } = {}) {
+      if (__confirmResolver) resolveConfirmModal(false);
+      el("confirmModalTitle").textContent = title;
+      el("confirmModalMessage").textContent = message;
+      el("btnCancelConfirmModal").textContent = cancelLabel;
+      const okBtn = el("btnOkConfirmModal");
+      okBtn.textContent = confirmLabel;
+      okBtn.className = danger
+        ? "px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-sm transition"
+        : "px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm transition";
+      const iconWrap = el("confirmModalIconWrap");
+      if (iconWrap) {
+        iconWrap.className = danger
+          ? "w-8 h-8 rounded-xl bg-red-500/20 text-red-300 flex items-center justify-center shrink-0"
+          : "w-8 h-8 rounded-xl bg-unac-gold/20 text-unac-gold flex items-center justify-center shrink-0";
+      }
+      el("confirmModal").classList.remove("hidden");
+      el("confirmModal").classList.add("flex");
+      lucide.createIcons();
+      return new Promise(resolve => {
+        __confirmResolver = resolve;
+      });
+    }
+
+    el("btnCloseConfirmModal").addEventListener("click", () => resolveConfirmModal(false));
+    el("btnCancelConfirmModal").addEventListener("click", () => resolveConfirmModal(false));
+    el("btnOkConfirmModal").addEventListener("click", () => resolveConfirmModal(true));
+    el("confirmModal").addEventListener("click", (e) => {
+      if (e.target === el("confirmModal")) resolveConfirmModal(false);
+    });
+
     // Cerrar modales con tecla Escape para mayor fluidez
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (__confirmResolver) {
+          resolveConfirmModal(false);
+          return;
+        }
         closeHitoModal();
         closeComprasModal();
         closeInvModal();
@@ -7895,7 +8029,6 @@
       let opAmortAdAcum = 0;
       let opAmortAmAcum = 0;
       let opFacturableTotal = 0;
-      let opDetraccionTotal = 0;
       let opRetFcAcum = 0;
       let opPenalTotal = 0;
       let opPenalMora = 0;
@@ -7925,11 +8058,9 @@
         else if (penal > 0) opPenalOtra += penal;
 
         const facturable = ejecMes - amortAd - amortAm;
-        const detraccion = Math.round(facturable * 0.04);
         const saldoNeto = facturable - retFc - penal - otrasRet;
         const pctMes = opSaldoEjec > 0 ? (ejecMes / opSaldoEjec) * 100 : 0;
         opFacturableTotal += facturable;
-        opDetraccionTotal += detraccion;
         opSaldoNetoTotal += saldoNeto;
 
         const saldoAd = Math.max(0, opAd - opAmortAdAcum);
@@ -7959,7 +8090,6 @@
           saldoTotalAdel,
           estadoAdel,
           facturable,
-          detraccion,
           retFc,
           penal,
           otrasRet,
@@ -8123,7 +8253,7 @@
         opMontoOrig, opDeductivo, opSaldoEjec, opAd, opAm, opTotalAdel, opGarantiaReq,
         effectiveDeductivo, effectiveOpSaldoEjec, effectiveOpSaldoContrato, effectiveOpPctAvance,
         opRows, opProgAcum, opEjecAcum, opAmortAdAcum, opAmortAmAcum, opFacturableTotal,
-        opDetraccionTotal, opRetFcAcum, opPenalTotal, opPenalMora, opPenalOtra, opOtrasRetTotal,
+        opRetFcAcum, opPenalTotal, opPenalMora, opPenalOtra, opOtrasRetTotal,
         opSaldoNetoTotal, opNetoFinalContratista, opSaldoContrato, opPctAvance, opEstado,
         opAdMod, opAmMod, opFcMod,
         saldoAdFinal, saldoAmFinal, saldoAdelantosTotal,
@@ -8811,7 +8941,13 @@
           btn.addEventListener("click", async () => {
             const targetId = btn.dataset.delAd;
             const target = m.adItems.find(x => x.id === targetId);
-            if (!confirm(`¿Eliminar "${target ? target.nombre : "este adicional"}" y todas sus valorizaciones?`)) return;
+            const okDel = await openConfirmModal({
+              title: "Eliminar adicional",
+              message: `¿Eliminar "${target ? target.nombre : "este adicional"}" y todas sus valorizaciones?`,
+              confirmLabel: "Eliminar",
+              danger: true
+            });
+            if (!okDel) return;
             const next = getControlObra(activeCoCui);
             next.adicionales = next.adicionales.filter(x => x.id !== targetId);
             if (activeCoAdicionalId === targetId) activeCoAdicionalId = "";
@@ -9391,7 +9527,13 @@
         const next = getControlObra(activeCoCui);
         const target = next.adicionales.find(x => x.id === activeCoAdicionalId);
         if (!target) return;
-        if (!confirm(`¿Eliminar "${target.nombre}" y todas sus valorizaciones?`)) return;
+        const okDel = await openConfirmModal({
+          title: "Eliminar adicional",
+          message: `¿Eliminar "${target.nombre}" y todas sus valorizaciones?`,
+          confirmLabel: "Eliminar",
+          danger: true
+        });
+        if (!okDel) return;
         next.adicionales = next.adicionales.filter(x => x.id !== activeCoAdicionalId);
         activeCoAdicionalId = "";
         resetCoRowEditStates(true);
