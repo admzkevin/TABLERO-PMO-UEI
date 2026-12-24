@@ -1499,6 +1499,71 @@
             </div>
           </div>
 
+          <!-- Tarjeta Respaldo y Restauración de Base de Datos (Solo Administrador) -->
+          <div id="cfgBackupCard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="database-backup" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Respaldo y Restauración de Base de Datos</h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Copia de seguridad completa (.json) compatible con respaldo diario programado en Google Drive (Plan Spark gratis).</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-[10px] font-extrabold uppercase tracking-wide">Solo Administrador</span>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div id="cfgBackupStats" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center text-xs"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div id="cfgLastBackupInfo" class="text-[11px] text-slate-500">Último respaldo manual descargado: sin registros en este navegador.</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="btnDownloadJsonBackup" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm border-b-2 border-unac-gold inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-unac-gold"></i>
+                    <span>Descargar Respaldo Completo (.json)</span>
+                  </button>
+                  <button type="button" id="btnRestoreJsonBackup" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Restaurar desde Respaldo (.json)</span>
+                  </button>
+                  <input type="file" id="inputRestoreJsonBackup" accept=".json,application/json" class="hidden" />
+                </div>
+              </div>
+
+              <div id="cfgBackupStatus" class="hidden rounded-xl border px-3.5 py-2.5 text-xs font-semibold"></div>
+
+              <details id="cfgDriveBackupGuide" class="rounded-xl border border-blue-200 bg-blue-50/50 group">
+                <summary class="px-4 py-3 cursor-pointer list-none flex items-center justify-between text-xs font-bold text-unac-dark select-none">
+                  <span class="flex items-center gap-2">
+                    <i data-lucide="cloud-upload" class="w-4 h-4 text-unac-mid"></i>
+                    <span>Automatización diaria en Google Drive (Gratis con Google Apps Script)</span>
+                  </span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="px-4 pb-4 pt-3 border-t border-blue-200/80 space-y-3 text-xs text-slate-700 bg-white/80">
+                  <ol class="list-decimal list-inside space-y-1.5 text-[11.5px] leading-relaxed">
+                    <li>Descarga el script listo con el botón de abajo y pégalo en un proyecto nuevo de <strong>script.google.com</strong>.</li>
+                    <li>En <strong>Configuración del proyecto → Propiedades de la secuencia de comandos</strong>, agrega <code>PMO_ADMIN_USER</code> (ej. <code>UEI</code>), <code>PMO_ADMIN_PASS</code> y opcionalmente <code>BACKUP_FOLDER_ID</code>.</li>
+                    <li>Selecciona la función <strong><code>instalarRespaldoDiario</code></strong> y pulsa <strong>Ejecutar</strong> una sola vez para autorizar permisos.</li>
+                    <li>Cada madrugada (2:00 a. m. aprox.) se guardará un archivo <code>Respaldo_PMO_UEI_YYYY-MM-DD_HHmm.json</code> conservando los últimos 30 respaldos.</li>
+                  </ol>
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button type="button" id="btnDownloadDriveScript" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition">
+                      <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
+                      <span>Descargar backup-firestore-drive.gs</span>
+                    </button>
+                    <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-unac-dark text-xs font-bold inline-flex items-center gap-1.5 transition">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                      <span>Abrir Google Apps Script</span>
+                    </a>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
           <!-- Tarjeta Acerca del Software y Desarrollo -->
           <div id="cfgSoftwareCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex flex-wrap items-center justify-between gap-2.5">
@@ -1511,7 +1576,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.4</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.5</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1530,7 +1595,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.4</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.5</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">22/12/2026</span>
                   </div>
                 </div>
@@ -2762,7 +2827,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.4</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.5</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3228,12 +3293,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.5.4",
+      version: "v1.5.5",
       releaseDate: "23/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
       changelog: [
+        {
+          version: "v1.5.5",
+          date: "23/12/2026",
+          notes: "Configuración (solo Administrador): nuevo módulo de Respaldo y Restauración completa (.json) compatible con Plan Spark gratuito y descarga directa del script backup-firestore-drive.gs para copias automáticas diarias en Google Drive."
+        },
         {
           version: "v1.5.4",
           date: "23/12/2026",
@@ -6984,7 +7054,404 @@
       }
       applyThemeUI();
       renderSoftwareInfo();
+      renderBackupPanel();
     }
+
+    // =========================================================================
+    // RESPALDO Y RESTAURACIÓN COMPLETA (.JSON) + SCRIPT GOOGLE DRIVE (ADMIN)
+    // =========================================================================
+    const LAST_BACKUP_KEY = "pmo_uei_last_backup_v1";
+    const BACKUP_EXPORT_COLS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "users"];
+    const BACKUP_RESTORE_COLS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra"];
+
+    function renderBackupPanel() {
+      const card = el("cfgBackupCard");
+      if (!card || !currentUser) return;
+      const isAdmin = currentUser.role === "ADMINISTRADOR";
+      card.classList.toggle("hidden", !isAdmin);
+      if (!isAdmin) return;
+
+      const statsEl = el("cfgBackupStats");
+      if (statsEl) {
+        const items = [
+          ["Inversiones", inversiones.length],
+          ["Hitos", hitos.length],
+          ["Control Obra", Object.keys(controlesObra || {}).length],
+          ["Compras", compras.length],
+          ["Valorizaciones", valorizaciones.length],
+          ["Usuarios", users.length]
+        ];
+        statsEl.innerHTML = items.map(([label, count]) => `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2">
+            <div class="text-base font-extrabold text-unac-dark tabular-nums">${count}</div>
+            <div class="text-[10px] font-semibold text-slate-500">${escapeHtml(label)}</div>
+          </div>
+        `).join("");
+      }
+
+      const lastEl = el("cfgLastBackupInfo");
+      if (lastEl) {
+        try {
+          const raw = localStorage.getItem(LAST_BACKUP_KEY);
+          if (raw) {
+            const info = JSON.parse(raw);
+            lastEl.textContent = `Último respaldo manual: ${formatDateTimePE(info.at)} (${info.fileName || "archivo .json"})`;
+          } else {
+            lastEl.textContent = "Último respaldo manual descargado: sin registros en este navegador.";
+          }
+        } catch (_e) {}
+      }
+    }
+
+    function setBackupStatus(type, msg) {
+      const box = el("cfgBackupStatus");
+      if (!box) return;
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+        return;
+      }
+      const clsMap = {
+        ok: "rounded-xl border px-3.5 py-2.5 text-xs font-semibold bg-emerald-50 border-emerald-200 text-emerald-700",
+        err: "rounded-xl border px-3.5 py-2.5 text-xs font-semibold bg-red-50 border-red-200 text-red-700",
+        info: "rounded-xl border px-3.5 py-2.5 text-xs font-semibold bg-blue-50 border-blue-200 text-unac-mid"
+      };
+      box.className = clsMap[type] || clsMap.info;
+      box.textContent = msg;
+    }
+
+    function formatBackupFileStamp(dateObj) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}_${pad(dateObj.getHours())}${pad(dateObj.getMinutes())}`;
+    }
+
+    async function downloadFullJsonBackup() {
+      if (!currentUser || currentUser.role !== "ADMINISTRADOR") return;
+      const btn = el("btnDownloadJsonBackup");
+      if (btn) btn.disabled = true;
+      setBackupStatus("info", "Generando respaldo completo desde Firestore...");
+      try {
+        const collections = {};
+        const counts = {};
+
+        const memFallback = {
+          inversiones: inversiones.map(x => stripPrivateFields(x)),
+          hitos: hitos.map(x => stripPrivateFields(x)),
+          valorizaciones: valorizaciones.map(x => stripPrivateFields(x)),
+          compras: compras.map(x => stripPrivateFields(x)),
+          controles_obra: Object.keys(controlesObra || {}).map(k => ({ _docId: k, ...stripPrivateFields(controlesObra[k]) })),
+          users: users.map(x => stripPrivateFields(x))
+        };
+
+        for (const col of BACKUP_EXPORT_COLS) {
+          if (USE_FIREBASE && fbDb) {
+            const snap = await fbDb.collection(col).get();
+            collections[col] = snap.docs.map(d => ({ _docId: d.id, ...stripPrivateFields(d.data() || {}) }));
+          } else {
+            collections[col] = memFallback[col] || [];
+          }
+          counts[col] = collections[col].length;
+        }
+
+        const now = new Date();
+        const fileName = `Respaldo_PMO_UEI_${formatBackupFileStamp(now)}.json`;
+        const payload = {
+          meta: {
+            app: APP_META.name,
+            version: APP_META.version,
+            projectId: FIREBASE_CONFIG.projectId,
+            source: "admin-manual-download",
+            exportedBy: currentUser.username,
+            createdAt: now.toISOString(),
+            createdAtLima: formatDateTimePE(now.toISOString()),
+            counts
+          },
+          collections
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        try {
+          localStorage.setItem(LAST_BACKUP_KEY, JSON.stringify({ at: now.toISOString(), fileName, counts }));
+        } catch (_e) {}
+        renderBackupPanel();
+        const totalDocs = Object.values(counts).reduce((s, n) => s + n, 0);
+        setBackupStatus("ok", `Respaldo descargado correctamente: ${fileName} (${totalDocs} documentos en 6 colecciones).`);
+        showToast(`Respaldo guardado: ${fileName}`);
+      } catch (err) {
+        console.error("Error generando respaldo JSON:", err);
+        setBackupStatus("err", "No se pudo generar el respaldo: " + (err.message || err.code || ""));
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function restoreFromJsonBackupFile(file) {
+      if (!currentUser || currentUser.role !== "ADMINISTRADOR" || !file) return;
+      if (!USE_FIREBASE || !fbDb) {
+        setBackupStatus("err", "Sin conexión a Firebase para restaurar.");
+        return;
+      }
+      setBackupStatus("info", "Leyendo y validando archivo de respaldo...");
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== "object" || !parsed.collections || typeof parsed.collections !== "object") {
+          throw new Error("El archivo no tiene el formato válido de respaldo PMO UEI.");
+        }
+
+        const ops = [];
+        const summaryLines = [];
+        BACKUP_RESTORE_COLS.forEach(col => {
+          const arr = Array.isArray(parsed.collections[col]) ? parsed.collections[col] : [];
+          summaryLines.push(`• ${col}: ${arr.length}`);
+          arr.forEach(rawDoc => {
+            if (!rawDoc || typeof rawDoc !== "object") return;
+            const docId = String(rawDoc._docId || rawDoc.cui || rawDoc.id || "").trim();
+            if (!docId) return;
+            const clean = stripPrivateFields(rawDoc);
+            delete clean._docId;
+            ops.push({ col, docId, data: clean });
+          });
+        });
+
+        if (!ops.length) {
+          setBackupStatus("err", "El respaldo no contiene registros restaurables.");
+          return;
+        }
+
+        const createdTxt = (parsed.meta && (parsed.meta.createdAtLima || parsed.meta.createdAt)) || "fecha desconocida";
+        const srcTxt = (parsed.meta && parsed.meta.source) || "desconocido";
+        const okConfirm = confirm(
+          `¿Restaurar este respaldo en Firebase Firestore?\n\n` +
+          `Fecha del respaldo: ${createdTxt}\n` +
+          `Origen: ${srcTxt}\n` +
+          `${summaryLines.join("\n")}\n\n` +
+          `Total a restaurar: ${ops.length} documentos (modo seguro merge).\n` +
+          `Nota: la colección 'users' NO se modifica para proteger tus accesos.`
+        );
+        if (!okConfirm) {
+          setBackupStatus("", "");
+          return;
+        }
+
+        setBackupStatus("info", `Restaurando ${ops.length} documentos en Firestore...`);
+        const BATCH_SIZE = 400;
+        for (let i = 0; i < ops.length; i += BATCH_SIZE) {
+          const chunk = ops.slice(i, i + BATCH_SIZE);
+          const batch = fbDb.batch();
+          chunk.forEach(({ col, docId, data }) => {
+            batch.set(fbDb.collection(col).doc(docId), data, { merge: true });
+          });
+          await batch.commit();
+        }
+
+        setBackupStatus("ok", `Restauración completada: ${ops.length} documentos restaurados desde "${file.name}".`);
+        showToast(`Respaldo restaurado (${ops.length} docs)`);
+        renderAll();
+      } catch (err) {
+        console.error("Error restaurando respaldo JSON:", err);
+        setBackupStatus("err", "No se pudo restaurar el respaldo: " + (err.message || err.code || ""));
+      }
+    }
+
+    function downloadDriveBackupScript() {
+      const lines = [
+        "/**",
+        " * RESPALDO AUTOMÁTICO DIARIO: CLOUD FIRESTORE (tablero-pmo) -> GOOGLE DRIVE",
+        " * Tablero de Control PMO UEI – UNAC | 100% Gratuito (Plan Spark)",
+        " *",
+        " * Propiedades de la secuencia de comandos requeridas:",
+        " *   - PMO_ADMIN_USER   : Usuario administrador (ej. UEI) o correo Auth",
+        " *   - PMO_ADMIN_PASS   : Contraseña del usuario administrador",
+        " *   - BACKUP_FOLDER_ID : (Opcional) ID de carpeta en Google Drive",
+        " */",
+        "",
+        'const FIREBASE_PROJECT_ID = "tablero-pmo";',
+        'const FIREBASE_API_KEY = "AIzaSyAmsT4iEDs1j6U85ZHO5VTnBHHvv3g19_U";',
+        'const FIREBASE_AUTH_DOMAIN_ALIAS = "pmo-uei.unac.pe";',
+        'const BACKUP_COLLECTIONS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "users"];',
+        'const DEFAULT_FOLDER_NAME = "Respaldos_Tablero_PMO_UEI";',
+        "const MAX_BACKUPS = 30;",
+        'const TIMEZONE_PE = "America/Lima";',
+        "",
+        "function normalizeAdminAuthEmail_(input) {",
+        '  const clean = String(input || "").trim().toLowerCase();',
+        '  if (!clean) return "";',
+        '  if (clean.indexOf("@") !== -1) return clean;',
+        '  return clean.replace(/[^a-z0-9._-]/g, "") + "@" + FIREBASE_AUTH_DOMAIN_ALIAS;',
+        "}",
+        "",
+        "function signInFirebaseAdmin_() {",
+        "  const props = PropertiesService.getScriptProperties();",
+        '  const rawUser = props.getProperty("PMO_ADMIN_USER");',
+        '  const password = props.getProperty("PMO_ADMIN_PASS");',
+        "  if (!rawUser || !password) {",
+        '    throw new Error("Faltan las propiedades PMO_ADMIN_USER y/o PMO_ADMIN_PASS.");',
+        "  }",
+        "  const email = normalizeAdminAuthEmail_(rawUser);",
+        '  const url = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + encodeURIComponent(FIREBASE_API_KEY);',
+        "  const response = UrlFetchApp.fetch(url, {",
+        '    method: "post",',
+        '    contentType: "application/json",',
+        "    payload: JSON.stringify({ email: email, password: password, returnSecureToken: true }),",
+        "    muteHttpExceptions: true",
+        "  });",
+        "  const code = response.getResponseCode();",
+        '  const body = JSON.parse(response.getContentText() || "{}");',
+        "  if (code !== 200 || !body.idToken) {",
+        '    throw new Error("Error Firebase Auth: " + ((body.error && body.error.message) || ("HTTP " + code)));',
+        "  }",
+        "  return body.idToken;",
+        "}",
+        "",
+        "function decodeFirestoreValue_(val) {",
+        '  if (!val || typeof val !== "object") return null;',
+        '  if ("nullValue" in val) return null;',
+        '  if ("stringValue" in val) return val.stringValue;',
+        '  if ("booleanValue" in val) return Boolean(val.booleanValue);',
+        '  if ("integerValue" in val) return Number(val.integerValue);',
+        '  if ("doubleValue" in val) return Number(val.doubleValue);',
+        '  if ("timestampValue" in val) return val.timestampValue;',
+        '  if ("referenceValue" in val) return val.referenceValue;',
+        '  if ("arrayValue" in val) {',
+        "    const arr = (val.arrayValue && Array.isArray(val.arrayValue.values)) ? val.arrayValue.values : [];",
+        "    return arr.map(decodeFirestoreValue_);",
+        "  }",
+        '  if ("mapValue" in val) {',
+        "    const fields = (val.mapValue && val.mapValue.fields) ? val.mapValue.fields : {};",
+        "    const out = {};",
+        "    Object.keys(fields).forEach(function (k) { out[k] = decodeFirestoreValue_(fields[k]); });",
+        "    return out;",
+        "  }",
+        "  return null;",
+        "}",
+        "",
+        "function fetchFirestoreCollection_(collectionName, idToken) {",
+        "  const docs = [];",
+        '  let pageToken = "";',
+        '  const baseUrl = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(FIREBASE_PROJECT_ID) + "/databases/(default)/documents/" + encodeURIComponent(collectionName);',
+        "  do {",
+        '    let url = baseUrl + "?pageSize=300";',
+        '    if (pageToken) url += "&pageToken=" + encodeURIComponent(pageToken);',
+        '    const response = UrlFetchApp.fetch(url, { method: "get", headers: { Authorization: "Bearer " + idToken }, muteHttpExceptions: true });',
+        "    const code = response.getResponseCode();",
+        '    const data = JSON.parse(response.getContentText() || "{}");',
+        "    if (code !== 200) {",
+        '      throw new Error("Error leyendo " + collectionName + ": " + ((data.error && data.error.message) || ("HTTP " + code)));',
+        "    }",
+        "    if (Array.isArray(data.documents)) {",
+        "      data.documents.forEach(function (doc) {",
+        '        const parts = String(doc.name || "").split("/");',
+        '        const obj = { _docId: parts[parts.length - 1] || "" };',
+        "        const fields = doc.fields || {};",
+        "        Object.keys(fields).forEach(function (k) { obj[k] = decodeFirestoreValue_(fields[k]); });",
+        "        docs.push(obj);",
+        "      });",
+        "    }",
+        '    pageToken = data.nextPageToken || "";',
+        "  } while (pageToken);",
+        "  return docs;",
+        "}",
+        "",
+        "function getBackupFolder_() {",
+        '  const folderId = String(PropertiesService.getScriptProperties().getProperty("BACKUP_FOLDER_ID") || "").trim();',
+        "  if (folderId) return DriveApp.getFolderById(folderId);",
+        "  const existing = DriveApp.getFoldersByName(DEFAULT_FOLDER_NAME);",
+        "  return existing.hasNext() ? existing.next() : DriveApp.createFolder(DEFAULT_FOLDER_NAME);",
+        "}",
+        "",
+        "function rotateOldBackups_(folder) {",
+        "  const filesIter = folder.getFiles();",
+        "  const list = [];",
+        "  while (filesIter.hasNext()) {",
+        "    const f = filesIter.next();",
+        '    if (f.getName().indexOf("Respaldo_PMO_UEI_") === 0 && f.getName().slice(-5) === ".json") list.push(f);',
+        "  }",
+        "  list.sort(function (a, b) { return b.getDateCreated().getTime() - a.getDateCreated().getTime(); });",
+        "  for (let i = MAX_BACKUPS; i < list.length; i++) list[i].setTrashed(true);",
+        "}",
+        "",
+        "function ejecutarRespaldoFirestore() {",
+        "  const idToken = signInFirebaseAdmin_();",
+        "  const collections = {};",
+        "  const counts = {};",
+        "  BACKUP_COLLECTIONS.forEach(function (col) {",
+        "    const rows = fetchFirestoreCollection_(col, idToken);",
+        "    collections[col] = rows;",
+        "    counts[col] = rows.length;",
+        "  });",
+        "  const now = new Date();",
+        '  const stamp = Utilities.formatDate(now, TIMEZONE_PE, "yyyy-MM-dd_HHmm");',
+        '  const fileName = "Respaldo_PMO_UEI_" + stamp + ".json";',
+        "  const payload = {",
+        "    meta: {",
+        '      app: "Tablero de Control PMO UEI - UNAC",',
+        "      projectId: FIREBASE_PROJECT_ID,",
+        '      source: "google-apps-script-scheduled",',
+        "      createdAt: now.toISOString(),",
+        '      createdAtLima: Utilities.formatDate(now, TIMEZONE_PE, "dd/MM/yyyy HH:mm:ss"),',
+        "      counts: counts",
+        "    },",
+        "    collections: collections",
+        "  };",
+        "  const folder = getBackupFolder_();",
+        "  const file = folder.createFile(fileName, JSON.stringify(payload, null, 2), MimeType.PLAIN_TEXT);",
+        "  rotateOldBackups_(folder);",
+        '  Logger.log("Respaldo creado: " + file.getUrl());',
+        "  return file.getUrl();",
+        "}",
+        "",
+        "function probarRespaldoAhora() { return ejecutarRespaldoFirestore(); }",
+        "",
+        "function instalarRespaldoDiario() {",
+        "  desinstalarRespaldoDiario();",
+        '  ScriptApp.newTrigger("ejecutarRespaldoFirestore").timeBased().everyDays(1).atHour(2).create();',
+        "  return ejecutarRespaldoFirestore();",
+        "}",
+        "",
+        "function desinstalarRespaldoDiario() {",
+        "  ScriptApp.getProjectTriggers().forEach(function (t) {",
+        '    if (t.getHandlerFunction() === "ejecutarRespaldoFirestore") ScriptApp.deleteTrigger(t);',
+        "  });",
+        "}"
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "backup-firestore-drive.gs";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Descargado: backup-firestore-drive.gs");
+    }
+
+    if (el("btnDownloadJsonBackup")) el("btnDownloadJsonBackup").addEventListener("click", downloadFullJsonBackup);
+    if (el("btnRestoreJsonBackup")) {
+      el("btnRestoreJsonBackup").addEventListener("click", () => {
+        if (el("inputRestoreJsonBackup")) {
+          el("inputRestoreJsonBackup").value = "";
+          el("inputRestoreJsonBackup").click();
+        }
+      });
+    }
+    if (el("inputRestoreJsonBackup")) {
+      el("inputRestoreJsonBackup").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) restoreFromJsonBackupFile(f);
+      });
+    }
+    if (el("btnDownloadDriveScript")) el("btnDownloadDriveScript").addEventListener("click", downloadDriveBackupScript);
 
     if (el("btnResetProfileForm")) {
       el("btnResetProfileForm").addEventListener("click", () => {
