@@ -467,14 +467,33 @@
       <div class="w-20 h-24 rounded-2xl bg-white/95 p-2 shadow-xl border-2 border-[#C89D2A] flex items-center justify-center mb-4">
         <img src="./logo-unac.png" alt="Escudo UNAC" class="max-h-full max-w-full object-contain" />
       </div>
-      <h2 class="text-2xl font-extrabold tracking-tight text-white">¡Feliz Navidad!</h2>
-      <p class="text-xs font-bold uppercase tracking-widest text-[#E8C96B] mt-1">Felices Fiestas · UEI – UNAC</p>
+      <h2 id="sessionSplashTitle" class="text-2xl font-extrabold tracking-tight text-white">¡Feliz Navidad!</h2>
+      <p id="sessionSplashSubtitle" class="text-xs font-bold uppercase tracking-widest text-[#E8C96B] mt-1">Felices Fiestas · UEI – UNAC</p>
       <div class="mt-6 flex items-center gap-2.5 text-xs font-semibold text-blue-100">
         <span class="w-4 h-4 rounded-full border-2 border-white/30 border-t-[#C89D2A] animate-spin inline-block"></span>
-        <span>Restaurando tu sesión UEI...</span>
+        <span id="sessionSplashLoading">Restaurando tu sesión UEI...</span>
       </div>
     </div>
   </div>
+  <script>
+    try {
+      var _spRaw = localStorage.getItem("pmo_uei_splash_msg_v1");
+      if (_spRaw) {
+        var _spCfg = JSON.parse(_spRaw);
+        if (_spCfg && typeof _spCfg === "object") {
+          if (typeof _spCfg.title === "string" && _spCfg.title.trim()) {
+            document.getElementById("sessionSplashTitle").textContent = _spCfg.title.trim();
+          }
+          if (typeof _spCfg.subtitle === "string") {
+            document.getElementById("sessionSplashSubtitle").textContent = _spCfg.subtitle.trim();
+          }
+          if (typeof _spCfg.loadingText === "string" && _spCfg.loadingText.trim()) {
+            document.getElementById("sessionSplashLoading").textContent = _spCfg.loadingText.trim();
+          }
+        }
+      }
+    } catch (_e) {}
+  </script>
 
   <!-- ===================================================================== -->
   <!-- PANTALLA DE INICIO DE SESIÓN (LOGIN) AMIGABLE E INSTITUCIONAL UNAC     -->
@@ -1597,6 +1616,66 @@
             </div>
           </div>
 
+          <!-- Tarjeta Editor de Mensaje de Pantalla de Recarga F5 (Solo Administrador) -->
+          <div id="cfgSplashCard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-amber-50/70 to-white flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-unac-gold/15 border border-unac-gold/40 text-unac-dark flex items-center justify-center shrink-0">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-unac-gold"></i>
+                </div>
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Mensaje de Pantalla de Recarga (F5)</h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Personaliza el saludo que aparece mientras se restaura la sesión (ej. Navidad, Año Nuevo, aniversario o mensaje institucional).</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-unac-dark text-unac-gold text-[10px] font-extrabold uppercase tracking-wider">Solo Administrador</span>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <form id="cfgSplashForm" class="lg:col-span-7 space-y-3.5 text-xs">
+                <div>
+                  <label for="cfgSplashTitle" class="block text-[11px] font-semibold text-slate-600 mb-1">Título principal *</label>
+                  <input id="cfgSplashTitle" type="text" maxlength="60" required placeholder="Ej. ¡Feliz Navidad! o ¡Feliz Año Nuevo!" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+                </div>
+                <div>
+                  <label for="cfgSplashSubtitle" class="block text-[11px] font-semibold text-slate-600 mb-1">Subtítulo institucional</label>
+                  <input id="cfgSplashSubtitle" type="text" maxlength="80" placeholder="Ej. Felices Fiestas · UEI – UNAC" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+                </div>
+                <div>
+                  <label for="cfgSplashLoading" class="block text-[11px] font-semibold text-slate-600 mb-1">Texto de carga</label>
+                  <input id="cfgSplashLoading" type="text" maxlength="70" placeholder="Ej. Restaurando tu sesión UEI..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+                </div>
+                <div id="cfgSplashStatus" class="hidden rounded-xl border px-3.5 py-2 text-xs font-semibold"></div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="submit" id="btnSaveSplashConfig" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm border-b-2 border-unac-gold inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="save" class="w-3.5 h-3.5 text-unac-gold"></i>
+                    <span>Guardar mensaje</span>
+                  </button>
+                  <button type="button" id="btnResetSplashConfig" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Restablecer predeterminado</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Vista previa en vivo -->
+              <div class="lg:col-span-5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Vista previa en vivo</div>
+                <div class="rounded-2xl bg-gradient-to-br from-[#061224] via-[#0F294A] to-[#1A436E] p-5 text-white flex flex-col items-center text-center shadow-inner border border-slate-700/40">
+                  <div class="w-12 h-14 rounded-xl bg-white/95 p-1.5 shadow border border-[#C89D2A] flex items-center justify-center mb-3">
+                    <img alt="Escudo UNAC" class="unac-crest-img max-h-full max-w-full object-contain" />
+                  </div>
+                  <div id="cfgSplashPrevTitle" class="text-lg font-extrabold tracking-tight text-white leading-tight">¡Feliz Navidad!</div>
+                  <div id="cfgSplashPrevSubtitle" class="text-[10px] font-bold uppercase tracking-widest text-[#E8C96B] mt-1">Felices Fiestas · UEI – UNAC</div>
+                  <div class="mt-4 flex items-center gap-2 text-[11px] font-semibold text-blue-100">
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-[#C89D2A] animate-spin inline-block"></span>
+                    <span id="cfgSplashPrevLoading">Restaurando tu sesión UEI...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Tarjeta Acerca del Software y Desarrollo -->
           <div id="cfgSoftwareCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white flex flex-wrap items-center justify-between gap-2.5">
@@ -1609,7 +1688,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.5.7</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.6.0</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1628,8 +1707,8 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.5.7</span>
-                    <span id="cfgAppDate" class="text-[10.5px] text-slate-500">24/12/2026</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.6.0</span>
+                    <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
 
@@ -2860,7 +2939,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.5.7</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.6.0</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3352,12 +3431,22 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.5.7",
-      releaseDate: "24/12/2026",
+      version: "v1.6.0",
+      releaseDate: "27/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
       changelog: [
+        {
+          version: "v1.6.0",
+          date: "27/12/2026",
+          notes: "Nuevo editor en Configuración (solo Administrador) para personalizar el mensaje de la pantalla de recarga (F5): título, subtítulo y texto de carga con vista previa en vivo, caché local instantánea (sin parpadeo) y sincronización en Firestore (app_config/splash)."
+        },
+        {
+          version: "v1.5.8",
+          date: "27/12/2026",
+          notes: "Optimización avanzada de lecturas en Firestore (Plan Spark): caché persistente con TTL de 15 minutos en localStorage (F5 ya no vuelve a descargar colecciones), eliminación de la lectura doble de users al recargar, carga individual de controles_obra/{cui} con sincronización de avance a inversiones/{cui}, paso de inversiones a .get() en caché y pausa automática del listener de hitos en pestañas ocultas por más de 2 minutos."
+        },
         {
           version: "v1.5.7",
           date: "24/12/2026",
@@ -3481,12 +3570,20 @@
     let fbPrivateUnsubs = [];
     let fbPublicStarted = false;
     let fbUsersLoadedForUid = "";
+    let fbUsersLoadedAt = 0;
     let fbUsersInFlight = null;
+    let fbInvLoadedAt = 0;
+    let fbInvInFlight = null;
     let fbComprasLoadedAt = 0;
     let fbComprasInFlight = null;
     let fbCoLoadedAt = 0;
     let fbCoInFlight = null;
-    const LAZY_TTL_MS = 120000; // 2 minutos de caché para lecturas bajo demanda
+    let fbCoByCuiAt = {};
+    let fbCoByCuiInFlight = {};
+    let fbHitosUnsub = null;
+    let fbVisibilityPauseTimer = null;
+    let fbHitosPausedByVisibility = false;
+    const LAZY_TTL_MS = 900000; // 15 minutos de caché persistente en localStorage
 
     if (USE_FIREBASE) {
       try {
@@ -3556,7 +3653,20 @@
       return Boolean(h && CLOSED_HITO_STATES.includes(String(h.estado || "").trim()));
     }
 
+    function stopHitosListener() {
+      if (fbHitosUnsub) {
+        try { fbHitosUnsub(); } catch (_e) {}
+        fbHitosUnsub = null;
+      }
+    }
+
     function stopFirebasePublicListeners() {
+      if (fbVisibilityPauseTimer) {
+        clearTimeout(fbVisibilityPauseTimer);
+        fbVisibilityPauseTimer = null;
+      }
+      fbHitosPausedByVisibility = false;
+      stopHitosListener();
       fbUnsubs.forEach(fn => { try { fn(); } catch (_e) {} });
       fbUnsubs = [];
       fbPublicStarted = false;
@@ -3567,10 +3677,19 @@
       fbPrivateUnsubs = [];
     }
 
-    async function loadUsersDirectoryOnce(force = false) {
-      if (!USE_FIREBASE || !fbDb || !currentUser || !currentUser.uid) return users;
-      const uid = currentUser.uid;
-      if (!force && fbUsersLoadedForUid === uid && users.length > 0) return users;
+    async function loadUsersDirectoryOnce(force = false, explicitUid = "") {
+      if (!USE_FIREBASE || !fbDb) return users;
+      const uid = explicitUid || (currentUser && currentUser.uid) || "";
+      if (!uid) return users;
+      if (
+        !force &&
+        fbUsersLoadedForUid === uid &&
+        users.length > 0 &&
+        fbUsersLoadedAt > 0 &&
+        (Date.now() - fbUsersLoadedAt) < LAZY_TTL_MS
+      ) {
+        return users;
+      }
       if (!force && fbUsersInFlight) return fbUsersInFlight;
 
       fbUsersInFlight = (async () => {
@@ -3589,8 +3708,10 @@
             };
           }).sort((a, b) => a.username.localeCompare(b.username));
           fbUsersLoadedForUid = uid;
+          fbUsersLoadedAt = Date.now();
+          saveDataCache();
 
-          // Sincronizar el perfil propio desde la misma lectura (evita listener duplicado)
+          // Sincronizar el perfil propio desde la misma lectura (evita doble lectura)
           const me = users.find(u => u.uid === uid);
           if (me && currentUser) {
             currentUser = {
@@ -3628,7 +3749,37 @@
     function startFirebasePrivateListeners(userObj) {
       stopFirebasePrivateListeners();
       if (!USE_FIREBASE || !fbDb || !userObj) return;
-      loadUsersDirectoryOnce(false);
+      loadUsersDirectoryOnce(false, userObj.uid);
+    }
+
+    async function loadInversionesIfNeeded(force = false) {
+      if (!USE_FIREBASE || !fbDb) return inversiones;
+      if (!force && fbInvLoadedAt > 0 && (Date.now() - fbInvLoadedAt) < LAZY_TTL_MS) return inversiones;
+      if (!force && fbInvInFlight) return fbInvInFlight;
+
+      fbInvInFlight = (async () => {
+        try {
+          const snap = await fbDb.collection("inversiones").get();
+          inversiones = snap.docs
+            .map(d => ({ ...d.data(), cui: String(d.data().cui || d.id).trim() }))
+            .filter(inv => inv.cui !== "")
+            .map(inv => ({ ...inv, tipo: getInvTipo(inv), estadoInversion: getInvEstadoInversion(inv) }));
+          fbInvLoadedAt = Date.now();
+          sheetsReady = true;
+          cloudSyncedOk = true;
+          setSyncStatus("online", "Sincronizado");
+          saveDataCache();
+          if (currentUser) scheduleRenderAll();
+        } catch (err) {
+          console.error("Error Firestore (inversiones):", err);
+          cloudSyncedOk = false;
+          setSyncStatus("offline", "Sin conexión a Firebase");
+        } finally {
+          fbInvInFlight = null;
+        }
+        return inversiones;
+      })();
+      return fbInvInFlight;
     }
 
     async function loadComprasIfNeeded(force = false) {
@@ -3659,6 +3810,37 @@
       return fbComprasInFlight;
     }
 
+    async function loadControlObraByCui(cui, force = false) {
+      const key = String(cui || "").trim();
+      if (!USE_FIREBASE || !fbDb || !key) return (controlesObra && controlesObra[key]) || null;
+      const lastAt = Math.max(fbCoLoadedAt || 0, (fbCoByCuiAt && fbCoByCuiAt[key]) || 0);
+      if (!force && lastAt > 0 && (Date.now() - lastAt) < LAZY_TTL_MS) {
+        return controlesObra[key] || null;
+      }
+      if (!force && fbCoByCuiInFlight[key]) return fbCoByCuiInFlight[key];
+
+      fbCoByCuiInFlight[key] = (async () => {
+        try {
+          const snap = await fbDb.collection("controles_obra").doc(key).get();
+          if (snap.exists) {
+            const data = snap.data() || {};
+            controlesObra[key] = { ...data, cui: key };
+          }
+          fbCoByCuiAt[key] = Date.now();
+          saveDataCache();
+          if (currentUser && currentTabName === "control-obra" && activeCoCui === key) {
+            renderControlObra(true);
+          }
+        } catch (err) {
+          console.error(`Error Firestore (controles_obra/${key}):`, err);
+        } finally {
+          delete fbCoByCuiInFlight[key];
+        }
+        return controlesObra[key] || null;
+      })();
+      return fbCoByCuiInFlight[key];
+    }
+
     async function loadControlesObraIfNeeded(force = false) {
       if (!USE_FIREBASE || !fbDb) return controlesObra;
       if (!force && fbCoLoadedAt > 0 && (Date.now() - fbCoLoadedAt) < LAZY_TTL_MS) return controlesObra;
@@ -3668,13 +3850,17 @@
         try {
           const snap = await fbDb.collection("controles_obra").get();
           const nextMap = {};
+          const nowTs = Date.now();
           snap.docs.forEach(d => {
             const data = d.data() || {};
             const key = String(data.cui || d.id).trim();
-            if (key) nextMap[key] = { ...data, cui: key };
+            if (key) {
+              nextMap[key] = { ...data, cui: key };
+              fbCoByCuiAt[key] = nowTs;
+            }
           });
           controlesObra = nextMap;
-          fbCoLoadedAt = Date.now();
+          fbCoLoadedAt = nowTs;
           saveDataCache();
           if (currentUser) {
             if (currentTabName === "control-obra") renderControlObra(true);
@@ -3690,12 +3876,36 @@
       return fbCoInFlight;
     }
 
-    function startFirebasePublicListeners() {
-      if (!USE_FIREBASE || !fbDb || fbPublicStarted) return;
-      fbPublicStarted = true;
-      setSyncStatus("loading", "Conectando a Firebase...");
+    function syncInversionAvance(cui, rawPct) {
+      const key = String(cui || "").trim();
+      if (!key) return;
+      const syncedAvance = Number(Math.max(0, Math.min(100, Number(rawPct) || 0)).toFixed(2));
+      const idx = inversiones.findIndex(x => String(x.cui).trim() === key);
+      if (idx >= 0) {
+        inversiones[idx] = { ...inversiones[idx], avance: syncedAvance };
+      }
+      saveDataCache();
+      if (USE_FIREBASE && fbDb && canEditCui(key)) {
+        fbDb.collection("inversiones").doc(key).set({ avance: syncedAvance }, { merge: true }).catch(() => {});
+      }
+    }
 
-      const markOnline = () => {
+    function startHitosListener() {
+      if (!USE_FIREBASE || !fbDb || fbHitosUnsub) return;
+      fbHitosPausedByVisibility = false;
+      fbHitosUnsub = fbDb.collection("hitos").onSnapshot(snap => {
+        hitos = snap.docs
+          .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
+          .filter(h => h && String(h.cui || "").trim() !== "" && String(h.hito || "").trim() !== "")
+          .map(h => ({
+            ...h,
+            cui: String(h.cui).trim(),
+            assignedUser: String(h.assignedUser || "").trim().toUpperCase(),
+            cierreDescripcion: String(h.cierreDescripcion || "").trim(),
+            cerradoPor: String(h.cerradoPor || "").trim(),
+            cerradoAt: String(h.cerradoAt || "").trim()
+          }));
+        saveDataCache();
         sheetsReady = true;
         cloudSyncedOk = true;
         setSyncStatus("online", "Tiempo real");
@@ -3703,48 +3913,47 @@
         const submitTxt = el("loginSubmitText");
         if (submitBtn) submitBtn.disabled = false;
         if (submitTxt) submitTxt.textContent = "Ingresar al Tablero UEI";
-      };
-
-      const onFbErr = (label) => (err) => {
-        console.error(`Error Firestore (${label}):`, err);
+        if (currentUser) scheduleRenderAll();
+      }, err => {
+        console.error("Error Firestore (hitos):", err);
         cloudSyncedOk = false;
         sheetsReady = true;
         setSyncStatus("offline", "Sin conexión a Firebase");
-      };
+      });
+    }
 
-      // Solo inversiones e hitos mantienen escucha en tiempo real (onSnapshot)
-      fbUnsubs.push(
-        fbDb.collection("inversiones").onSnapshot(snap => {
-          inversiones = snap.docs
-            .map(d => ({ ...d.data(), cui: String(d.data().cui || d.id).trim() }))
-            .filter(inv => inv.cui !== "")
-            .map(inv => ({ ...inv, tipo: getInvTipo(inv), estadoInversion: getInvEstadoInversion(inv) }));
-          saveDataCache();
-          markOnline();
-          if (currentUser) scheduleRenderAll();
-        }, onFbErr("inversiones")),
+    document.addEventListener("visibilitychange", () => {
+      if (!USE_FIREBASE || !fbDb) return;
+      if (document.hidden) {
+        if (currentUser && fbHitosUnsub && !fbVisibilityPauseTimer) {
+          fbVisibilityPauseTimer = setTimeout(() => {
+            fbVisibilityPauseTimer = null;
+            if (document.hidden && fbHitosUnsub) {
+              stopHitosListener();
+              fbHitosPausedByVisibility = true;
+            }
+          }, 120000);
+        }
+      } else {
+        if (fbVisibilityPauseTimer) {
+          clearTimeout(fbVisibilityPauseTimer);
+          fbVisibilityPauseTimer = null;
+        }
+        if (fbHitosPausedByVisibility && currentUser) {
+          startHitosListener();
+        }
+      }
+    });
 
-        fbDb.collection("hitos").onSnapshot(snap => {
-          hitos = snap.docs
-            .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
-            .filter(h => h && String(h.cui || "").trim() !== "" && String(h.hito || "").trim() !== "")
-            .map(h => ({
-              ...h,
-              cui: String(h.cui).trim(),
-              assignedUser: String(h.assignedUser || "").trim().toUpperCase(),
-              cierreDescripcion: String(h.cierreDescripcion || "").trim(),
-              cerradoPor: String(h.cerradoPor || "").trim(),
-              cerradoAt: String(h.cerradoAt || "").trim()
-            }));
-          saveDataCache();
-          markOnline();
-          if (currentUser) scheduleRenderAll();
-        }, onFbErr("hitos"))
-      );
+    function startFirebasePublicListeners() {
+      if (!USE_FIREBASE || !fbDb || fbPublicStarted) return;
+      fbPublicStarted = true;
+      setSyncStatus("loading", "Conectando a Firebase...");
 
-      // Carga única en segundo plano para exactitud del Dashboard sin escucha permanente
-      loadComprasIfNeeded(false);
-      loadControlesObraIfNeeded(false);
+      // Inversiones en caché (.get() con TTL de 15 min) + hitos en tiempo real
+      loadInversionesIfNeeded(false);
+      loadAppSplashConfigIfNeeded(false);
+      startHitosListener();
     }
 
     // =========================================================================
@@ -3840,11 +4049,21 @@
       if (_cacheTimer) { clearTimeout(_cacheTimer); _cacheTimer = null; }
       try {
         const snapshot = JSON.stringify({
+          users,
           inversiones,
           hitos,
           valorizaciones,
           compras,
           controlesObra,
+          cacheMeta: {
+            usersUid: fbUsersLoadedForUid,
+            usersAt: fbUsersLoadedAt,
+            invAt: fbInvLoadedAt,
+            comprasAt: fbComprasLoadedAt,
+            coAllAt: fbCoLoadedAt,
+            coByCuiAt: fbCoByCuiAt,
+            splashAt: fbSplashLoadedAt
+          },
           cachedAt: Date.now()
         });
         localStorage.setItem(DATA_CACHE_KEY, snapshot);
@@ -3872,6 +4091,7 @@
         if (!raw) return false;
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== "object") return false;
+        if (Array.isArray(parsed.users) && parsed.users.length > 0) users = parsed.users;
         inversiones = Array.isArray(parsed.inversiones) ? parsed.inversiones : [];
         hitos = Array.isArray(parsed.hitos) ? parsed.hitos : [];
         valorizaciones = Array.isArray(parsed.valorizaciones) ? parsed.valorizaciones : [];
@@ -3879,6 +4099,17 @@
         controlesObra = (parsed.controlesObra && typeof parsed.controlesObra === "object" && !Array.isArray(parsed.controlesObra))
           ? parsed.controlesObra
           : {};
+        if (parsed.cacheMeta && typeof parsed.cacheMeta === "object") {
+          fbUsersLoadedForUid = String(parsed.cacheMeta.usersUid || "");
+          fbUsersLoadedAt = Number(parsed.cacheMeta.usersAt) || 0;
+          fbInvLoadedAt = Number(parsed.cacheMeta.invAt) || 0;
+          fbComprasLoadedAt = Number(parsed.cacheMeta.comprasAt) || 0;
+          fbCoLoadedAt = Number(parsed.cacheMeta.coAllAt) || 0;
+          fbCoByCuiAt = (parsed.cacheMeta.coByCuiAt && typeof parsed.cacheMeta.coByCuiAt === "object" && !Array.isArray(parsed.cacheMeta.coByCuiAt))
+            ? parsed.cacheMeta.coByCuiAt
+            : {};
+          fbSplashLoadedAt = Number(parsed.cacheMeta.splashAt) || 0;
+        }
         hasCachedData = true;
         return true;
       } catch (_e) {
@@ -3999,11 +4230,17 @@
       if (USE_FIREBASE && fbDb && currentUser) {
         setSyncStatus("loading", "Actualizando datos...");
         startFirebasePublicListeners();
-        await Promise.all([
-          loadUsersDirectoryOnce(true),
+        if (!fbHitosUnsub) startHitosListener();
+        const jobs = [
+          loadUsersDirectoryOnce(true, currentUser.uid),
+          loadInversionesIfNeeded(true),
           loadComprasIfNeeded(true),
-          loadControlesObraIfNeeded(true)
-        ]);
+          loadAppSplashConfigIfNeeded(true)
+        ];
+        if (currentTabName === "control-obra" && activeCoCui) {
+          jobs.push(loadControlObraByCui(activeCoCui, true));
+        }
+        await Promise.all(jobs);
         setSyncStatus("online", "Tiempo real");
         renderAll();
         showToast("Sincronización actualizada desde Firebase");
@@ -4342,11 +4579,17 @@
       clearSession();
       clearDataCache();
       fbUsersLoadedForUid = "";
+      fbUsersLoadedAt = 0;
       fbUsersInFlight = null;
+      fbInvLoadedAt = 0;
+      fbInvInFlight = null;
       fbComprasLoadedAt = 0;
       fbComprasInFlight = null;
       fbCoLoadedAt = 0;
       fbCoInFlight = null;
+      fbCoByCuiAt = {};
+      fbCoByCuiInFlight = {};
+      fbSplashLoadedAt = 0;
       users = [];
       inversiones = [];
       hitos = [];
@@ -4493,13 +4736,13 @@
       else if (tabName === "kpis") renderKpis();
       else if (tabName === "cartera") {
         renderCartera();
+        loadInversionesIfNeeded(false);
         loadComprasIfNeeded(false);
-        loadControlesObraIfNeeded(false);
       }
       else if (tabName === "tablero") renderTable();
       else if (tabName === "control-obra") {
         renderControlObra(true);
-        loadControlesObraIfNeeded(false);
+        if (activeCoCui) loadControlObraByCui(activeCoCui, false);
       }
       else if (tabName === "pendientes") renderPendientes();
       else if (tabName === "configuracion") renderConfiguracion(true);
@@ -6566,7 +6809,11 @@
             return;
           }
           compras = compras.filter(c => String(c.id) !== String(delId));
-          saveDataCache();
+          const remCompras = compras
+            .filter(c => String(c.cui).trim() === activeCompraCui)
+            .sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")) || String(b.id || "").localeCompare(String(a.id || "")));
+          if (remCompras.length > 0) syncInversionAvance(activeCompraCui, remCompras[0].avanceAcumulado);
+          else saveDataCache();
           renderComprasTable();
           renderCartera();
           renderDashboard();
@@ -6600,7 +6847,11 @@
         return;
       }
       compras.push(item);
-      saveDataCache();
+      const latestComp = compras
+        .filter(c => String(c.cui).trim() === cui)
+        .sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")) || String(b.id || "").localeCompare(String(a.id || "")));
+      if (latestComp.length > 0) syncInversionAvance(cui, latestComp[0].avanceAcumulado);
+      else saveDataCache();
       el("compraNumero").value = "";
       el("compraProveedor").value = "";
       el("compraMonto").value = "0";
@@ -6695,6 +6946,11 @@
         showToast("Sin conexión a Firebase");
         return;
       }
+      const normInv = { ...targetInv, tipo: getInvTipo(targetInv), estadoInversion: getInvEstadoInversion(targetInv) };
+      const existIdx = inversiones.findIndex(x => String(x.cui).trim() === cui);
+      if (existIdx >= 0) inversiones[existIdx] = normInv;
+      else inversiones.push(normInv);
+      saveDataCache();
       showToast(invMsg);
       closeInvModal();
       renderAll();
@@ -6710,6 +6966,8 @@
         showToast("Sin conexión a Firebase");
         return;
       }
+      inversiones = inversiones.filter(x => String(x.cui).trim() !== origCui);
+      saveDataCache();
       closeInvModal();
       renderAll();
       showToast(`Inversión CUI ${origCui} eliminada`);
@@ -6962,7 +7220,7 @@
     }
 
     async function exportToExcel() {
-      await Promise.all([loadComprasIfNeeded(false), loadControlesObraIfNeeded(false)]);
+      await Promise.all([loadInversionesIfNeeded(false), loadComprasIfNeeded(false), loadControlesObraIfNeeded(false)]);
       enrichHitos();
       const sourceHitos = currentTabName === "tablero" ? getFilteredHitos() : hitos;
       const fechaIso = new Date().toISOString().split("T")[0];
@@ -7173,7 +7431,188 @@
       }
       applyThemeUI();
       renderSoftwareInfo();
+      renderSplashConfigPanel();
       renderBackupPanel();
+    }
+
+    // =========================================================================
+    // CONFIGURACIÓN DEL MENSAJE DE PANTALLA DE RECARGA (F5) — SOLO ADMIN
+    // =========================================================================
+    const SPLASH_CONFIG_KEY = "pmo_uei_splash_msg_v1";
+    const DEFAULT_SPLASH_CONFIG = {
+      title: "¡Feliz Navidad!",
+      subtitle: "Felices Fiestas · UEI – UNAC",
+      loadingText: "Restaurando tu sesión UEI..."
+    };
+    let fbSplashLoadedAt = 0;
+    let appSplashConfig = readLocalSplashConfig();
+
+    function readLocalSplashConfig() {
+      try {
+        const raw = localStorage.getItem(SPLASH_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return {
+              title: String(parsed.title || "").trim() || DEFAULT_SPLASH_CONFIG.title,
+              subtitle: parsed.subtitle !== undefined ? String(parsed.subtitle).trim() : DEFAULT_SPLASH_CONFIG.subtitle,
+              loadingText: String(parsed.loadingText || "").trim() || DEFAULT_SPLASH_CONFIG.loadingText
+            };
+          }
+        }
+      } catch (_e) {}
+      return { ...DEFAULT_SPLASH_CONFIG };
+    }
+
+    function saveLocalSplashConfig(cfg) {
+      const normalized = {
+        title: String((cfg && cfg.title) || "").trim() || DEFAULT_SPLASH_CONFIG.title,
+        subtitle: cfg && cfg.subtitle !== undefined ? String(cfg.subtitle).trim() : DEFAULT_SPLASH_CONFIG.subtitle,
+        loadingText: String((cfg && cfg.loadingText) || "").trim() || DEFAULT_SPLASH_CONFIG.loadingText
+      };
+      appSplashConfig = normalized;
+      try { localStorage.setItem(SPLASH_CONFIG_KEY, JSON.stringify(normalized)); } catch (_e) {}
+      applySplashConfigToDOM(normalized);
+      return normalized;
+    }
+
+    function applySplashConfigToDOM(cfg = appSplashConfig) {
+      const c = cfg || DEFAULT_SPLASH_CONFIG;
+      if (el("sessionSplashTitle")) el("sessionSplashTitle").textContent = c.title || DEFAULT_SPLASH_CONFIG.title;
+      if (el("sessionSplashSubtitle")) el("sessionSplashSubtitle").textContent = c.subtitle || "";
+      if (el("sessionSplashLoading")) el("sessionSplashLoading").textContent = c.loadingText || DEFAULT_SPLASH_CONFIG.loadingText;
+    }
+
+    function updateSplashPreview() {
+      const t = el("cfgSplashTitle") ? el("cfgSplashTitle").value.trim() : "";
+      const s = el("cfgSplashSubtitle") ? el("cfgSplashSubtitle").value.trim() : "";
+      const l = el("cfgSplashLoading") ? el("cfgSplashLoading").value.trim() : "";
+      if (el("cfgSplashPrevTitle")) el("cfgSplashPrevTitle").textContent = t || DEFAULT_SPLASH_CONFIG.title;
+      if (el("cfgSplashPrevSubtitle")) el("cfgSplashPrevSubtitle").textContent = s;
+      if (el("cfgSplashPrevLoading")) el("cfgSplashPrevLoading").textContent = l || DEFAULT_SPLASH_CONFIG.loadingText;
+    }
+
+    function setSplashStatus(kind, text) {
+      const box = el("cfgSplashStatus");
+      if (!box) return;
+      if (!text) {
+        box.classList.add("hidden");
+        box.textContent = "";
+        return;
+      }
+      const cls = kind === "ok"
+        ? "rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-3.5 py-2 text-xs font-semibold"
+        : kind === "warn"
+          ? "rounded-xl border border-amber-200 bg-amber-50 text-amber-800 px-3.5 py-2 text-xs font-semibold"
+          : "rounded-xl border border-red-200 bg-red-50 text-red-700 px-3.5 py-2 text-xs font-semibold";
+      box.className = cls;
+      box.textContent = text;
+    }
+
+    function renderSplashConfigPanel() {
+      const card = el("cfgSplashCard");
+      if (!card || !currentUser) return;
+      const isAdmin = currentUser.role === "ADMINISTRADOR";
+      card.classList.toggle("hidden", !isAdmin);
+      if (!isAdmin) return;
+      const cfg = readLocalSplashConfig();
+      appSplashConfig = cfg;
+      if (el("cfgSplashTitle")) el("cfgSplashTitle").value = cfg.title;
+      if (el("cfgSplashSubtitle")) el("cfgSplashSubtitle").value = cfg.subtitle;
+      if (el("cfgSplashLoading")) el("cfgSplashLoading").value = cfg.loadingText;
+      updateSplashPreview();
+      applySplashConfigToDOM(cfg);
+    }
+
+    async function loadAppSplashConfigIfNeeded(force = false) {
+      if (!USE_FIREBASE || !fbDb) return appSplashConfig;
+      if (!force && fbSplashLoadedAt > 0 && (Date.now() - fbSplashLoadedAt) < LAZY_TTL_MS) {
+        return appSplashConfig;
+      }
+      try {
+        const snap = await fbDb.collection("app_config").doc("splash").get();
+        fbSplashLoadedAt = Date.now();
+        saveDataCache();
+        if (snap.exists) {
+          const d = snap.data() || {};
+          saveLocalSplashConfig({
+            title: d.title,
+            subtitle: d.subtitle,
+            loadingText: d.loadingText
+          });
+          if (currentTabName === "configuracion") renderSplashConfigPanel();
+        }
+      } catch (_err) {
+        // Silencioso si firestore.rules aún no publica app_config
+      }
+      return appSplashConfig;
+    }
+
+    async function persistSplashConfig(rawCfg) {
+      const title = String((rawCfg && rawCfg.title) || "").trim();
+      if (!title) {
+        setSplashStatus("err", "Escribe un título principal para el mensaje de recarga.");
+        return;
+      }
+      const savedLocal = saveLocalSplashConfig({
+        title,
+        subtitle: (rawCfg && rawCfg.subtitle) || "",
+        loadingText: (rawCfg && rawCfg.loadingText) || DEFAULT_SPLASH_CONFIG.loadingText
+      });
+      updateSplashPreview();
+
+      if (USE_FIREBASE && fbDb && currentUser && currentUser.role === "ADMINISTRADOR") {
+        const btn = el("btnSaveSplashConfig");
+        if (btn) btn.disabled = true;
+        try {
+          await fbDb.collection("app_config").doc("splash").set({
+            ...savedLocal,
+            updatedBy: currentUser.username || "UEI",
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          fbSplashLoadedAt = Date.now();
+          saveDataCache();
+          setSplashStatus("ok", "Mensaje guardado y sincronizado para todos los usuarios en Firebase.");
+          showToast("Mensaje de recarga actualizado");
+        } catch (err) {
+          console.warn("No se pudo guardar app_config/splash en Firestore:", err);
+          setSplashStatus("warn", "Guardado solo en este navegador. Publica el firestore.rules actualizado en Firebase Console para sincronizarlo a todos los usuarios.");
+          showToast("Mensaje guardado localmente");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      } else {
+        setSplashStatus("ok", "Mensaje guardado localmente en este navegador.");
+        showToast("Mensaje de recarga actualizado");
+      }
+    }
+
+    ["cfgSplashTitle", "cfgSplashSubtitle", "cfgSplashLoading"].forEach(id => {
+      if (el(id)) el(id).addEventListener("input", () => {
+        setSplashStatus("", "");
+        updateSplashPreview();
+      });
+    });
+
+    if (el("cfgSplashForm")) {
+      el("cfgSplashForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        await persistSplashConfig({
+          title: el("cfgSplashTitle").value,
+          subtitle: el("cfgSplashSubtitle").value,
+          loadingText: el("cfgSplashLoading").value
+        });
+      });
+    }
+
+    if (el("btnResetSplashConfig")) {
+      el("btnResetSplashConfig").addEventListener("click", async () => {
+        if (el("cfgSplashTitle")) el("cfgSplashTitle").value = DEFAULT_SPLASH_CONFIG.title;
+        if (el("cfgSplashSubtitle")) el("cfgSplashSubtitle").value = DEFAULT_SPLASH_CONFIG.subtitle;
+        if (el("cfgSplashLoading")) el("cfgSplashLoading").value = DEFAULT_SPLASH_CONFIG.loadingText;
+        updateSplashPreview();
+        await persistSplashConfig(DEFAULT_SPLASH_CONFIG);
+      });
     }
 
     // =========================================================================
@@ -7379,6 +7818,7 @@
 
         setBackupStatus("ok", `Restauración completada: ${ops.length} documentos restaurados desde "${file.name}".`);
         showToast(`Respaldo restaurado (${ops.length} docs)`);
+        await Promise.all([loadInversionesIfNeeded(true), loadComprasIfNeeded(true), loadControlesObraIfNeeded(true)]);
         renderAll();
       } catch (err) {
         console.error("Error restaurando respaldo JSON:", err);
@@ -7937,7 +8377,13 @@
         updatedAt: nowIso
       };
       controlesObra[key] = toSave;
-      saveDataCache();
+      fbCoByCuiAt[key] = Date.now();
+      const syncedMetrics = computeControlObraMetrics(toSave);
+      if (syncedMetrics.opSaldoEjec > 0 && Array.isArray(toSave.obraPrincipalVals) && toSave.obraPrincipalVals.length > 0) {
+        syncInversionAvance(key, syncedMetrics.avanceGlobalObraPct);
+      } else {
+        saveDataCache();
+      }
       renderControlObra(true);
       scheduleRenderAll();
       if (USE_FIREBASE && fbDb) {
@@ -8329,6 +8775,7 @@
       activeCoAdicionalId = "";
       resetCoRowEditStates(true);
       switchTab("control-obra");
+      loadControlObraByCui(targetCui, false);
     }
 
     function setControlObraSubTab(subTab) {
@@ -9429,6 +9876,7 @@
         activeCoAdicionalId = "";
         resetCoRowEditStates(true);
         renderControlObra(true);
+        if (activeCoCui) loadControlObraByCui(activeCoCui, false);
       });
     }
     if (el("btnBackToCartera")) el("btnBackToCartera").addEventListener("click", () => switchTab("cartera"));
@@ -9995,18 +10443,21 @@
         fbAuth.onAuthStateChanged(async (fbUser) => {
           if (fbUser) {
             loadDataCache();
-            startFirebasePublicListeners();
             try {
-              const snap = await fbDb.collection("users").doc(fbUser.uid).get();
-              if (snap.exists) {
-                const d = snap.data() || {};
+              await loadUsersDirectoryOnce(false, fbUser.uid);
+              let me = users.find(u => u.uid === fbUser.uid);
+              if (!me) {
+                await loadUsersDirectoryOnce(true, fbUser.uid);
+                me = users.find(u => u.uid === fbUser.uid);
+              }
+              if (me) {
                 currentUser = {
                   uid: fbUser.uid,
-                  username: String(d.username || "").trim().toUpperCase(),
-                  authEmail: String(d.authEmail || fbUser.email || "").trim().toLowerCase(),
-                  email: String(d.email || "").trim().toLowerCase(),
-                  role: String(d.role || "REVISOR").trim().toUpperCase(),
-                  cuis: Array.isArray(d.cuis) ? d.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
+                  username: String(me.username || "").trim().toUpperCase(),
+                  authEmail: String(me.authEmail || fbUser.email || "").trim().toLowerCase(),
+                  email: String(me.email || "").trim().toLowerCase(),
+                  role: String(me.role || "REVISOR").trim().toUpperCase(),
+                  cuis: Array.isArray(me.cuis) ? me.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
                   password: ""
                 };
                 const saved = readSession();
@@ -10014,7 +10465,7 @@
                   ? (saved.tab || "dashboard")
                   : "dashboard";
                 saveSession(currentUser, tabToOpen);
-                startFirebasePrivateListeners(currentUser);
+                startFirebasePublicListeners();
                 enterApp(tabToOpen);
               } else {
                 hideSessionSplash();
