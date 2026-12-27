@@ -1688,7 +1688,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.6.0</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.6.1</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1707,7 +1707,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.6.0</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.6.1</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -2939,7 +2939,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.6.0</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.6.1</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3431,12 +3431,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.6.0",
+      version: "v1.6.1",
       releaseDate: "27/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
       changelog: [
+        {
+          version: "v1.6.1",
+          date: "27/12/2026",
+          notes: "Optimización de lecturas en tiempo real: se eliminó la desconexión automática de hitos al cambiar de pestaña (visibilitychange) para evitar re-descargas completas al regresar, manteniendo escucha estable en tiempo real junto con persistencia local de Firestore (enablePersistence)."
+        },
         {
           version: "v1.6.0",
           date: "27/12/2026",
@@ -3581,8 +3586,6 @@
     let fbCoByCuiAt = {};
     let fbCoByCuiInFlight = {};
     let fbHitosUnsub = null;
-    let fbVisibilityPauseTimer = null;
-    let fbHitosPausedByVisibility = false;
     const LAZY_TTL_MS = 900000; // 15 minutos de caché persistente en localStorage
 
     if (USE_FIREBASE) {
@@ -3661,11 +3664,6 @@
     }
 
     function stopFirebasePublicListeners() {
-      if (fbVisibilityPauseTimer) {
-        clearTimeout(fbVisibilityPauseTimer);
-        fbVisibilityPauseTimer = null;
-      }
-      fbHitosPausedByVisibility = false;
       stopHitosListener();
       fbUnsubs.forEach(fn => { try { fn(); } catch (_e) {} });
       fbUnsubs = [];
@@ -3892,7 +3890,6 @@
 
     function startHitosListener() {
       if (!USE_FIREBASE || !fbDb || fbHitosUnsub) return;
-      fbHitosPausedByVisibility = false;
       fbHitosUnsub = fbDb.collection("hitos").onSnapshot(snap => {
         hitos = snap.docs
           .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
@@ -3921,29 +3918,6 @@
         setSyncStatus("offline", "Sin conexión a Firebase");
       });
     }
-
-    document.addEventListener("visibilitychange", () => {
-      if (!USE_FIREBASE || !fbDb) return;
-      if (document.hidden) {
-        if (currentUser && fbHitosUnsub && !fbVisibilityPauseTimer) {
-          fbVisibilityPauseTimer = setTimeout(() => {
-            fbVisibilityPauseTimer = null;
-            if (document.hidden && fbHitosUnsub) {
-              stopHitosListener();
-              fbHitosPausedByVisibility = true;
-            }
-          }, 120000);
-        }
-      } else {
-        if (fbVisibilityPauseTimer) {
-          clearTimeout(fbVisibilityPauseTimer);
-          fbVisibilityPauseTimer = null;
-        }
-        if (fbHitosPausedByVisibility && currentUser) {
-          startHitosListener();
-        }
-      }
-    });
 
     function startFirebasePublicListeners() {
       if (!USE_FIREBASE || !fbDb || fbPublicStarted) return;
