@@ -1706,7 +1706,7 @@
                 <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-amber-200 bg-amber-50/60 cursor-pointer select-none">
                   <div class="min-w-0">
                     <span class="block text-xs font-extrabold text-unac-dark">Activar Modo Mantenimiento / Actualización</span>
-                    <span class="block text-[11px] text-slate-600 mt-0.5">Cuando está activo, los usuarios no administradores ven la pantalla de aviso y se pausan sus lecturas de Firestore.</span>
+                    <span class="block text-[11px] text-slate-600 mt-0.5">Cuando está activo, los usuarios no administradores ven la pantalla de aviso y se pausa su sincronización en tiempo real.</span>
                   </div>
                   <input id="cfgMaintEnabled" type="checkbox" class="w-5 h-5 rounded border-amber-400 text-amber-600 focus:ring-amber-500 shrink-0 cursor-pointer" />
                 </label>
@@ -4521,23 +4521,23 @@
       if (state === "loading") {
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0";
         if (lbl) lbl.textContent = "Sincronizando...";
-        if (timeLbl) timeLbl.textContent = detailText || "Consultando Firebase";
+        if (timeLbl) timeLbl.textContent = detailText || "Consultando Supabase";
         if (loginDot) loginDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
-        if (loginTxt) loginTxt.textContent = "Conectando con Firebase en tiempo real...";
+        if (loginTxt) loginTxt.textContent = "Conectando con Supabase en tiempo real...";
         if (refreshIcon) refreshIcon.classList.add("animate-spin");
       } else if (state === "online") {
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0";
-        if (lbl) lbl.textContent = "Firebase en tiempo real";
+        if (lbl) lbl.textContent = "Supabase en tiempo real";
         if (timeLbl) timeLbl.textContent = detailText || `Actualizado ${nowStr}`;
         if (loginDot) loginDot.className = "w-2 h-2 rounded-full bg-emerald-500";
-        if (loginTxt) loginTxt.textContent = "Conectado a Firebase · UEI UNAC";
+        if (loginTxt) loginTxt.textContent = "Conectado a Supabase · UEI UNAC";
         if (refreshIcon) refreshIcon.classList.remove("animate-spin");
       } else {
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-red-400 shrink-0";
         if (lbl) lbl.textContent = "Sin conexión";
         if (timeLbl) timeLbl.textContent = detailText || "Usando respaldo local";
         if (loginDot) loginDot.className = "w-2 h-2 rounded-full bg-red-500";
-        if (loginTxt) loginTxt.textContent = "Sin conexión a Firebase · Respaldo local";
+        if (loginTxt) loginTxt.textContent = "Sin conexión a Supabase · Respaldo local";
         if (refreshIcon) refreshIcon.classList.remove("animate-spin");
       }
     }
@@ -4559,9 +4559,9 @@
         await Promise.all(jobs);
         setSyncStatus("online", "Tiempo real");
         renderAll();
-        showToast("Sincronización actualizada desde Firebase");
+        showToast("Sincronización actualizada desde Supabase");
       } else {
-        showToast("Inicia sesión para sincronizar con Firebase");
+        showToast("Inicia sesión para sincronizar con Supabase");
       }
     });
 
@@ -6934,7 +6934,7 @@
         const ok = await fbSaveDoc("hitos", targetHito.id, targetHito);
         if (!ok) return;
       } else {
-        showToast("Sin conexión a Firebase");
+        showToast("Sin conexión a Supabase");
         return;
       }
       showToast(successMsg);
@@ -6949,7 +6949,7 @@
         const ok = await fbDeleteDoc("hitos", id);
         if (!ok) return;
       } else {
-        showToast("Sin conexión a Firebase");
+        showToast("Sin conexión a Supabase");
         return;
       }
       closeHitoModal();
@@ -7119,7 +7119,7 @@
             const ok = await fbDeleteDoc("compras", delId);
             if (!ok) return;
           } else {
-            showToast("Sin conexión a Firebase");
+            showToast("Sin conexión a Supabase");
             return;
           }
           compras = compras.filter(c => String(c.id) !== String(delId));
@@ -7157,7 +7157,7 @@
         const ok = await fbSaveDoc("compras", item.id, item);
         if (!ok) return;
       } else {
-        showToast("Sin conexión a Firebase");
+        showToast("Sin conexión a Supabase");
         return;
       }
       compras.push(item);
@@ -7257,7 +7257,7 @@
         const ok = await fbSaveDoc("inversiones", cui, targetInv);
         if (!ok) return;
       } else {
-        showToast("Sin conexión a Firebase");
+        showToast("Sin conexión a Supabase");
         return;
       }
       const normInv = { ...targetInv, tipo: getInvTipo(targetInv), estadoInversion: getInvEstadoInversion(targetInv) };
@@ -7277,7 +7277,7 @@
         const ok = await fbDeleteDoc("inversiones", origCui);
         if (!ok) return;
       } else {
-        showToast("Sin conexión a Firebase");
+        showToast("Sin conexión a Supabase");
         return;
       }
       inversiones = inversiones.filter(x => String(x.cui).trim() !== origCui);
@@ -8306,7 +8306,7 @@
       if (!currentUser || currentUser.role !== "ADMINISTRADOR") return;
       const btn = el("btnDownloadJsonBackup");
       if (btn) btn.disabled = true;
-      setBackupStatus("info", "Generando respaldo completo desde Firestore...");
+      setBackupStatus("info", "Generando respaldo completo desde Supabase...");
       try {
         const collections = {};
         const counts = {};
