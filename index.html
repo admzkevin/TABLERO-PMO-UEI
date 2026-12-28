@@ -661,6 +661,52 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- PANTALLA DE MANTENIMIENTO / ACTUALIZACIÓN (SOLO NO-ADMINISTRADORES)   -->
+  <!-- ===================================================================== -->
+  <div id="maintenanceOverlay" class="hidden fixed inset-0 z-[105] bg-gradient-to-br from-[#061224] via-[#0F294A] to-[#1A436E] items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-lg rounded-3xl bg-white/95 backdrop-blur-md shadow-2xl border-2 border-unac-gold/70 p-6 sm:p-8 text-center text-slate-800 space-y-5">
+      <div class="flex flex-col items-center gap-3">
+        <div class="w-16 h-20 rounded-2xl bg-white p-1.5 shadow-md border-2 border-unac-gold flex items-center justify-center">
+          <img alt="Escudo UNAC" class="unac-crest-img max-h-full max-w-full object-contain" />
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-extrabold uppercase tracking-wider">
+          <i data-lucide="wrench" class="w-3.5 h-3.5 text-amber-700"></i>
+          <span>Mantenimiento / Actualización en curso</span>
+        </span>
+      </div>
+
+      <div class="space-y-2">
+        <h2 id="maintOverlayTitle" class="text-xl sm:text-2xl font-extrabold text-unac-dark leading-tight">Plataforma en Actualización</h2>
+        <p id="maintOverlayMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Estamos realizando mejoras y actualización de la base de datos para brindarte un servicio más rápido. Por favor, intenta ingresar nuevamente en unos minutos.
+        </p>
+      </div>
+
+      <div id="maintOverlayEtaWrap" class="hidden rounded-2xl bg-blue-50/80 border border-blue-200 px-4 py-2.5 inline-flex items-center gap-2 text-xs font-bold text-unac-dark mx-auto">
+        <i data-lucide="clock" class="w-4 h-4 text-unac-mid shrink-0"></i>
+        <span>Tiempo estimado: <strong id="maintOverlayEta" class="font-extrabold"></strong></span>
+      </div>
+
+      <div id="maintOverlayStatus" class="hidden rounded-xl border px-3.5 py-2 text-xs font-semibold"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+        <button id="btnMaintRetry" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs sm:text-sm font-extrabold shadow-sm border-b-2 border-unac-gold inline-flex items-center justify-center gap-2 transition cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-unac-gold"></i>
+          <span>Verificar si ya volvió</span>
+        </button>
+        <button id="btnMaintLogout" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition cursor-pointer">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+
+      <p class="text-[11px] text-slate-400 pt-1">
+        Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- APLICACIÓN PRINCIPAL CON MENÚ LATERAL (SIDEBAR)                       -->
   <!-- ===================================================================== -->
   <div id="appShell" class="hidden min-h-screen w-full max-w-full overflow-x-hidden flex bg-slate-100">
@@ -857,6 +903,29 @@
           </div>
         </div>
       </header>
+
+      <!-- Banner de aviso exclusivo para Administradores cuando Mantenimiento está ACTIVO -->
+      <div id="adminMaintenanceBanner" class="hidden bg-amber-50 border-b border-amber-300 px-4 sm:px-6 py-2.5">
+        <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          <div class="flex items-center gap-2.5 text-amber-900 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-amber-200/80 border border-amber-300 flex items-center justify-center shrink-0">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-800"></i>
+            </span>
+            <div class="min-w-0">
+              <strong class="font-extrabold">Modo Mantenimiento ACTIVO:</strong>
+              <span> los usuarios no administradores ven la pantalla de actualización y no pueden operar.</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btnGoConfigMaint" type="button" class="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold transition cursor-pointer">
+              Configurar
+            </button>
+            <button id="btnQuickDisableMaint" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-extrabold shadow-sm transition cursor-pointer">
+              Desactivar ahora
+            </button>
+          </div>
+        </div>
+      </div>
 
       <!-- Área Principal de Contenido -->
       <main class="max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 flex-1 space-y-4 sm:space-y-5 overflow-x-hidden">
@@ -1616,6 +1685,69 @@
             </div>
           </div>
 
+          <!-- Tarjeta Modo de Mantenimiento / Actualización (Solo Administrador) -->
+          <div id="cfgMaintenanceCard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-amber-50/80 to-white flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 text-amber-800 flex items-center justify-center shrink-0">
+                  <i data-lucide="wrench" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-unac-dark">Modo de Mantenimiento / Actualización</h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Bloquea temporalmente el acceso a usuarios no administradores durante migraciones o ventanas de actualización (sin desconectarte).</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="cfgMaintStateBadge" class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">Inactivo</span>
+                <span class="px-2.5 py-1 rounded-full bg-unac-dark text-unac-gold text-[10px] font-extrabold uppercase tracking-wider">Solo Administrador</span>
+              </div>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <form id="cfgMaintenanceForm" class="lg:col-span-7 space-y-3.5 text-xs">
+                <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-amber-200 bg-amber-50/60 cursor-pointer select-none">
+                  <div class="min-w-0">
+                    <span class="block text-xs font-extrabold text-unac-dark">Activar Modo Mantenimiento / Actualización</span>
+                    <span class="block text-[11px] text-slate-600 mt-0.5">Cuando está activo, los usuarios no administradores ven la pantalla de aviso y se pausan sus lecturas de Firestore.</span>
+                  </div>
+                  <input id="cfgMaintEnabled" type="checkbox" class="w-5 h-5 rounded border-amber-400 text-amber-600 focus:ring-amber-500 shrink-0 cursor-pointer" />
+                </label>
+                <div>
+                  <label for="cfgMaintTitle" class="block text-[11px] font-semibold text-slate-600 mb-1">Título de la pantalla *</label>
+                  <input id="cfgMaintTitle" type="text" maxlength="70" required placeholder="Ej. Plataforma en Actualización" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+                </div>
+                <div>
+                  <label for="cfgMaintMessage" class="block text-[11px] font-semibold text-slate-600 mb-1">Mensaje para los usuarios *</label>
+                  <textarea id="cfgMaintMessage" rows="3" maxlength="280" required placeholder="Describe brevemente la mejora o actualización en curso..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none resize-y"></textarea>
+                </div>
+                <div>
+                  <label for="cfgMaintEta" class="block text-[11px] font-semibold text-slate-600 mb-1">Horario o tiempo estimado (opcional)</label>
+                  <input id="cfgMaintEta" type="text" maxlength="90" placeholder="Ej. Hoy de 9:00 p.m. a 11:00 p.m." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+                </div>
+                <div id="cfgMaintStatus" class="hidden rounded-xl border px-3.5 py-2 text-xs font-semibold"></div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="submit" id="btnSaveMaintConfig" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm border-b-2 border-unac-gold inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="save" class="w-3.5 h-3.5 text-unac-gold"></i>
+                    <span>Guardar estado de mantenimiento</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Vista previa en vivo -->
+              <div class="lg:col-span-5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Vista previa para usuarios</div>
+                <div class="rounded-2xl bg-gradient-to-br from-[#061224] via-[#0F294A] to-[#1A436E] p-4 shadow-inner border border-slate-700/40">
+                  <div class="rounded-2xl bg-white/95 p-4 text-center space-y-2.5 border border-unac-gold/60">
+                    <span id="cfgMaintPrevBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">Inactivo</span>
+                    <div id="cfgMaintPrevTitle" class="text-sm font-extrabold text-unac-dark leading-tight">Plataforma en Actualización</div>
+                    <p id="cfgMaintPrevMessage" class="text-[11px] text-slate-600 leading-relaxed">Estamos realizando mejoras y actualización de la base de datos para brindarte un servicio más rápido. Por favor, intenta ingresar nuevamente en unos minutos.</p>
+                    <div id="cfgMaintPrevEta" class="hidden text-[10px] font-bold text-unac-dark bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1 inline-block"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Tarjeta Editor de Mensaje de Pantalla de Recarga F5 (Solo Administrador) -->
           <div id="cfgSplashCard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-amber-50/70 to-white flex flex-wrap items-center justify-between gap-2.5">
@@ -1688,7 +1820,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.6.1</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.6.2</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1707,7 +1839,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.6.1</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.6.2</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -2939,7 +3071,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.6.1</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.6.2</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3431,12 +3563,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.6.1",
-      releaseDate: "27/12/2026",
+      version: "v1.6.2",
+      releaseDate: "28/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
       changelog: [
+        {
+          version: "v1.6.2",
+          date: "28/12/2026",
+          notes: "Nuevo Modo de Mantenimiento / Actualización (solo Administrador en Configuración): permite mostrar una pantalla institucional de mantenimiento a los usuarios sin desconectar a los administradores, pausando las lecturas de Firestore durante ventanas de actualización o migración."
+        },
         {
           version: "v1.6.1",
           date: "27/12/2026",
@@ -4519,8 +4656,13 @@
           el("loginError").classList.add("hidden");
           currentUser = profile;
           saveSession(currentUser, "dashboard", rememberChecked);
-          startFirebasePrivateListeners(currentUser);
-          enterApp("dashboard");
+          await loadAppSplashConfigIfNeeded(true);
+          if (isMaintenanceBlockingCurrentUser()) {
+            showMaintenanceOverlay();
+          } else {
+            startFirebasePrivateListeners(currentUser);
+            enterApp("dashboard");
+          }
         } catch (err) {
           console.error("Error login Firebase:", err);
           const errBox = el("loginError");
@@ -4573,6 +4715,8 @@
       currentUser = null;
       closeMobileSidebar();
       hideSessionSplash();
+      hideMaintenanceOverlay();
+      updateAdminMaintenanceBanner();
       el("appShell").classList.add("hidden");
       el("loginScreen").classList.remove("hidden");
       el("loginPass").value = "";
@@ -4635,9 +4779,11 @@
 
     function enterApp(initialTab = "dashboard") {
       hideSessionSplash();
+      hideMaintenanceOverlay();
       el("loginScreen").classList.add("hidden");
       el("appShell").classList.remove("hidden");
       applyUserRoleUI();
+      updateAdminMaintenanceBanner();
       switchTab(initialTab);
       renderAll();
     }
@@ -7405,6 +7551,7 @@
       }
       applyThemeUI();
       renderSoftwareInfo();
+      renderMaintenanceConfigPanel();
       renderSplashConfigPanel();
       renderBackupPanel();
     }
@@ -7413,13 +7560,215 @@
     // CONFIGURACIÓN DEL MENSAJE DE PANTALLA DE RECARGA (F5) — SOLO ADMIN
     // =========================================================================
     const SPLASH_CONFIG_KEY = "pmo_uei_splash_msg_v1";
+    const MAINT_CONFIG_KEY = "pmo_uei_maintenance_v1";
+    const MAINTENANCE_TTL_MS = 120000; // 2 minutos para revalidar app_config/splash
     const DEFAULT_SPLASH_CONFIG = {
       title: "¡Feliz Navidad!",
       subtitle: "Felices Fiestas · UEI – UNAC",
       loadingText: "Restaurando tu sesión UEI..."
     };
+    const DEFAULT_MAINTENANCE_CONFIG = {
+      enabled: false,
+      title: "Plataforma en Actualización",
+      message: "Estamos realizando mejoras y actualización de la base de datos para brindarte un servicio más rápido. Por favor, intenta ingresar nuevamente en unos minutos.",
+      eta: ""
+    };
     let fbSplashLoadedAt = 0;
     let appSplashConfig = readLocalSplashConfig();
+    let appMaintenanceConfig = readLocalMaintenanceConfig();
+
+    function readLocalMaintenanceConfig() {
+      try {
+        const raw = localStorage.getItem(MAINT_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return {
+              enabled: Boolean(parsed.enabled),
+              title: String(parsed.title || "").trim() || DEFAULT_MAINTENANCE_CONFIG.title,
+              message: String(parsed.message || "").trim() || DEFAULT_MAINTENANCE_CONFIG.message,
+              eta: String(parsed.eta || "").trim()
+            };
+          }
+        }
+      } catch (_e) {}
+      return { ...DEFAULT_MAINTENANCE_CONFIG };
+    }
+
+    function saveLocalMaintenanceConfig(cfg) {
+      const normalized = {
+        enabled: Boolean(cfg && cfg.enabled),
+        title: String((cfg && cfg.title) || "").trim() || DEFAULT_MAINTENANCE_CONFIG.title,
+        message: String((cfg && cfg.message) || "").trim() || DEFAULT_MAINTENANCE_CONFIG.message,
+        eta: String((cfg && cfg.eta) || "").trim()
+      };
+      appMaintenanceConfig = normalized;
+      try { localStorage.setItem(MAINT_CONFIG_KEY, JSON.stringify(normalized)); } catch (_e) {}
+      applyMaintenanceConfigToDOM(normalized);
+      return normalized;
+    }
+
+    function isMaintenanceBlockingCurrentUser() {
+      return Boolean(
+        appMaintenanceConfig &&
+        appMaintenanceConfig.enabled &&
+        currentUser &&
+        currentUser.role !== "ADMINISTRADOR"
+      );
+    }
+
+    function applyMaintenanceConfigToDOM(cfg = appMaintenanceConfig) {
+      const c = cfg || DEFAULT_MAINTENANCE_CONFIG;
+      if (el("maintOverlayTitle")) el("maintOverlayTitle").textContent = c.title || DEFAULT_MAINTENANCE_CONFIG.title;
+      if (el("maintOverlayMessage")) el("maintOverlayMessage").textContent = c.message || DEFAULT_MAINTENANCE_CONFIG.message;
+      const etaWrap = el("maintOverlayEtaWrap");
+      const etaEl = el("maintOverlayEta");
+      if (etaEl) etaEl.textContent = c.eta || "";
+      if (etaWrap) etaWrap.classList.toggle("hidden", !c.eta);
+    }
+
+    function updateAdminMaintenanceBanner() {
+      const banner = el("adminMaintenanceBanner");
+      if (!banner) return;
+      const show = Boolean(
+        appMaintenanceConfig &&
+        appMaintenanceConfig.enabled &&
+        currentUser &&
+        currentUser.role === "ADMINISTRADOR"
+      );
+      banner.classList.toggle("hidden", !show);
+    }
+
+    function showMaintenanceOverlay() {
+      hideSessionSplash();
+      stopFirebasePublicListeners();
+      applyMaintenanceConfigToDOM(appMaintenanceConfig);
+      if (el("loginScreen")) el("loginScreen").classList.add("hidden");
+      if (el("appShell")) el("appShell").classList.add("hidden");
+      const ov = el("maintenanceOverlay");
+      if (ov) {
+        ov.classList.remove("hidden");
+        ov.classList.add("flex");
+      }
+      lucide.createIcons();
+    }
+
+    function hideMaintenanceOverlay() {
+      const ov = el("maintenanceOverlay");
+      if (ov) {
+        ov.classList.add("hidden");
+        ov.classList.remove("flex");
+      }
+      const st = el("maintOverlayStatus");
+      if (st) {
+        st.classList.add("hidden");
+        st.textContent = "";
+      }
+    }
+
+    function updateMaintPreview() {
+      const en = el("cfgMaintEnabled") ? Boolean(el("cfgMaintEnabled").checked) : false;
+      const t = el("cfgMaintTitle") ? el("cfgMaintTitle").value.trim() : "";
+      const msg = el("cfgMaintMessage") ? el("cfgMaintMessage").value.trim() : "";
+      const eta = el("cfgMaintEta") ? el("cfgMaintEta").value.trim() : "";
+      const pBadge = el("cfgMaintPrevBadge");
+      if (pBadge) {
+        pBadge.textContent = en ? "Activo" : "Inactivo";
+        pBadge.className = en
+          ? "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider"
+          : "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider";
+      }
+      if (el("cfgMaintPrevTitle")) el("cfgMaintPrevTitle").textContent = t || DEFAULT_MAINTENANCE_CONFIG.title;
+      if (el("cfgMaintPrevMessage")) el("cfgMaintPrevMessage").textContent = msg || DEFAULT_MAINTENANCE_CONFIG.message;
+      const pEta = el("cfgMaintPrevEta");
+      if (pEta) {
+        pEta.textContent = eta ? `Tiempo estimado: ${eta}` : "";
+        pEta.classList.toggle("hidden", !eta);
+      }
+    }
+
+    function setMaintStatus(kind, text) {
+      const box = el("cfgMaintStatus");
+      if (!box) return;
+      if (!text) {
+        box.classList.add("hidden");
+        box.textContent = "";
+        return;
+      }
+      const cls = kind === "ok"
+        ? "rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-3.5 py-2 text-xs font-semibold"
+        : kind === "warn"
+          ? "rounded-xl border border-amber-200 bg-amber-50 text-amber-800 px-3.5 py-2 text-xs font-semibold"
+          : "rounded-xl border border-red-200 bg-red-50 text-red-700 px-3.5 py-2 text-xs font-semibold";
+      box.className = cls;
+      box.textContent = text;
+    }
+
+    function renderMaintenanceConfigPanel() {
+      const card = el("cfgMaintenanceCard");
+      if (!card || !currentUser) return;
+      const isAdmin = currentUser.role === "ADMINISTRADOR";
+      card.classList.toggle("hidden", !isAdmin);
+      if (!isAdmin) return;
+      const cfg = readLocalMaintenanceConfig();
+      appMaintenanceConfig = cfg;
+      if (el("cfgMaintEnabled")) el("cfgMaintEnabled").checked = Boolean(cfg.enabled);
+      if (el("cfgMaintTitle")) el("cfgMaintTitle").value = cfg.title;
+      if (el("cfgMaintMessage")) el("cfgMaintMessage").value = cfg.message;
+      if (el("cfgMaintEta")) el("cfgMaintEta").value = cfg.eta;
+      const badge = el("cfgMaintStateBadge");
+      if (badge) {
+        badge.textContent = cfg.enabled ? "Activo" : "Inactivo";
+        badge.className = cfg.enabled
+          ? "px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider"
+          : "px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider";
+      }
+      updateMaintPreview();
+      updateAdminMaintenanceBanner();
+      applyMaintenanceConfigToDOM(cfg);
+    }
+
+    async function persistMaintenanceConfig(rawCfg) {
+      const enabled = Boolean(rawCfg && rawCfg.enabled);
+      const title = String((rawCfg && rawCfg.title) || "").trim() || DEFAULT_MAINTENANCE_CONFIG.title;
+      const message = String((rawCfg && rawCfg.message) || "").trim() || DEFAULT_MAINTENANCE_CONFIG.message;
+      const eta = String((rawCfg && rawCfg.eta) || "").trim();
+      const savedLocal = saveLocalMaintenanceConfig({ enabled, title, message, eta });
+      updateAdminMaintenanceBanner();
+      renderMaintenanceConfigPanel();
+
+      if (USE_FIREBASE && fbDb && currentUser && currentUser.role === "ADMINISTRADOR") {
+        const btn = el("btnSaveMaintConfig");
+        if (btn) btn.disabled = true;
+        try {
+          await fbDb.collection("app_config").doc("splash").set({
+            maintenanceEnabled: savedLocal.enabled,
+            maintenanceTitle: savedLocal.title,
+            maintenanceMessage: savedLocal.message,
+            maintenanceEta: savedLocal.eta,
+            updatedBy: currentUser.username || "UEI",
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          fbSplashLoadedAt = Date.now();
+          saveDataCache();
+          setMaintStatus(
+            savedLocal.enabled ? "warn" : "ok",
+            savedLocal.enabled
+              ? "Modo Mantenimiento ACTIVADO en Firebase. Los usuarios no administradores verán la pantalla de actualización."
+              : "Modo Mantenimiento DESACTIVADO. Todos los usuarios pueden ingresar con normalidad."
+          );
+          showToast(savedLocal.enabled ? "Modo mantenimiento activado" : "Modo mantenimiento desactivado");
+        } catch (err) {
+          console.warn("No se pudo guardar mantenimiento en app_config/splash:", err);
+          setMaintStatus("err", "No se pudo sincronizar con Firebase: " + (err.message || err.code || ""));
+          showToast("Error al guardar mantenimiento en Firebase");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      } else {
+        setMaintStatus("ok", "Estado de mantenimiento guardado localmente.");
+      }
+    }
 
     function readLocalSplashConfig() {
       try {
@@ -7500,7 +7849,7 @@
 
     async function loadAppSplashConfigIfNeeded(force = false) {
       if (!USE_FIREBASE || !fbDb) return appSplashConfig;
-      if (!force && fbSplashLoadedAt > 0 && (Date.now() - fbSplashLoadedAt) < LAZY_TTL_MS) {
+      if (!force && fbSplashLoadedAt > 0 && (Date.now() - fbSplashLoadedAt) < MAINTENANCE_TTL_MS) {
         return appSplashConfig;
       }
       try {
@@ -7514,7 +7863,27 @@
             subtitle: d.subtitle,
             loadingText: d.loadingText
           });
-          if (currentTabName === "configuracion") renderSplashConfigPanel();
+          if (
+            d.maintenanceEnabled !== undefined ||
+            d.maintenanceTitle !== undefined ||
+            d.maintenanceMessage !== undefined ||
+            d.maintenanceEta !== undefined
+          ) {
+            saveLocalMaintenanceConfig({
+              enabled: Boolean(d.maintenanceEnabled),
+              title: d.maintenanceTitle,
+              message: d.maintenanceMessage,
+              eta: d.maintenanceEta
+            });
+          }
+          updateAdminMaintenanceBanner();
+          if (currentTabName === "configuracion") {
+            renderMaintenanceConfigPanel();
+            renderSplashConfigPanel();
+          }
+          if (isMaintenanceBlockingCurrentUser()) {
+            showMaintenanceOverlay();
+          }
         }
       } catch (_err) {
         // Silencioso si firestore.rules aún no publica app_config
@@ -7587,6 +7956,72 @@
         updateSplashPreview();
         await persistSplashConfig(DEFAULT_SPLASH_CONFIG);
       });
+    }
+
+    // Eventos del Modo de Mantenimiento / Actualización
+    ["cfgMaintTitle", "cfgMaintMessage", "cfgMaintEta"].forEach(id => {
+      if (el(id)) el(id).addEventListener("input", () => {
+        setMaintStatus("", "");
+        updateMaintPreview();
+      });
+    });
+    if (el("cfgMaintEnabled")) {
+      el("cfgMaintEnabled").addEventListener("change", () => {
+        setMaintStatus("", "");
+        updateMaintPreview();
+      });
+    }
+    if (el("cfgMaintenanceForm")) {
+      el("cfgMaintenanceForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        await persistMaintenanceConfig({
+          enabled: el("cfgMaintEnabled") ? el("cfgMaintEnabled").checked : false,
+          title: el("cfgMaintTitle") ? el("cfgMaintTitle").value : DEFAULT_MAINTENANCE_CONFIG.title,
+          message: el("cfgMaintMessage") ? el("cfgMaintMessage").value : DEFAULT_MAINTENANCE_CONFIG.message,
+          eta: el("cfgMaintEta") ? el("cfgMaintEta").value : ""
+        });
+      });
+    }
+    if (el("btnQuickDisableMaint")) {
+      el("btnQuickDisableMaint").addEventListener("click", async () => {
+        await persistMaintenanceConfig({ ...appMaintenanceConfig, enabled: false });
+      });
+    }
+    if (el("btnGoConfigMaint")) {
+      el("btnGoConfigMaint").addEventListener("click", () => {
+        switchTab("configuracion");
+        setTimeout(() => {
+          const card = el("cfgMaintenanceCard");
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      });
+    }
+    if (el("btnMaintRetry")) {
+      el("btnMaintRetry").addEventListener("click", async () => {
+        const btn = el("btnMaintRetry");
+        const st = el("maintOverlayStatus");
+        if (btn) btn.disabled = true;
+        if (st) {
+          st.className = "rounded-xl border border-blue-200 bg-blue-50 text-unac-dark px-3.5 py-2 text-xs font-semibold";
+          st.textContent = "Verificando estado de la plataforma...";
+        }
+        await loadAppSplashConfigIfNeeded(true);
+        if (btn) btn.disabled = false;
+        if (!isMaintenanceBlockingCurrentUser()) {
+          hideMaintenanceOverlay();
+          if (currentUser) {
+            startFirebasePrivateListeners(currentUser);
+            startFirebasePublicListeners();
+            enterApp("dashboard");
+          }
+        } else if (st) {
+          st.className = "rounded-xl border border-amber-200 bg-amber-50 text-amber-800 px-3.5 py-2 text-xs font-semibold";
+          st.textContent = "La plataforma continúa en mantenimiento. Inténtalo nuevamente en unos minutos.";
+        }
+      });
+    }
+    if (el("btnMaintLogout")) {
+      el("btnMaintLogout").addEventListener("click", () => performLogout());
     }
 
     // =========================================================================
@@ -10439,8 +10874,13 @@
                   ? (saved.tab || "dashboard")
                   : "dashboard";
                 saveSession(currentUser, tabToOpen);
-                startFirebasePublicListeners();
-                enterApp(tabToOpen);
+                await loadAppSplashConfigIfNeeded(true);
+                if (isMaintenanceBlockingCurrentUser()) {
+                  showMaintenanceOverlay();
+                } else {
+                  startFirebasePublicListeners();
+                  enterApp(tabToOpen);
+                }
               } else {
                 hideSessionSplash();
               }
@@ -10451,6 +10891,8 @@
           } else {
             stopFirebasePrivateListeners();
             stopFirebasePublicListeners();
+            hideMaintenanceOverlay();
+            updateAdminMaintenanceBanner();
             const saved = readSession();
             if (saved && saved.user && String(saved.user.role || "").toUpperCase() === "VISITANTE") {
               clearSession();
