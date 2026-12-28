@@ -19,10 +19,8 @@
   <!-- Soporte PWA (instalable en celular y escritorio) -->
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#002B5C" />
-  <!-- Firebase Compat SDK (Firestore en tiempo real + Auth seguro) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <!-- Supabase JS v2 SDK (PostgreSQL + Auth + RLS + Realtime) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -649,7 +647,7 @@
           <div class="pt-4 border-t border-slate-100 space-y-2.5">
             <div class="flex items-center justify-center gap-2 py-1.5 px-3 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-600 font-medium">
               <span id="loginSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-              <span id="loginSyncText">Firebase Auth listo · Inicia sesión UEI</span>
+              <span id="loginSyncText">Supabase Auth listo · Inicia sesión UEI</span>
             </div>
             <p class="text-[11px] text-center text-slate-400">
               ¿Necesitas acceso o restablecer tu clave? Solicítalo a la administración de la <strong>UEI – UNAC</strong>.
@@ -816,16 +814,16 @@
           </div>
           <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-200 group-hover:text-unac-gold transition shrink-0"></i>
         </a>
-        <!-- Estado de Conexión a Firebase -->
+        <!-- Estado de Conexión a Supabase -->
         <div class="rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
             <div class="min-w-0">
-              <div id="syncStatusLabel" class="text-[11px] font-bold text-white truncate">Firebase en tiempo real</div>
+              <div id="syncStatusLabel" class="text-[11px] font-bold text-white truncate">Supabase en tiempo real</div>
               <div id="syncTimeLabel" class="text-[10px] text-blue-200/80 truncate">Sincronizado</div>
             </div>
           </div>
-          <button id="btnRefreshSheets" type="button" title="Verificar sincronización en tiempo real con Firebase" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 transition shrink-0">
+          <button id="btnRefreshSheets" type="button" title="Sincronizar datos con Supabase" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 transition shrink-0">
             <i id="refreshIcon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -1494,7 +1492,7 @@
                     </div>
                     <div class="min-w-0">
                       <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Autenticación</div>
-                      <div class="font-semibold text-slate-700 mt-0.5">Firebase Auth · Sesión activa</div>
+                      <div class="font-semibold text-slate-700 mt-0.5">Supabase Auth · Sesión activa</div>
                     </div>
                   </div>
                 </div>
@@ -1673,7 +1671,7 @@
                   <div class="flex flex-wrap items-center gap-2 pt-1">
                     <button type="button" id="btnDownloadDriveScript" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition">
                       <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
-                      <span>Descargar backup-firestore-drive.gs</span>
+                      <span>Descargar backup-supabase-drive.gs</span>
                     </button>
                     <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-unac-dark text-xs font-bold inline-flex items-center gap-1.5 transition">
                       <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
@@ -1820,7 +1818,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v1.6.2</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.0.0</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1839,7 +1837,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v1.6.2</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.0.0</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -1857,7 +1855,7 @@
                     <i data-lucide="cpu" class="w-3.5 h-3.5 text-emerald-600"></i>
                     <span>Arquitectura</span>
                   </div>
-                  <div id="cfgAppStack" class="text-[11px] font-semibold text-slate-700 mt-1 leading-snug">HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth &amp; Firestore</div>
+                  <div id="cfgAppStack" class="text-[11px] font-semibold text-slate-700 mt-1 leading-snug">HTML5 · Tailwind CSS · Chart.js · SheetJS · Supabase Auth &amp; PostgreSQL</div>
                 </div>
               </div>
 
@@ -3071,7 +3069,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v1.6.2</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.0.0</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3563,12 +3561,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v1.6.2",
+      version: "v2.0.0",
       releaseDate: "28/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
-      stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Firebase Auth & Firestore",
+      stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Supabase Auth & PostgreSQL",
       changelog: [
+        {
+          version: "v2.0.0",
+          date: "28/12/2026",
+          notes: "Migración completa a Supabase (PostgreSQL + Auth + RLS + Realtime): elimina el límite diario de 50,000 lecturas de Firestore Spark, conserva 100% de la cartera, hitos, valorizaciones, controles de obra y usuarios, agrega gestión segura de usuarios vía Edge Function admin-users y nuevo respaldo diario backup-supabase-drive.gs."
+        },
         {
           version: "v1.6.2",
           date: "28/12/2026",
@@ -3690,24 +3693,19 @@
     })();
 
     // =========================================================================
-    // CONFIGURACIÓN FIREBASE (AUTENTICACIÓN SEGURA + CLOUD FIRESTORE)
+    // CONFIGURACIÓN SUPABASE (AUTH + POSTGRESQL + RLS + REALTIME)
     // =========================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyAmsT4iEDs1j6U85ZHO5VTnBHHvv3g19_U",
-      authDomain: "tablero-pmo.firebaseapp.com",
-      projectId: "tablero-pmo",
-      storageBucket: "tablero-pmo.firebasestorage.app",
-      messagingSenderId: "602796099228",
-      appId: "1:602796099228:web:6b4a694001794783974f59",
-      measurementId: "G-SR3SZVG2R4"
-    };
+    const SUPABASE_URL = "https://dyfqqnmyvfgvrgmuhglw.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_zjEEZ5Ty5ixCgZPD2RSukQ_tyDFopid";
     const FIREBASE_AUTH_DOMAIN_ALIAS = "pmo-uei.unac.pe";
     const USE_FIREBASE = Boolean(
-      FIREBASE_CONFIG.apiKey &&
-      FIREBASE_CONFIG.projectId &&
-      typeof firebase !== "undefined"
+      SUPABASE_URL &&
+      SUPABASE_PUBLISHABLE_KEY &&
+      typeof supabase !== "undefined"
     );
-    let fbApp = null, fbAuth = null, fbDb = null, fbAdminApp = null, fbAdminAuth = null;
+    let sbClient = null;
+    let fbDb = null;
+    let fbAuth = null;
     let fbUnsubs = [];
     let fbPrivateUnsubs = [];
     let fbPublicStarted = false;
@@ -3723,18 +3721,23 @@
     let fbCoByCuiAt = {};
     let fbCoByCuiInFlight = {};
     let fbHitosUnsub = null;
+    let sbHitosChannel = null;
     const LAZY_TTL_MS = 900000; // 15 minutos de caché persistente en localStorage
 
     if (USE_FIREBASE) {
       try {
-        fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
-        fbAuth = fbApp.auth();
-        fbDb = fbApp.firestore();
-        fbDb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
-        fbAdminApp = firebase.apps.find(a => a.name === "AdminUserCreator") || firebase.initializeApp(FIREBASE_CONFIG, "AdminUserCreator");
-        fbAdminAuth = fbAdminApp.auth();
-      } catch (fbInitErr) {
-        console.error("Error inicializando Firebase:", fbInitErr);
+        sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: false,
+            storageKey: "pmo_uei_supabase_auth_v1"
+          }
+        });
+        fbDb = sbClient;
+        fbAuth = sbClient.auth;
+      } catch (sbInitErr) {
+        console.error("Error inicializando Supabase:", sbInitErr);
       }
     }
 
@@ -3754,36 +3757,211 @@
       return clean;
     }
 
+    function mapUserFromDb(d) {
+      if (!d) return null;
+      return {
+        uid: String(d.uid || "").trim(),
+        username: String(d.username || "").trim().toUpperCase(),
+        authEmail: String(d.auth_email || d.authEmail || "").trim().toLowerCase(),
+        email: String(d.email || "").trim().toLowerCase(),
+        role: String(d.role || "REVISOR").trim().toUpperCase(),
+        cuis: Array.isArray(d.cuis) ? d.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
+        password: ""
+      };
+    }
+
+    function mapInvFromDb(d) {
+      if (!d) return null;
+      const cui = String(d.cui || "").trim();
+      if (!cui) return null;
+      const base = {
+        cui,
+        nombre: String(d.nombre || ""),
+        tipo: String(d.tipo || "OBRA"),
+        estadoInversion: String(d.estado_inversion !== undefined ? d.estado_inversion : (d.estadoInversion || "")),
+        estadoOperativo: String(d.estado_operativo !== undefined ? d.estado_operativo : (d.estadoOperativo || "")),
+        avance: Number(d.avance) || 0,
+        accionPMO: String(d.accion_pmo !== undefined ? d.accion_pmo : (d.accionPMO || ""))
+      };
+      return { ...base, tipo: getInvTipo(base), estadoInversion: getInvEstadoInversion(base) };
+    }
+
+    function mapInvToDb(item) {
+      const c = stripPrivateFields(item);
+      return {
+        cui: String(c.cui || "").trim(),
+        nombre: String(c.nombre || ""),
+        tipo: String(c.tipo || "OBRA"),
+        estado_inversion: String(c.estadoInversion !== undefined ? c.estadoInversion : (c.estado_inversion || "")),
+        estado_operativo: String(c.estadoOperativo !== undefined ? c.estadoOperativo : (c.estado_operativo || "")),
+        avance: Number(c.avance) || 0,
+        accion_pmo: String(c.accionPMO !== undefined ? c.accionPMO : (c.accion_pmo || "")),
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    function mapHitoFromDb(d) {
+      if (!d) return null;
+      const id = String(d.id || "").trim();
+      const cui = String(d.cui || "").trim();
+      const hitoTxt = String(d.hito || "").trim();
+      if (!id || !cui || !hitoTxt) return null;
+      return {
+        id,
+        cui,
+        categoriaHito: String(d.categoria_hito !== undefined ? d.categoria_hito : (d.categoriaHito || "INVERSION")),
+        frente: String(d.frente || ""),
+        hito: hitoTxt,
+        estado: String(d.estado || "En trámite"),
+        avance: Number(d.avance) || 0,
+        monto: Number(d.monto) || 0,
+        fechaInicio: String(d.fecha_inicio !== undefined ? d.fecha_inicio : (d.fechaInicio || "")),
+        fechaLimite: String(d.fecha_limite !== undefined ? d.fecha_limite : (d.fechaLimite || "")),
+        responsable: String(d.responsable || ""),
+        assignedUser: String(d.assigned_user !== undefined ? d.assigned_user : (d.assignedUser || "")).trim().toUpperCase(),
+        sustento: String(d.sustento || ""),
+        accion: String(d.accion || ""),
+        plataformas: String(d.plataformas || ""),
+        tipoDoc: String(d.tipo_doc !== undefined ? d.tipo_doc : (d.tipoDoc || "")),
+        nroDoc: String(d.nro_doc !== undefined ? d.nro_doc : (d.nroDoc || "")),
+        oficinaDestino: String(d.oficina_destino !== undefined ? d.oficina_destino : (d.oficinaDestino || "")),
+        cierreDescripcion: String(d.cierre_descripcion !== undefined ? d.cierre_descripcion : (d.cierreDescripcion || "")).trim(),
+        cerradoPor: String(d.cerrado_por !== undefined ? d.cerrado_por : (d.cerradoPor || "")).trim(),
+        cerradoAt: String(d.cerrado_at !== undefined ? d.cerrado_at : (d.cerradoAt || "")).trim(),
+        updatedBy: String(d.updated_by !== undefined ? d.updated_by : (d.updatedBy || "")),
+        updatedAt: String(d.updated_at !== undefined ? d.updated_at : (d.updatedAt || ""))
+      };
+    }
+
+    function mapHitoToDb(item, docId) {
+      const c = stripPrivateFields(item);
+      return {
+        id: String(c.id || docId || "").trim(),
+        cui: String(c.cui || "").trim(),
+        categoria_hito: String(c.categoriaHito !== undefined ? c.categoriaHito : (c.categoria_hito || "INVERSION")),
+        frente: String(c.frente || ""),
+        hito: String(c.hito || ""),
+        estado: String(c.estado || "En trámite"),
+        avance: Number(c.avance) || 0,
+        monto: Number(c.monto) || 0,
+        fecha_inicio: String(c.fechaInicio !== undefined ? c.fechaInicio : (c.fecha_inicio || "")),
+        fecha_limite: String(c.fechaLimite !== undefined ? c.fechaLimite : (c.fecha_limite || "")),
+        responsable: String(c.responsable || ""),
+        assigned_user: String(c.assignedUser !== undefined ? c.assignedUser : (c.assigned_user || "")).trim().toUpperCase(),
+        sustento: String(c.sustento || ""),
+        accion: String(c.accion || ""),
+        plataformas: String(c.plataformas || ""),
+        tipo_doc: String(c.tipoDoc !== undefined ? c.tipoDoc : (c.tipo_doc || "")),
+        nro_doc: String(c.nroDoc !== undefined ? c.nroDoc : (c.nro_doc || "")),
+        oficina_destino: String(c.oficinaDestino !== undefined ? c.oficinaDestino : (c.oficina_destino || "")),
+        cierre_descripcion: String(c.cierreDescripcion !== undefined ? c.cierreDescripcion : (c.cierre_descripcion || "")).trim(),
+        cerrado_por: String(c.cerradoPor !== undefined ? c.cerradoPor : (c.cerrado_por || "")).trim(),
+        cerrado_at: String(c.cerradoAt !== undefined ? c.cerradoAt : (c.cerrado_at || "")).trim(),
+        updated_by: String(c.updatedBy !== undefined ? c.updatedBy : (c.updated_by || "")),
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    function mapValFromDb(d) {
+      if (!d) return null;
+      const id = String(d.id || "").trim();
+      const cui = String(d.cui || "").trim();
+      if (!id || !cui) return null;
+      return {
+        id,
+        cui,
+        categoria: String(d.categoria || "OBRA"),
+        numero: Number(d.numero) || 1,
+        periodo: String(d.periodo || ""),
+        fecha: String(d.fecha || ""),
+        monto: Number(d.monto) || 0,
+        avanceAcumulado: Number(d.avance_acumulado !== undefined ? d.avance_acumulado : (d.avanceAcumulado || 0)),
+        estado: String(d.estado || ""),
+        observacion: String(d.observacion || ""),
+        updatedBy: String(d.updated_by !== undefined ? d.updated_by : (d.updatedBy || ""))
+      };
+    }
+
+    function mapValToDb(item, docId) {
+      const c = stripPrivateFields(item);
+      return {
+        id: String(c.id || docId || "").trim(),
+        cui: String(c.cui || "").trim(),
+        categoria: String(c.categoria || "OBRA"),
+        numero: Number(c.numero) || 1,
+        periodo: String(c.periodo || ""),
+        fecha: String(c.fecha || ""),
+        monto: Number(c.monto) || 0,
+        avance_acumulado: Number(c.avanceAcumulado !== undefined ? c.avanceAcumulado : (c.avance_acumulado || 0)),
+        estado: String(c.estado || ""),
+        observacion: String(c.observacion || ""),
+        updated_by: String(c.updatedBy !== undefined ? c.updatedBy : (c.updated_by || "")),
+        updated_at: new Date().toISOString()
+      };
+    }
+
     async function fbSaveDoc(collectionName, docId, item) {
-      if (!USE_FIREBASE || !fbDb) return false;
+      if (!USE_FIREBASE || !sbClient) return false;
       const id = String(docId || "").trim();
       if (!id) return false;
-      setSyncStatus("loading", "Guardando en Firebase...");
+      setSyncStatus("loading", "Guardando en Supabase...");
       try {
-        await fbDb.collection(collectionName).doc(id).set(stripPrivateFields(item), { merge: true });
+        let error = null;
+        const clean = stripPrivateFields(item);
+        if (collectionName === "inversiones") {
+          const res = await sbClient.from("inversiones").upsert(mapInvToDb({ ...clean, cui: id }), { onConflict: "cui" });
+          error = res.error;
+        } else if (collectionName === "hitos") {
+          const res = await sbClient.from("hitos").upsert(mapHitoToDb(clean, id), { onConflict: "id" });
+          error = res.error;
+        } else if (collectionName === "valorizaciones") {
+          const res = await sbClient.from("valorizaciones").upsert(mapValToDb(clean, id), { onConflict: "id" });
+          error = res.error;
+        } else if (collectionName === "compras") {
+          const res = await sbClient.from("compras").upsert({
+            id,
+            cui: String(clean.cui || "").trim(),
+            data: { ...clean, id },
+            updated_at: new Date().toISOString()
+          }, { onConflict: "id" });
+          error = res.error;
+        } else if (collectionName === "controles_obra") {
+          const res = await sbClient.from("controles_obra").upsert({
+            cui: id,
+            data: { ...clean, cui: id },
+            updated_by: String(clean.updatedBy || (currentUser && currentUser.username) || ""),
+            updated_at: new Date().toISOString()
+          }, { onConflict: "cui" });
+          error = res.error;
+        } else {
+          throw new Error("Tabla no soportada: " + collectionName);
+        }
+        if (error) throw error;
         setSyncStatus("online", "Tiempo real");
         return true;
       } catch (e) {
         console.error(`Error guardando ${collectionName}/${id}:`, e);
         setSyncStatus("offline", "Sin permiso o sin red");
-        showToast("No se pudo guardar en Firebase: " + (e.message || e.code || ""));
+        showToast("No se pudo guardar en Supabase: " + (e.message || e.code || ""));
         return false;
       }
     }
 
     async function fbDeleteDoc(collectionName, docId) {
-      if (!USE_FIREBASE || !fbDb) return false;
+      if (!USE_FIREBASE || !sbClient) return false;
       const id = String(docId || "").trim();
       if (!id) return false;
-      setSyncStatus("loading", "Eliminando en Firebase...");
+      setSyncStatus("loading", "Eliminando en Supabase...");
       try {
-        await fbDb.collection(collectionName).doc(id).delete();
+        const pk = (collectionName === "inversiones" || collectionName === "controles_obra") ? "cui" : "id";
+        const { error } = await sbClient.from(collectionName).delete().eq(pk, id);
+        if (error) throw error;
         setSyncStatus("online", "Tiempo real");
         return true;
       } catch (e) {
         console.error(`Error eliminando ${collectionName}/${id}:`, e);
         setSyncStatus("offline", "Sin permiso o sin red");
-        showToast("No se pudo eliminar en Firebase: " + (e.message || e.code || ""));
+        showToast("No se pudo eliminar en Supabase: " + (e.message || e.code || ""));
         return false;
       }
     }
@@ -3794,6 +3972,10 @@
     }
 
     function stopHitosListener() {
+      if (sbHitosChannel && sbClient) {
+        try { sbClient.removeChannel(sbHitosChannel); } catch (_e) {}
+        sbHitosChannel = null;
+      }
       if (fbHitosUnsub) {
         try { fbHitosUnsub(); } catch (_e) {}
         fbHitosUnsub = null;
@@ -3813,7 +3995,7 @@
     }
 
     async function loadUsersDirectoryOnce(force = false, explicitUid = "") {
-      if (!USE_FIREBASE || !fbDb) return users;
+      if (!USE_FIREBASE || !sbClient) return users;
       const uid = explicitUid || (currentUser && currentUser.uid) || "";
       if (!uid) return users;
       if (
@@ -3829,24 +4011,18 @@
 
       fbUsersInFlight = (async () => {
         try {
-          const snap = await fbDb.collection("users").get();
-          users = snap.docs.map(d => {
-            const data = d.data() || {};
-            return {
-              uid: d.id,
-              username: String(data.username || "").trim().toUpperCase(),
-              authEmail: String(data.authEmail || "").trim().toLowerCase(),
-              email: String(data.email || "").trim().toLowerCase(),
-              role: String(data.role || "REVISOR").trim().toUpperCase(),
-              cuis: Array.isArray(data.cuis) ? data.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
-              password: ""
-            };
-          }).sort((a, b) => a.username.localeCompare(b.username));
+          const { data, error } = await sbClient
+            .from("users")
+            .select("uid, username, auth_email, email, role, cuis");
+          if (error) throw error;
+          users = (data || [])
+            .map(mapUserFromDb)
+            .filter(Boolean)
+            .sort((a, b) => a.username.localeCompare(b.username));
           fbUsersLoadedForUid = uid;
           fbUsersLoadedAt = Date.now();
           saveDataCache();
 
-          // Sincronizar el perfil propio desde la misma lectura (evita doble lectura)
           const me = users.find(u => u.uid === uid);
           if (me && currentUser) {
             currentUser = {
@@ -3871,7 +4047,7 @@
             renderConfiguracion(false);
           }
         } catch (err) {
-          console.warn("Error leyendo directorio de usuarios:", err);
+          console.warn("Error leyendo directorio de usuarios en Supabase:", err);
           populateAssignedUserSelectors();
         } finally {
           fbUsersInFlight = null;
@@ -3883,22 +4059,20 @@
 
     function startFirebasePrivateListeners(userObj) {
       stopFirebasePrivateListeners();
-      if (!USE_FIREBASE || !fbDb || !userObj) return;
+      if (!USE_FIREBASE || !sbClient || !userObj) return;
       loadUsersDirectoryOnce(false, userObj.uid);
     }
 
     async function loadInversionesIfNeeded(force = false) {
-      if (!USE_FIREBASE || !fbDb) return inversiones;
+      if (!USE_FIREBASE || !sbClient) return inversiones;
       if (!force && fbInvLoadedAt > 0 && (Date.now() - fbInvLoadedAt) < LAZY_TTL_MS) return inversiones;
       if (!force && fbInvInFlight) return fbInvInFlight;
 
       fbInvInFlight = (async () => {
         try {
-          const snap = await fbDb.collection("inversiones").get();
-          inversiones = snap.docs
-            .map(d => ({ ...d.data(), cui: String(d.data().cui || d.id).trim() }))
-            .filter(inv => inv.cui !== "")
-            .map(inv => ({ ...inv, tipo: getInvTipo(inv), estadoInversion: getInvEstadoInversion(inv) }));
+          const { data, error } = await sbClient.from("inversiones").select("*");
+          if (error) throw error;
+          inversiones = (data || []).map(mapInvFromDb).filter(Boolean);
           fbInvLoadedAt = Date.now();
           sheetsReady = true;
           cloudSyncedOk = true;
@@ -3906,9 +4080,9 @@
           saveDataCache();
           if (currentUser) scheduleRenderAll();
         } catch (err) {
-          console.error("Error Firestore (inversiones):", err);
+          console.error("Error Supabase (inversiones):", err);
           cloudSyncedOk = false;
-          setSyncStatus("offline", "Sin conexión a Firebase");
+          setSyncStatus("offline", "Sin conexión a Supabase");
         } finally {
           fbInvInFlight = null;
         }
@@ -3918,17 +4092,20 @@
     }
 
     async function loadComprasIfNeeded(force = false) {
-      if (!USE_FIREBASE || !fbDb) return compras;
+      if (!USE_FIREBASE || !sbClient) return compras;
       if (!force && fbComprasLoadedAt > 0 && (Date.now() - fbComprasLoadedAt) < LAZY_TTL_MS) return compras;
       if (!force && fbComprasInFlight) return fbComprasInFlight;
 
       fbComprasInFlight = (async () => {
         try {
-          const snap = await fbDb.collection("compras").get();
-          compras = snap.docs
-            .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
-            .filter(c => c && String(c.cui || "").trim() !== "")
-            .map(c => ({ ...c, cui: String(c.cui).trim() }));
+          const { data, error } = await sbClient.from("compras").select("id, cui, data");
+          if (error) throw error;
+          compras = (data || [])
+            .map(row => {
+              const payload = (row && row.data && typeof row.data === "object") ? row.data : {};
+              return { ...payload, id: String(row.id || payload.id || ""), cui: String(row.cui || payload.cui || "").trim() };
+            })
+            .filter(c => c && c.cui !== "");
           fbComprasLoadedAt = Date.now();
           saveDataCache();
           if (currentUser) {
@@ -3936,7 +4113,7 @@
             scheduleRenderAll();
           }
         } catch (err) {
-          console.error("Error Firestore (compras):", err);
+          console.error("Error Supabase (compras):", err);
         } finally {
           fbComprasInFlight = null;
         }
@@ -3947,7 +4124,7 @@
 
     async function loadControlObraByCui(cui, force = false) {
       const key = String(cui || "").trim();
-      if (!USE_FIREBASE || !fbDb || !key) return (controlesObra && controlesObra[key]) || null;
+      if (!USE_FIREBASE || !sbClient || !key) return (controlesObra && controlesObra[key]) || null;
       const lastAt = Math.max(fbCoLoadedAt || 0, (fbCoByCuiAt && fbCoByCuiAt[key]) || 0);
       if (!force && lastAt > 0 && (Date.now() - lastAt) < LAZY_TTL_MS) {
         return controlesObra[key] || null;
@@ -3956,10 +4133,14 @@
 
       fbCoByCuiInFlight[key] = (async () => {
         try {
-          const snap = await fbDb.collection("controles_obra").doc(key).get();
-          if (snap.exists) {
-            const data = snap.data() || {};
-            controlesObra[key] = { ...data, cui: key };
+          const { data, error } = await sbClient
+            .from("controles_obra")
+            .select("cui, data")
+            .eq("cui", key)
+            .maybeSingle();
+          if (error) throw error;
+          if (data && data.data && typeof data.data === "object") {
+            controlesObra[key] = { ...data.data, cui: key };
           }
           fbCoByCuiAt[key] = Date.now();
           saveDataCache();
@@ -3967,7 +4148,7 @@
             renderControlObra(true);
           }
         } catch (err) {
-          console.error(`Error Firestore (controles_obra/${key}):`, err);
+          console.error(`Error Supabase (controles_obra/${key}):`, err);
         } finally {
           delete fbCoByCuiInFlight[key];
         }
@@ -3977,20 +4158,20 @@
     }
 
     async function loadControlesObraIfNeeded(force = false) {
-      if (!USE_FIREBASE || !fbDb) return controlesObra;
+      if (!USE_FIREBASE || !sbClient) return controlesObra;
       if (!force && fbCoLoadedAt > 0 && (Date.now() - fbCoLoadedAt) < LAZY_TTL_MS) return controlesObra;
       if (!force && fbCoInFlight) return fbCoInFlight;
 
       fbCoInFlight = (async () => {
         try {
-          const snap = await fbDb.collection("controles_obra").get();
+          const { data, error } = await sbClient.from("controles_obra").select("cui, data");
+          if (error) throw error;
           const nextMap = {};
           const nowTs = Date.now();
-          snap.docs.forEach(d => {
-            const data = d.data() || {};
-            const key = String(data.cui || d.id).trim();
-            if (key) {
-              nextMap[key] = { ...data, cui: key };
+          (data || []).forEach(row => {
+            const key = String(row.cui || "").trim();
+            if (key && row.data && typeof row.data === "object") {
+              nextMap[key] = { ...row.data, cui: key };
               fbCoByCuiAt[key] = nowTs;
             }
           });
@@ -4002,7 +4183,7 @@
             else scheduleRenderAll();
           }
         } catch (err) {
-          console.error("Error Firestore (controles_obra):", err);
+          console.error("Error Supabase (controles_obra):", err);
         } finally {
           fbCoInFlight = null;
         }
@@ -4020,25 +4201,30 @@
         inversiones[idx] = { ...inversiones[idx], avance: syncedAvance };
       }
       saveDataCache();
-      if (USE_FIREBASE && fbDb && canEditCui(key)) {
-        fbDb.collection("inversiones").doc(key).set({ avance: syncedAvance }, { merge: true }).catch(() => {});
+      if (USE_FIREBASE && sbClient && canEditCui(key)) {
+        sbClient.from("inversiones")
+          .update({ avance: syncedAvance, updated_at: new Date().toISOString() })
+          .eq("cui", key)
+          .then(() => {})
+          .catch(() => {});
       }
     }
 
     function startHitosListener() {
-      if (!USE_FIREBASE || !fbDb || fbHitosUnsub) return;
-      fbHitosUnsub = fbDb.collection("hitos").onSnapshot(snap => {
-        hitos = snap.docs
-          .map(d => ({ ...d.data(), id: String(d.data().id || d.id) }))
-          .filter(h => h && String(h.cui || "").trim() !== "" && String(h.hito || "").trim() !== "")
-          .map(h => ({
-            ...h,
-            cui: String(h.cui).trim(),
-            assignedUser: String(h.assignedUser || "").trim().toUpperCase(),
-            cierreDescripcion: String(h.cierreDescripcion || "").trim(),
-            cerradoPor: String(h.cerradoPor || "").trim(),
-            cerradoAt: String(h.cerradoAt || "").trim()
-          }));
+      if (!USE_FIREBASE || !sbClient || fbHitosUnsub) return;
+      let active = true;
+      fbHitosUnsub = () => { active = false; };
+
+      sbClient.from("hitos").select("*").then(({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          console.error("Error Supabase (hitos):", error);
+          cloudSyncedOk = false;
+          sheetsReady = true;
+          setSyncStatus("offline", "Sin conexión a Supabase");
+          return;
+        }
+        hitos = (data || []).map(mapHitoFromDb).filter(Boolean);
         saveDataCache();
         sheetsReady = true;
         cloudSyncedOk = true;
@@ -4048,27 +4234,46 @@
         if (submitBtn) submitBtn.disabled = false;
         if (submitTxt) submitTxt.textContent = "Ingresar al Tablero UEI";
         if (currentUser) scheduleRenderAll();
-      }, err => {
-        console.error("Error Firestore (hitos):", err);
+      }).catch(err => {
+        if (!active) return;
+        console.error("Error Supabase (hitos):", err);
         cloudSyncedOk = false;
         sheetsReady = true;
-        setSyncStatus("offline", "Sin conexión a Firebase");
+        setSyncStatus("offline", "Sin conexión a Supabase");
       });
+
+      sbHitosChannel = sbClient
+        .channel("pmo-hitos-realtime")
+        .on("postgres_changes", { event: "*", schema: "public", table: "hitos" }, (payload) => {
+          if (!active) return;
+          if (payload.eventType === "DELETE") {
+            const delId = payload.old && payload.old.id ? String(payload.old.id) : "";
+            if (delId) hitos = hitos.filter(h => String(h.id) !== delId);
+          } else {
+            const mapped = mapHitoFromDb(payload.new);
+            if (mapped) {
+              const idx = hitos.findIndex(h => String(h.id) === mapped.id);
+              if (idx >= 0) hitos[idx] = mapped;
+              else hitos.push(mapped);
+            }
+          }
+          saveDataCache();
+          if (currentUser) scheduleRenderAll();
+        })
+        .subscribe();
     }
 
     function startFirebasePublicListeners() {
-      if (!USE_FIREBASE || !fbDb || fbPublicStarted) return;
+      if (!USE_FIREBASE || !sbClient || fbPublicStarted) return;
       fbPublicStarted = true;
-      setSyncStatus("loading", "Conectando a Firebase...");
-
-      // Inversiones en caché (.get() con TTL de 15 min) + hitos en tiempo real
+      setSyncStatus("loading", "Conectando a Supabase...");
       loadInversionesIfNeeded(false);
       loadAppSplashConfigIfNeeded(false);
       startHitosListener();
     }
 
     // =========================================================================
-    // ESTADO EN MEMORIA (FIREBASE EN TIEMPO REAL)
+    // ESTADO EN MEMORIA (SUPABASE EN TIEMPO REAL)
     // =========================================================================
     let users = [];
     let inversiones = [];
@@ -4610,49 +4815,32 @@
       const p = el("loginPass").value.trim();
       const rememberChecked = el("loginRemember") ? el("loginRemember").checked : true;
 
-      if (USE_FIREBASE && fbAuth && fbDb) {
+      if (USE_FIREBASE && sbClient) {
         const submitBtn = el("loginSubmitBtn");
         const submitTxt = el("loginSubmitText");
         if (submitBtn) submitBtn.disabled = true;
         if (submitTxt) submitTxt.textContent = "Verificando acceso seguro...";
         try {
           const authEmail = usernameToAuthEmail(u);
-          await fbAuth.setPersistence(
-            rememberChecked ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION
-          );
-          const cred = await fbAuth.signInWithEmailAndPassword(authEmail, p);
-          const docRef = fbDb.collection("users").doc(cred.user.uid);
-          const snap = await docRef.get();
-          let profile = null;
-          if (snap.exists) {
-            const d = snap.data() || {};
-            profile = {
-              uid: cred.user.uid,
-              username: String(d.username || u).trim().toUpperCase(),
-              authEmail,
-              email: String(d.email || "").trim().toLowerCase(),
-              role: String(d.role || "REVISOR").trim().toUpperCase(),
-              cuis: Array.isArray(d.cuis) ? d.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
-              password: ""
-            };
-          } else if (u === "UEI" || authEmail === `uei@${FIREBASE_AUTH_DOMAIN_ALIAS}`) {
-            // Primer ingreso administrador: crea automáticamente el perfil maestro en Firestore
-            profile = {
-              uid: cred.user.uid,
-              username: "UEI",
-              authEmail,
-              email: "",
-              role: "ADMINISTRADOR",
-              cuis: ["*"],
-              password: "",
-              createdAt: new Date().toISOString()
-            };
-            await docRef.set(stripPrivateFields(profile));
-          } else {
-            await fbAuth.signOut();
-            throw new Error("Tu cuenta no tiene perfil asignado en Firestore. Solicítalo al administrador UEI.");
+          const { data: authData, error: authErr } = await sbClient.auth.signInWithPassword({
+            email: authEmail,
+            password: p
+          });
+          if (authErr || !authData || !authData.user) {
+            throw authErr || new Error("Credenciales inválidas");
           }
-
+          const uid = authData.user.id;
+          const { data: profRow, error: profErr } = await sbClient
+            .from("users")
+            .select("uid, username, auth_email, email, role, cuis")
+            .eq("uid", uid)
+            .maybeSingle();
+          if (profErr) throw profErr;
+          if (!profRow) {
+            await sbClient.auth.signOut();
+            throw new Error("Tu cuenta no tiene perfil asignado en Supabase. Solicítalo al administrador UEI.");
+          }
+          const profile = mapUserFromDb(profRow);
           el("loginError").classList.add("hidden");
           currentUser = profile;
           saveSession(currentUser, "dashboard", rememberChecked);
@@ -4661,10 +4849,11 @@
             showMaintenanceOverlay();
           } else {
             startFirebasePrivateListeners(currentUser);
+            startFirebasePublicListeners();
             enterApp("dashboard");
           }
         } catch (err) {
-          console.error("Error login Firebase:", err);
+          console.error("Error login Supabase:", err);
           const errBox = el("loginError");
           errBox.classList.remove("hidden", "animate-shake");
           void errBox.offsetWidth;
@@ -4677,7 +4866,7 @@
       }
 
       if (!sheetsReady) {
-        showToast("Firebase no está disponible en este momento. Recarga la página.");
+        showToast("Supabase no está disponible en este momento. Recarga la página.");
         return;
       }
       const errBox = el("loginError");
@@ -4689,8 +4878,8 @@
     function performLogout(toastMessage = "") {
       stopFirebasePrivateListeners();
       stopFirebasePublicListeners();
-      if (USE_FIREBASE && fbAuth && fbAuth.currentUser) {
-        fbAuth.signOut().catch(() => {});
+      if (USE_FIREBASE && sbClient) {
+        sbClient.auth.signOut().catch(() => {});
       }
       clearSession();
       clearDataCache();
@@ -5392,7 +5581,7 @@
               <div class="w-10 h-10 rounded-full bg-blue-50 text-unac-mid flex items-center justify-center mx-auto mb-2">
                 <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
               </div>
-              <p class="text-xs font-bold text-slate-700">Sincronizando con Firebase...</p>
+              <p class="text-xs font-bold text-slate-700">Sincronizando con Supabase...</p>
               <p class="text-[11px] text-slate-400 mt-0.5">Cargando los registros reales de la cartera.</p>
             </div>
           `;
@@ -6454,9 +6643,9 @@
           const targetUsername = String(btn.dataset.du || "").trim().toUpperCase();
           const targetUid = String(btn.dataset.duid || "").trim();
 
-          if (USE_FIREBASE && fbDb) {
+          if (USE_FIREBASE && sbClient) {
             if (!targetUid) {
-              showToast("No se encontró el UID del usuario en Firebase");
+              showToast("No se encontró el UID del usuario en Supabase");
               return;
             }
             if (currentUser && currentUser.uid === targetUid) {
@@ -6469,9 +6658,14 @@
               return;
             }
             try {
-              await fbDb.collection("users").doc(targetUid).delete();
+              const { data: fnRes, error: fnErr } = await sbClient.functions.invoke("admin-users", {
+                body: { action: "delete", uid: targetUid }
+              });
+              if (fnErr || (fnRes && fnRes.error)) {
+                throw new Error((fnRes && fnRes.error) || (fnErr && fnErr.message) || "No se pudo eliminar");
+              }
               await loadUsersDirectoryOnce(true);
-              showToast(`Perfil ${targetUsername} eliminado de Firestore`);
+              showToast(`Usuario ${targetUsername} eliminado de Supabase`);
             } catch (err) {
               console.error("Error eliminando usuario:", err);
               showToast("No se pudo eliminar: " + (err.message || err.code || ""));
@@ -6479,7 +6673,7 @@
             return;
           }
 
-          showToast("No disponible sin conexión a Firebase.");
+          showToast("No disponible sin conexión a Supabase.");
         });
       });
     }
@@ -6828,12 +7022,12 @@
         if (USE_FIREBASE && fbDb) {
           const ok = await fbSaveDoc("hitos", updated.id, updated);
           if (!ok) {
-            errEl.textContent = "No se pudo guardar el cierre en Firebase. Verifica tu conexión o permisos.";
+            errEl.textContent = "No se pudo guardar el cierre en Supabase. Verifica tu conexión o permisos.";
             errEl.classList.remove("hidden");
             return;
           }
         } else {
-          errEl.textContent = "Sin conexión a Firebase.";
+          errEl.textContent = "Sin conexión a Supabase.";
           errEl.classList.remove("hidden");
           return;
         }
@@ -7134,7 +7328,7 @@
           passEl.required = false;
           passEl.disabled = true;
           passWrap.classList.add("opacity-70");
-          passHint.textContent = "En Firebase Auth cada usuario cambia su clave desde Mi Perfil.";
+          passHint.textContent = "En Supabase Auth cada usuario cambia su clave desde Configuración.";
           passHint.classList.remove("hidden");
         } else {
           passEl.value = u.password;
@@ -7155,7 +7349,7 @@
         passEl.disabled = false;
         passWrap.classList.remove("opacity-70");
         if (USE_FIREBASE) {
-          passHint.textContent = "Mínimo 6 caracteres (cifrada automáticamente en Firebase Auth).";
+          passHint.textContent = "Mínimo 6 caracteres (cifrada automáticamente en Supabase Auth).";
           passHint.classList.remove("hidden");
         } else {
           passHint.classList.add("hidden");
@@ -7199,24 +7393,28 @@
         }
       }
 
-      if (USE_FIREBASE && fbDb && fbAdminAuth) {
+      if (USE_FIREBASE && sbClient) {
         try {
           if (orig) {
             const target = users.find(x => x.username === orig);
             if (!target || !target.uid) {
-              showToast("No se encontró el UID del usuario en Firebase");
+              showToast("No se encontró el UID del usuario en Supabase");
               return;
             }
-            await fbDb.collection("users").doc(target.uid).update({
-              role,
-              cuis,
-              email,
-              updatedAt: new Date().toISOString()
-            });
-            showToast(`Usuario ${username} actualizado en Firebase`);
+            const { error } = await sbClient
+              .from("users")
+              .update({
+                role,
+                cuis,
+                email,
+                updated_at: new Date().toISOString()
+              })
+              .eq("uid", target.uid);
+            if (error) throw error;
+            showToast(`Usuario ${username} actualizado en Supabase`);
           } else {
             if (password.length < 6) {
-              showToast("En Firebase Auth la contraseña debe tener al menos 6 caracteres");
+              showToast("En Supabase Auth la contraseña debe tener al menos 6 caracteres");
               return;
             }
             if (users.some(x => x.username === username)) {
@@ -7224,34 +7422,24 @@
               return;
             }
             const authEmail = usernameToAuthEmail(username);
-            const cred = await fbAdminAuth.createUserWithEmailAndPassword(authEmail, password);
-            const newUid = cred.user.uid;
-            await fbAdminAuth.signOut();
-            await fbDb.collection("users").doc(newUid).set({
-              uid: newUid,
-              username,
-              authEmail,
-              email,
-              role,
-              cuis,
-              createdAt: new Date().toISOString()
+            const { data: fnRes, error: fnErr } = await sbClient.functions.invoke("admin-users", {
+              body: { action: "create", username, authEmail, email, password, role, cuis }
             });
-            showToast(`Usuario ${username} creado de forma segura en Firebase`);
+            if (fnErr || (fnRes && fnRes.error)) {
+              throw new Error((fnRes && fnRes.error) || (fnErr && fnErr.message) || "No se pudo crear el usuario");
+            }
+            showToast(`Usuario ${username} creado de forma segura en Supabase`);
           }
           await loadUsersDirectoryOnce(true);
           closeUserModal();
         } catch (err) {
-          console.error("Error guardando usuario en Firebase:", err);
-          if (err && err.code === "auth/email-already-in-use") {
-            showToast("Ese usuario ya existe en Firebase Authentication");
-          } else {
-            showToast("Error al guardar en Firebase: " + (err.message || err.code || ""));
-          }
+          console.error("Error guardando usuario en Supabase:", err);
+          showToast("Error al guardar en Supabase: " + (err.message || err.code || ""));
         }
         return;
       }
 
-      showToast("Sin conexión a Firebase. No se pudo guardar el usuario.");
+      showToast("Sin conexión a Supabase. No se pudo guardar el usuario.");
       return;
     });
 
@@ -7737,31 +7925,40 @@
       updateAdminMaintenanceBanner();
       renderMaintenanceConfigPanel();
 
-      if (USE_FIREBASE && fbDb && currentUser && currentUser.role === "ADMINISTRADOR") {
+      if (USE_FIREBASE && sbClient && currentUser && currentUser.role === "ADMINISTRADOR") {
         const btn = el("btnSaveMaintConfig");
         if (btn) btn.disabled = true;
         try {
-          await fbDb.collection("app_config").doc("splash").set({
+          const { data: curRow } = await sbClient.from("app_config").select("data").eq("id", "splash").maybeSingle();
+          const prevData = (curRow && curRow.data && typeof curRow.data === "object") ? curRow.data : {};
+          const nextData = {
+            ...prevData,
             maintenanceEnabled: savedLocal.enabled,
             maintenanceTitle: savedLocal.title,
             maintenanceMessage: savedLocal.message,
             maintenanceEta: savedLocal.eta,
             updatedBy: currentUser.username || "UEI",
             updatedAt: new Date().toISOString()
-          }, { merge: true });
+          };
+          const { error } = await sbClient.from("app_config").upsert({
+            id: "splash",
+            data: nextData,
+            updated_at: new Date().toISOString()
+          }, { onConflict: "id" });
+          if (error) throw error;
           fbSplashLoadedAt = Date.now();
           saveDataCache();
           setMaintStatus(
             savedLocal.enabled ? "warn" : "ok",
             savedLocal.enabled
-              ? "Modo Mantenimiento ACTIVADO en Firebase. Los usuarios no administradores verán la pantalla de actualización."
+              ? "Modo Mantenimiento ACTIVADO en Supabase. Los usuarios no administradores verán la pantalla de actualización."
               : "Modo Mantenimiento DESACTIVADO. Todos los usuarios pueden ingresar con normalidad."
           );
           showToast(savedLocal.enabled ? "Modo mantenimiento activado" : "Modo mantenimiento desactivado");
         } catch (err) {
-          console.warn("No se pudo guardar mantenimiento en app_config/splash:", err);
-          setMaintStatus("err", "No se pudo sincronizar con Firebase: " + (err.message || err.code || ""));
-          showToast("Error al guardar mantenimiento en Firebase");
+          console.warn("No se pudo guardar mantenimiento en Supabase:", err);
+          setMaintStatus("err", "No se pudo sincronizar con Supabase: " + (err.message || err.code || ""));
+          showToast("Error al guardar mantenimiento en Supabase");
         } finally {
           if (btn) btn.disabled = false;
         }
@@ -7848,16 +8045,21 @@
     }
 
     async function loadAppSplashConfigIfNeeded(force = false) {
-      if (!USE_FIREBASE || !fbDb) return appSplashConfig;
+      if (!USE_FIREBASE || !sbClient) return appSplashConfig;
       if (!force && fbSplashLoadedAt > 0 && (Date.now() - fbSplashLoadedAt) < MAINTENANCE_TTL_MS) {
         return appSplashConfig;
       }
       try {
-        const snap = await fbDb.collection("app_config").doc("splash").get();
+        const { data: row, error } = await sbClient
+          .from("app_config")
+          .select("data")
+          .eq("id", "splash")
+          .maybeSingle();
+        if (error) throw error;
         fbSplashLoadedAt = Date.now();
         saveDataCache();
-        if (snap.exists) {
-          const d = snap.data() || {};
+        if (row && row.data && typeof row.data === "object") {
+          const d = row.data;
           saveLocalSplashConfig({
             title: d.title,
             subtitle: d.subtitle,
@@ -7886,7 +8088,7 @@
           }
         }
       } catch (_err) {
-        // Silencioso si firestore.rules aún no publica app_config
+        // Silencioso si no hay red o sesión activa aún
       }
       return appSplashConfig;
     }
@@ -7904,22 +8106,30 @@
       });
       updateSplashPreview();
 
-      if (USE_FIREBASE && fbDb && currentUser && currentUser.role === "ADMINISTRADOR") {
+      if (USE_FIREBASE && sbClient && currentUser && currentUser.role === "ADMINISTRADOR") {
         const btn = el("btnSaveSplashConfig");
         if (btn) btn.disabled = true;
         try {
-          await fbDb.collection("app_config").doc("splash").set({
-            ...savedLocal,
-            updatedBy: currentUser.username || "UEI",
-            updatedAt: new Date().toISOString()
-          }, { merge: true });
+          const { data: curRow } = await sbClient.from("app_config").select("data").eq("id", "splash").maybeSingle();
+          const prevData = (curRow && curRow.data && typeof curRow.data === "object") ? curRow.data : {};
+          const { error } = await sbClient.from("app_config").upsert({
+            id: "splash",
+            data: {
+              ...prevData,
+              ...savedLocal,
+              updatedBy: currentUser.username || "UEI",
+              updatedAt: new Date().toISOString()
+            },
+            updated_at: new Date().toISOString()
+          }, { onConflict: "id" });
+          if (error) throw error;
           fbSplashLoadedAt = Date.now();
           saveDataCache();
-          setSplashStatus("ok", "Mensaje guardado y sincronizado para todos los usuarios en Firebase.");
+          setSplashStatus("ok", "Mensaje guardado y sincronizado para todos los usuarios en Supabase.");
           showToast("Mensaje de recarga actualizado");
         } catch (err) {
-          console.warn("No se pudo guardar app_config/splash en Firestore:", err);
-          setSplashStatus("warn", "Guardado solo en este navegador. Publica el firestore.rules actualizado en Firebase Console para sincronizarlo a todos los usuarios.");
+          console.warn("No se pudo guardar app_config/splash en Supabase:", err);
+          setSplashStatus("warn", "Guardado solo en este navegador: " + (err.message || err.code || ""));
           showToast("Mensaje guardado localmente");
         } finally {
           if (btn) btn.disabled = false;
@@ -8111,9 +8321,24 @@
         };
 
         for (const col of BACKUP_EXPORT_COLS) {
-          if (USE_FIREBASE && fbDb) {
-            const snap = await fbDb.collection(col).get();
-            collections[col] = snap.docs.map(d => ({ _docId: d.id, ...stripPrivateFields(d.data() || {}) }));
+          if (USE_FIREBASE && sbClient) {
+            const { data, error } = await sbClient.from(col).select("*");
+            if (error) throw error;
+            collections[col] = (data || []).map(row => {
+              if (col === "inversiones") return { _docId: String(row.cui), ...mapInvFromDb(row) };
+              if (col === "hitos") return { _docId: String(row.id), ...mapHitoFromDb(row) };
+              if (col === "valorizaciones") return { _docId: String(row.id), ...mapValFromDb(row) };
+              if (col === "compras") {
+                const payload = (row && row.data && typeof row.data === "object") ? row.data : {};
+                return { _docId: String(row.id), ...payload, id: String(row.id), cui: String(row.cui || payload.cui || "") };
+              }
+              if (col === "controles_obra") {
+                const payload = (row && row.data && typeof row.data === "object") ? row.data : {};
+                return { _docId: String(row.cui), ...payload, cui: String(row.cui) };
+              }
+              if (col === "users") return { _docId: String(row.uid), ...mapUserFromDb(row) };
+              return row;
+            });
           } else {
             collections[col] = memFallback[col] || [];
           }
@@ -8126,7 +8351,8 @@
           meta: {
             app: APP_META.name,
             version: APP_META.version,
-            projectId: FIREBASE_CONFIG.projectId,
+            projectId: "dyfqqnmyvfgvrgmuhglw",
+            backend: "supabase",
             source: "admin-manual-download",
             exportedBy: currentUser.username,
             createdAt: now.toISOString(),
@@ -8163,8 +8389,8 @@
 
     async function restoreFromJsonBackupFile(file) {
       if (!currentUser || currentUser.role !== "ADMINISTRADOR" || !file) return;
-      if (!USE_FIREBASE || !fbDb) {
-        setBackupStatus("err", "Sin conexión a Firebase para restaurar.");
+      if (!USE_FIREBASE || !sbClient) {
+        setBackupStatus("err", "Sin conexión a Supabase para restaurar.");
         return;
       }
       setBackupStatus("info", "Leyendo y validando archivo de respaldo...");
@@ -8200,12 +8426,12 @@
         const okConfirm = await openConfirmModal({
           title: "Restaurar respaldo JSON",
           message:
-            `¿Restaurar este respaldo en Firebase Firestore?\n\n` +
+            `¿Restaurar este respaldo en Supabase (PostgreSQL)?\n\n` +
             `Fecha del respaldo: ${createdTxt}\n` +
             `Origen: ${srcTxt}\n` +
             `${summaryLines.join("\n")}\n\n` +
-            `Total a restaurar: ${ops.length} documentos (modo seguro merge).\n` +
-            `Nota: la colección 'users' NO se modifica para proteger tus accesos.`,
+            `Total a restaurar: ${ops.length} registros (modo upsert seguro).\n` +
+            `Nota: la tabla 'users' NO se modifica para proteger tus accesos.`,
           confirmLabel: "Restaurar respaldo",
           danger: true
         });
@@ -8214,19 +8440,46 @@
           return;
         }
 
-        setBackupStatus("info", `Restaurando ${ops.length} documentos en Firestore...`);
-        const BATCH_SIZE = 400;
-        for (let i = 0; i < ops.length; i += BATCH_SIZE) {
-          const chunk = ops.slice(i, i + BATCH_SIZE);
-          const batch = fbDb.batch();
-          chunk.forEach(({ col, docId, data }) => {
-            batch.set(fbDb.collection(col).doc(docId), data, { merge: true });
-          });
-          await batch.commit();
+        setBackupStatus("info", `Restaurando ${ops.length} registros en Supabase...`);
+        for (const col of BACKUP_RESTORE_COLS) {
+          const colOps = ops.filter(o => o.col === col);
+          if (!colOps.length) continue;
+          let rows = [];
+          let conflict = "id";
+          if (col === "inversiones") {
+            conflict = "cui";
+            rows = colOps.map(({ docId, data }) => mapInvToDb({ ...data, cui: docId }));
+          } else if (col === "hitos") {
+            conflict = "id";
+            rows = colOps.map(({ docId, data }) => mapHitoToDb(data, docId));
+          } else if (col === "valorizaciones") {
+            conflict = "id";
+            rows = colOps.map(({ docId, data }) => mapValToDb(data, docId));
+          } else if (col === "compras") {
+            conflict = "id";
+            rows = colOps.map(({ docId, data }) => ({
+              id: docId,
+              cui: String(data.cui || "").trim(),
+              data: { ...data, id: docId },
+              updated_at: new Date().toISOString()
+            }));
+          } else if (col === "controles_obra") {
+            conflict = "cui";
+            rows = colOps.map(({ docId, data }) => ({
+              cui: docId,
+              data: { ...data, cui: docId },
+              updated_by: String(data.updatedBy || currentUser.username || ""),
+              updated_at: new Date().toISOString()
+            }));
+          }
+          if (rows.length) {
+            const { error } = await sbClient.from(col).upsert(rows, { onConflict: conflict });
+            if (error) throw error;
+          }
         }
 
-        setBackupStatus("ok", `Restauración completada: ${ops.length} documentos restaurados desde "${file.name}".`);
-        showToast(`Respaldo restaurado (${ops.length} docs)`);
+        setBackupStatus("ok", `Restauración completada: ${ops.length} registros restaurados desde "${file.name}".`);
+        showToast(`Respaldo restaurado (${ops.length} registros)`);
         await Promise.all([loadInversionesIfNeeded(true), loadComprasIfNeeded(true), loadControlesObraIfNeeded(true)]);
         renderAll();
       } catch (err) {
@@ -8238,8 +8491,9 @@
     function downloadDriveBackupScript() {
       const lines = [
         "/**",
-        " * RESPALDO AUTOMÁTICO DIARIO: CLOUD FIRESTORE (tablero-pmo) -> GOOGLE DRIVE",
-        " * Tablero de Control PMO UEI – UNAC | 100% Gratuito (Plan Spark)",
+        " * RESPALDO AUTOMÁTICO DIARIO: SUPABASE (PostgreSQL) -> GOOGLE DRIVE",
+        " * Tablero de Control PMO UEI – UNAC | 100% Gratuito (Plan Free)",
+        " * Además mantiene activo tu proyecto Supabase para evitar pausa de 7 días.",
         " *",
         " * Propiedades de la secuencia de comandos requeridas:",
         " *   - PMO_ADMIN_USER   : Usuario administrador (ej. UEI) o correo Auth",
@@ -8247,10 +8501,10 @@
         " *   - BACKUP_FOLDER_ID : (Opcional) ID de carpeta en Google Drive",
         " */",
         "",
-        'const FIREBASE_PROJECT_ID = "tablero-pmo";',
-        'const FIREBASE_API_KEY = "AIzaSyAmsT4iEDs1j6U85ZHO5VTnBHHvv3g19_U";',
-        'const FIREBASE_AUTH_DOMAIN_ALIAS = "pmo-uei.unac.pe";',
-        'const BACKUP_COLLECTIONS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "users"];',
+        `const SUPABASE_URL = "${SUPABASE_URL}";`,
+        `const SUPABASE_PUBLISHABLE_KEY = "${SUPABASE_PUBLISHABLE_KEY}";`,
+        `const AUTH_DOMAIN_ALIAS = "${FIREBASE_AUTH_DOMAIN_ALIAS}";`,
+        'const BACKUP_TABLES = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "users"];',
         'const DEFAULT_FOLDER_NAME = "Respaldos_Tablero_PMO_UEI";',
         "const MAX_BACKUPS = 30;",
         'const TIMEZONE_PE = "America/Lima";',
@@ -8259,10 +8513,10 @@
         '  const clean = String(input || "").trim().toLowerCase();',
         '  if (!clean) return "";',
         '  if (clean.indexOf("@") !== -1) return clean;',
-        '  return clean.replace(/[^a-z0-9._-]/g, "") + "@" + FIREBASE_AUTH_DOMAIN_ALIAS;',
+        '  return clean.replace(/[^a-z0-9._-]/g, "") + "@" + AUTH_DOMAIN_ALIAS;',
         "}",
         "",
-        "function signInFirebaseAdmin_() {",
+        "function signInSupabaseAdmin_() {",
         "  const props = PropertiesService.getScriptProperties();",
         '  const rawUser = props.getProperty("PMO_ADMIN_USER");',
         '  const password = props.getProperty("PMO_ADMIN_PASS");',
@@ -8270,68 +8524,38 @@
         '    throw new Error("Faltan las propiedades PMO_ADMIN_USER y/o PMO_ADMIN_PASS.");',
         "  }",
         "  const email = normalizeAdminAuthEmail_(rawUser);",
-        '  const url = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + encodeURIComponent(FIREBASE_API_KEY);',
+        '  const url = SUPABASE_URL + "/auth/v1/token?grant_type=password";',
         "  const response = UrlFetchApp.fetch(url, {",
         '    method: "post",',
         '    contentType: "application/json",',
-        "    payload: JSON.stringify({ email: email, password: password, returnSecureToken: true }),",
+        "    headers: { apikey: SUPABASE_PUBLISHABLE_KEY },",
+        "    payload: JSON.stringify({ email: email, password: password }),",
         "    muteHttpExceptions: true",
         "  });",
         "  const code = response.getResponseCode();",
         '  const body = JSON.parse(response.getContentText() || "{}");',
-        "  if (code !== 200 || !body.idToken) {",
-        '    throw new Error("Error Firebase Auth: " + ((body.error && body.error.message) || ("HTTP " + code)));',
+        "  if (code !== 200 || !body.access_token) {",
+        '    throw new Error("Error Supabase Auth: " + (body.error_description || body.msg || ("HTTP " + code)));',
         "  }",
-        "  return body.idToken;",
+        "  return body.access_token;",
         "}",
         "",
-        "function decodeFirestoreValue_(val) {",
-        '  if (!val || typeof val !== "object") return null;',
-        '  if ("nullValue" in val) return null;',
-        '  if ("stringValue" in val) return val.stringValue;',
-        '  if ("booleanValue" in val) return Boolean(val.booleanValue);',
-        '  if ("integerValue" in val) return Number(val.integerValue);',
-        '  if ("doubleValue" in val) return Number(val.doubleValue);',
-        '  if ("timestampValue" in val) return val.timestampValue;',
-        '  if ("referenceValue" in val) return val.referenceValue;',
-        '  if ("arrayValue" in val) {',
-        "    const arr = (val.arrayValue && Array.isArray(val.arrayValue.values)) ? val.arrayValue.values : [];",
-        "    return arr.map(decodeFirestoreValue_);",
+        "function fetchSupabaseTable_(tableName, accessToken) {",
+        '  const url = SUPABASE_URL + "/rest/v1/" + encodeURIComponent(tableName) + "?select=*";',
+        "  const response = UrlFetchApp.fetch(url, {",
+        '    method: "get",',
+        "    headers: {",
+        "      apikey: SUPABASE_PUBLISHABLE_KEY,",
+        '      Authorization: "Bearer " + accessToken',
+        "    },",
+        "    muteHttpExceptions: true",
+        "  });",
+        "  const code = response.getResponseCode();",
+        '  const data = JSON.parse(response.getContentText() || "[]");',
+        "  if (code !== 200) {",
+        '    throw new Error("Error leyendo " + tableName + ": HTTP " + code + " " + JSON.stringify(data));',
         "  }",
-        '  if ("mapValue" in val) {',
-        "    const fields = (val.mapValue && val.mapValue.fields) ? val.mapValue.fields : {};",
-        "    const out = {};",
-        "    Object.keys(fields).forEach(function (k) { out[k] = decodeFirestoreValue_(fields[k]); });",
-        "    return out;",
-        "  }",
-        "  return null;",
-        "}",
-        "",
-        "function fetchFirestoreCollection_(collectionName, idToken) {",
-        "  const docs = [];",
-        '  let pageToken = "";',
-        '  const baseUrl = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(FIREBASE_PROJECT_ID) + "/databases/(default)/documents/" + encodeURIComponent(collectionName);',
-        "  do {",
-        '    let url = baseUrl + "?pageSize=300";',
-        '    if (pageToken) url += "&pageToken=" + encodeURIComponent(pageToken);',
-        '    const response = UrlFetchApp.fetch(url, { method: "get", headers: { Authorization: "Bearer " + idToken }, muteHttpExceptions: true });',
-        "    const code = response.getResponseCode();",
-        '    const data = JSON.parse(response.getContentText() || "{}");',
-        "    if (code !== 200) {",
-        '      throw new Error("Error leyendo " + collectionName + ": " + ((data.error && data.error.message) || ("HTTP " + code)));',
-        "    }",
-        "    if (Array.isArray(data.documents)) {",
-        "      data.documents.forEach(function (doc) {",
-        '        const parts = String(doc.name || "").split("/");',
-        '        const obj = { _docId: parts[parts.length - 1] || "" };',
-        "        const fields = doc.fields || {};",
-        "        Object.keys(fields).forEach(function (k) { obj[k] = decodeFirestoreValue_(fields[k]); });",
-        "        docs.push(obj);",
-        "      });",
-        "    }",
-        '    pageToken = data.nextPageToken || "";',
-        "  } while (pageToken);",
-        "  return docs;",
+        "  return Array.isArray(data) ? data : [];",
         "}",
         "",
         "function getBackupFolder_() {",
@@ -8352,14 +8576,14 @@
         "  for (let i = MAX_BACKUPS; i < list.length; i++) list[i].setTrashed(true);",
         "}",
         "",
-        "function ejecutarRespaldoFirestore() {",
-        "  const idToken = signInFirebaseAdmin_();",
+        "function ejecutarRespaldoSupabase() {",
+        "  const accessToken = signInSupabaseAdmin_();",
         "  const collections = {};",
         "  const counts = {};",
-        "  BACKUP_COLLECTIONS.forEach(function (col) {",
-        "    const rows = fetchFirestoreCollection_(col, idToken);",
-        "    collections[col] = rows;",
-        "    counts[col] = rows.length;",
+        "  BACKUP_TABLES.forEach(function (tbl) {",
+        "    const rows = fetchSupabaseTable_(tbl, accessToken);",
+        "    collections[tbl] = rows;",
+        "    counts[tbl] = rows.length;",
         "  });",
         "  const now = new Date();",
         '  const stamp = Utilities.formatDate(now, TIMEZONE_PE, "yyyy-MM-dd_HHmm");',
@@ -8367,7 +8591,8 @@
         "  const payload = {",
         "    meta: {",
         '      app: "Tablero de Control PMO UEI - UNAC",',
-        "      projectId: FIREBASE_PROJECT_ID,",
+        '      backend: "supabase",',
+        '      projectUrl: SUPABASE_URL,',
         '      source: "google-apps-script-scheduled",',
         "      createdAt: now.toISOString(),",
         '      createdAtLima: Utilities.formatDate(now, TIMEZONE_PE, "dd/MM/yyyy HH:mm:ss"),',
@@ -8382,17 +8607,17 @@
         "  return file.getUrl();",
         "}",
         "",
-        "function probarRespaldoAhora() { return ejecutarRespaldoFirestore(); }",
+        "function probarRespaldoAhora() { return ejecutarRespaldoSupabase(); }",
         "",
         "function instalarRespaldoDiario() {",
         "  desinstalarRespaldoDiario();",
-        '  ScriptApp.newTrigger("ejecutarRespaldoFirestore").timeBased().everyDays(1).atHour(2).create();',
-        "  return ejecutarRespaldoFirestore();",
+        '  ScriptApp.newTrigger("ejecutarRespaldoSupabase").timeBased().everyDays(1).atHour(2).create();',
+        "  return ejecutarRespaldoSupabase();",
         "}",
         "",
         "function desinstalarRespaldoDiario() {",
         "  ScriptApp.getProjectTriggers().forEach(function (t) {",
-        '    if (t.getHandlerFunction() === "ejecutarRespaldoFirestore") ScriptApp.deleteTrigger(t);',
+        '    if (t.getHandlerFunction() === "ejecutarRespaldoSupabase") ScriptApp.deleteTrigger(t);',
         "  });",
         "}"
       ];
@@ -8400,12 +8625,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "backup-firestore-drive.gs";
+      a.download = "backup-supabase-drive.gs";
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Descargado: backup-firestore-drive.gs");
+      showToast("Descargado: backup-supabase-drive.gs");
     }
 
     if (el("btnDownloadJsonBackup")) el("btnDownloadJsonBackup").addEventListener("click", downloadFullJsonBackup);
@@ -8480,18 +8705,27 @@
         }
       }
 
-      if (USE_FIREBASE && fbAuth && fbAuth.currentUser && fbDb) {
+      if (USE_FIREBASE && sbClient && currentUser) {
         saveBtn.disabled = true;
         try {
           if (newPass.length > 0) {
-            const cred = firebase.auth.EmailAuthProvider.credential(fbAuth.currentUser.email, currentPass);
-            await fbAuth.currentUser.reauthenticateWithCredential(cred);
-            await fbAuth.currentUser.updatePassword(newPass);
+            const authEmail = currentUser.authEmail || usernameToAuthEmail(currentUser.username);
+            const { error: reauthErr } = await sbClient.auth.signInWithPassword({
+              email: authEmail,
+              password: currentPass
+            });
+            if (reauthErr) {
+              throw Object.assign(new Error("Contraseña actual incorrecta"), { code: "invalid-credential" });
+            }
+            const { error: updPassErr } = await sbClient.auth.updateUser({ password: newPass });
+            if (updPassErr) throw updPassErr;
           }
-          await fbDb.collection("users").doc(currentUser.uid).update({
-            email: newEmail,
-            updatedAt: new Date().toISOString()
-          });
+          const { error: updProfErr } = await sbClient
+            .from("users")
+            .update({ email: newEmail, updated_at: new Date().toISOString() })
+            .eq("uid", currentUser.uid);
+          if (updProfErr) throw updProfErr;
+
           currentUser = { ...currentUser, email: newEmail };
           saveSession(currentUser, currentTabName);
           applyUserRoleUI();
@@ -8499,8 +8733,8 @@
           lucide.createIcons();
           showToast(newPass.length > 0 ? "Correo y contraseña actualizados de forma segura" : "Correo electrónico actualizado");
         } catch (err) {
-          console.error("Error actualizando perfil Firebase:", err);
-          if (err && (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential")) {
+          console.error("Error actualizando perfil Supabase:", err);
+          if (err && (err.code === "invalid-credential" || String(err.message || "").toLowerCase().includes("invalid login"))) {
             showErr("La contraseña actual no es correcta.");
           } else {
             showErr("No se pudo actualizar: " + (err.message || err.code || ""));
@@ -8511,7 +8745,7 @@
         return;
       }
 
-      showErr("Sin conexión a Firebase. Inicia sesión nuevamente.");
+      showErr("Sin conexión a Supabase. Inicia sesión nuevamente.");
     });
 
     // =========================================================================
@@ -10843,66 +11077,77 @@
       });
     }
 
-    // Restaurar sesión activa autenticada en Firebase al cargar o presionar F5
+    // Restaurar sesión activa autenticada en Supabase al cargar o presionar F5
     (function initSessionAndData() {
       applyThemeUI();
       renderSoftwareInfo();
 
-      if (USE_FIREBASE && fbAuth && fbDb) {
-        fbAuth.onAuthStateChanged(async (fbUser) => {
-          if (fbUser) {
-            loadDataCache();
-            try {
-              await loadUsersDirectoryOnce(false, fbUser.uid);
-              let me = users.find(u => u.uid === fbUser.uid);
-              if (!me) {
-                await loadUsersDirectoryOnce(true, fbUser.uid);
-                me = users.find(u => u.uid === fbUser.uid);
-              }
-              if (me) {
-                currentUser = {
-                  uid: fbUser.uid,
-                  username: String(me.username || "").trim().toUpperCase(),
-                  authEmail: String(me.authEmail || fbUser.email || "").trim().toLowerCase(),
-                  email: String(me.email || "").trim().toLowerCase(),
-                  role: String(me.role || "REVISOR").trim().toUpperCase(),
-                  cuis: Array.isArray(me.cuis) ? me.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
-                  password: ""
-                };
-                const saved = readSession();
-                const tabToOpen = (saved && saved.user && saved.user.username === currentUser.username)
-                  ? (saved.tab || "dashboard")
-                  : "dashboard";
-                saveSession(currentUser, tabToOpen);
-                await loadAppSplashConfigIfNeeded(true);
-                if (isMaintenanceBlockingCurrentUser()) {
-                  showMaintenanceOverlay();
-                } else {
-                  startFirebasePublicListeners();
-                  enterApp(tabToOpen);
-                }
+      async function handleSessionUser(sbUser) {
+        if (sbUser) {
+          loadDataCache();
+          try {
+            await loadUsersDirectoryOnce(false, sbUser.id);
+            let me = users.find(u => u.uid === sbUser.id);
+            if (!me) {
+              await loadUsersDirectoryOnce(true, sbUser.id);
+              me = users.find(u => u.uid === sbUser.id);
+            }
+            if (me) {
+              currentUser = {
+                uid: sbUser.id,
+                username: String(me.username || "").trim().toUpperCase(),
+                authEmail: String(me.authEmail || sbUser.email || "").trim().toLowerCase(),
+                email: String(me.email || "").trim().toLowerCase(),
+                role: String(me.role || "REVISOR").trim().toUpperCase(),
+                cuis: Array.isArray(me.cuis) ? me.cuis.map(c => String(c).trim()).filter(Boolean) : ["*"],
+                password: ""
+              };
+              const saved = readSession();
+              const tabToOpen = (saved && saved.user && saved.user.username === currentUser.username)
+                ? (saved.tab || "dashboard")
+                : "dashboard";
+              saveSession(currentUser, tabToOpen);
+              await loadAppSplashConfigIfNeeded(true);
+              if (isMaintenanceBlockingCurrentUser()) {
+                showMaintenanceOverlay();
               } else {
-                hideSessionSplash();
+                startFirebasePublicListeners();
+                enterApp(tabToOpen);
               }
-            } catch (err) {
-              console.warn("No se pudo restaurar perfil Firebase:", err);
+            } else {
               hideSessionSplash();
             }
-          } else {
-            stopFirebasePrivateListeners();
-            stopFirebasePublicListeners();
-            hideMaintenanceOverlay();
-            updateAdminMaintenanceBanner();
-            const saved = readSession();
-            if (saved && saved.user && String(saved.user.role || "").toUpperCase() === "VISITANTE") {
-              clearSession();
-              clearDataCache();
-            }
+          } catch (err) {
+            console.warn("No se pudo restaurar perfil Supabase:", err);
             hideSessionSplash();
-            const loginDot = el("loginSyncDot");
-            const loginTxt = el("loginSyncText");
-            if (loginDot) loginDot.className = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
-            if (loginTxt) loginTxt.textContent = "Firebase Auth listo · Inicia sesión UEI";
+          }
+        } else {
+          stopFirebasePrivateListeners();
+          stopFirebasePublicListeners();
+          hideMaintenanceOverlay();
+          updateAdminMaintenanceBanner();
+          const saved = readSession();
+          if (saved && saved.user && String(saved.user.role || "").toUpperCase() === "VISITANTE") {
+            clearSession();
+            clearDataCache();
+          }
+          hideSessionSplash();
+          const loginDot = el("loginSyncDot");
+          const loginTxt = el("loginSyncText");
+          if (loginDot) loginDot.className = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+          if (loginTxt) loginTxt.textContent = "Supabase Auth listo · Inicia sesión UEI";
+        }
+      }
+
+      if (USE_FIREBASE && sbClient) {
+        sbClient.auth.getSession()
+          .then(({ data }) => handleSessionUser(data && data.session ? data.session.user : null))
+          .catch(() => handleSessionUser(null));
+        sbClient.auth.onAuthStateChange((event, session) => {
+          if (event === "SIGNED_OUT") {
+            handleSessionUser(null);
+          } else if (event === "SIGNED_IN" && session && session.user && !currentUser) {
+            handleSessionUser(session.user);
           }
         });
       } else {
