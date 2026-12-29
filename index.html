@@ -1310,7 +1310,7 @@
                 <i data-lucide="archive" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                 <span>Apartado de Hitos Cerrados / Atendidos</span>
                 <span id="tableroClosedCount" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700 border border-emerald-200">0</span>
-                <span class="text-[11px] font-normal text-slate-400 hidden sm:inline">· Despliega para consultar historial y sustento de cierre</span>
+                <span class="text-[11px] font-normal text-slate-400 hidden sm:inline">· Carga bajo demanda al desplegar</span>
               </span>
               <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i>
             </summary>
@@ -1818,7 +1818,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.0.0</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.0.1</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1837,7 +1837,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.0.0</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.0.1</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -3069,7 +3069,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.0.0</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.0.1</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3561,12 +3561,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v2.0.0",
-      releaseDate: "28/12/2026",
+      version: "v2.0.1",
+      releaseDate: "29/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Supabase Auth & PostgreSQL",
       changelog: [
+        {
+          version: "v2.0.1",
+          date: "29/12/2026",
+          notes: "Optimización en Matriz de Hitos: el apartado de hitos cerrados/atendidos ahora inicia plegado y se renderiza bajo demanda únicamente al desplegarlo o al filtrar explícitamente por un estado cerrado."
+        },
         {
           version: "v2.0.0",
           date: "28/12/2026",
@@ -5048,7 +5053,12 @@
         loadInversionesIfNeeded(false);
         loadComprasIfNeeded(false);
       }
-      else if (tabName === "tablero") renderTable();
+      else if (tabName === "tablero") {
+        if (el("tableroClosedDetails") && !CLOSED_HITO_STATES.includes(el("filterEstado").value)) {
+          el("tableroClosedDetails").open = false;
+        }
+        renderTable();
+      }
       else if (tabName === "control-obra") {
         renderControlObra(true);
         if (activeCoCui) loadControlObraByCui(activeCoCui, false);
@@ -6340,6 +6350,148 @@
       }
     }
 
+    let lastClosedHitosFiltered = [];
+
+    function buildHitoRowView(h) {
+      const semCls = h._semaforo === "ROJO"
+        ? "bg-red-100 text-red-700 border-red-200"
+        : h._semaforo === "ÁMBAR"
+          ? "bg-amber-100 text-amber-800 border-amber-200"
+          : "bg-emerald-100 text-emerald-700 border-emerald-200";
+      const editable = canEditHito(h);
+      const pct = Math.min(100, Math.max(0, Number(h.avance || 0)));
+      const montoHtml = h.monto && Number(h.monto) > 0
+        ? `<div class="text-[10px] font-bold text-unac-mid mt-0.5">S/ ${Number(h.monto).toLocaleString("es-PE", { minimumFractionDigits: 2 })}</div>`
+        : "";
+      const assignedBadge = h.assignedUser
+        ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 text-unac-mid border border-blue-200 text-[9.5px] font-bold mt-1">@${escapeHtml(h.assignedUser)}</span>`
+        : `<span class="inline-block text-[9.5px] text-slate-400 italic mt-1">Sin asignar</span>`;
+      const tipoTagHtml = h._isTramite
+        ? `<div class="mb-1 flex flex-wrap items-center gap-1">
+             <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9.5px] font-bold">SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)}</span>
+             <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-unac-dark text-[9.5px] font-extrabold border border-slate-200">${escapeHtml(h._tramiteMeta.nroDoc)}</span>
+           </div>`
+        : ``;
+      const closed = isHitoClosed(h);
+      const avanceMiniHtml = h._isTramite
+        ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[9.5px] font-bold border ${closed ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-indigo-50 text-indigo-700 border-indigo-200"}">${closed ? "Atendido" : "Doc. SGD"}</span>`
+        : `<div class="mt-1.5 flex items-center gap-1.5">
+             <div class="w-12 h-1.5 bg-slate-200 rounded-full overflow-hidden shrink-0">
+               <div class="h-full bg-unac-mid rounded-full" style="width:${pct}%"></div>
+             </div>
+             <span class="font-extrabold text-unac-dark text-[10px]">${pct.toFixed(1)}%</span>
+           </div>`;
+      const platInlineHtml = h._isTramite
+        ? `<div class="text-[9.5px] text-indigo-700 font-semibold mt-1 break-words">→ ${escapeHtml(h._tramiteMeta.oficinaDestino)}</div>`
+        : (h.plataformas ? `<div class="mt-1"><span class="text-[9px] font-semibold text-unac-mid bg-unac-light px-1.5 py-0.5 rounded inline-block break-words">${escapeHtml(h.plataformas)}</span></div>` : ``);
+
+      const cierreHtml = h.cierreDescripcion
+        ? `<div class="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1 break-words"><strong class="font-bold">Cierre${h.cerradoPor ? ` (${escapeHtml(h.cerradoPor)})` : ""}:</strong> ${escapeHtml(h.cierreDescripcion)}</div>`
+        : ``;
+
+      return { h, semCls, editable, closed, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml };
+    }
+
+    function renderClosedHitosSection() {
+      const closedBody = el("closedTableBody");
+      const closedMobileBody = el("closedTableMobileBody");
+      if (!closedBody) return;
+
+      const mappedClosed = lastClosedHitosFiltered.map(buildHitoRowView);
+      if (!mappedClosed.length) {
+        closedBody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No hay hitos cerrados o atendidos con los filtros actuales.</td></tr>`;
+        if (closedMobileBody) closedMobileBody.innerHTML = `<div class="py-8 text-center text-xs text-slate-400 border border-slate-200 rounded-xl bg-white">No hay hitos cerrados o atendidos con los filtros actuales.</div>`;
+        return;
+      }
+
+      closedBody.innerHTML = mappedClosed.map(({ h, editable, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, platInlineHtml }) => {
+        const cuiCellHtml = isGeneralTramiteCui(h.cui)
+          ? `<span class="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9.5px] font-extrabold">Gestión UEI</span>
+             <div class="text-[10px] text-slate-500 leading-snug mt-0.5">Trámite sin CUI</div>${montoHtml}`
+          : `<div class="font-extrabold text-unac-dark text-[11px]">CUI ${escapeHtml(h.cui)}</div>
+             <div class="text-[10px] text-slate-500 leading-snug mt-0.5 break-words">${escapeHtml(getInvName(h.cui))}</div>${montoHtml}`;
+        return `
+          <tr class="hover:bg-emerald-50/40 transition align-top">
+            <td class="py-2.5 px-2.5 space-y-1 break-words">
+              <div><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[9.5px] font-extrabold">${escapeHtml(h.estado)}</span></div>
+              <div class="text-[9.5px] text-slate-500 leading-tight">
+                <div>Lím: ${formatDatePE(h.fechaLimite)}</div>
+                ${h.cerradoAt ? `<div class="font-semibold text-emerald-700 mt-0.5">Cierre: ${formatDateTimePE(h.cerradoAt)}</div>` : ``}
+              </div>
+            </td>
+            <td class="py-2.5 px-2.5 break-words">${cuiCellHtml}</td>
+            <td class="py-2.5 px-2.5 break-words">
+              ${tipoTagHtml}
+              <div class="font-bold text-slate-700 leading-snug">${escapeHtml(h.hito)}</div>
+              ${platInlineHtml}
+            </td>
+            <td class="py-2.5 px-2.5 break-words">
+              <div class="font-semibold text-slate-700 leading-snug">${escapeHtml(h.frente)}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 break-words">${escapeHtml(h.responsable || "—")}</div>
+              <div>${assignedBadge}</div>
+            </td>
+            <td class="py-2.5 px-2.5 space-y-1 leading-snug break-words">
+              ${cierreHtml || `<div class="text-[10.5px] text-slate-500 italic">Sin descripción de cierre registrada.</div>`}
+              ${h.sustento ? `<div class="text-[10px] text-slate-500"><strong>Sustento:</strong> ${escapeHtml(h.sustento)}</div>` : ``}
+            </td>
+            <td class="py-2.5 px-1.5 text-center no-print">
+              ${editable
+                ? `<button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-unac-dark text-[10px] font-bold transition">Ver / Editar</button>`
+                : `<span class="text-[9.5px] text-slate-400 font-medium">Lectura</span>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      if (closedMobileBody) {
+        closedMobileBody.innerHTML = mappedClosed.map(({ h, editable, cierreHtml, assignedBadge, tipoTagHtml, platInlineHtml }) => `
+          <div class="border border-emerald-200 rounded-2xl p-3 bg-emerald-50/30 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[9.5px] font-extrabold">${escapeHtml(h.estado)}</span>
+              <span class="text-[10px] text-slate-500 shrink-0">${h.cerradoAt ? formatDateTimePE(h.cerradoAt) : formatDatePE(h.fechaLimite)}</span>
+            </div>
+            <div>
+              ${tipoTagHtml}
+              <div class="text-xs font-bold text-slate-700 leading-snug break-words">${escapeHtml(h.hito)}</div>
+              <div class="text-[10.5px] font-semibold text-unac-mid mt-0.5">${isGeneralTramiteCui(h.cui) ? "Gestión General UEI (Sin CUI)" : `CUI ${escapeHtml(h.cui)} · ${escapeHtml(getInvName(h.cui))}`}</div>
+              ${platInlineHtml}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-600">
+              <span class="font-semibold">${escapeHtml(h.frente)}</span>
+              ${assignedBadge}
+            </div>
+            ${cierreHtml || `<div class="text-[10px] text-slate-500 italic">Sin descripción de cierre registrada.</div>`}
+            ${editable
+              ? `<div class="flex justify-end pt-1 border-t border-emerald-100 no-print">
+                   <button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-3 py-1 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-unac-dark text-[10.5px] font-bold transition">Ver / Editar</button>
+                 </div>`
+              : ``
+            }
+          </div>
+        `).join("");
+      }
+
+      [closedBody, closedMobileBody].forEach(scope => {
+        if (!scope) return;
+        scope.querySelectorAll(".btn-edit-hito").forEach(btn => {
+          btn.addEventListener("click", () => openEditHitoModal(btn.dataset.edit));
+        });
+      });
+    }
+
+    function clearClosedHitosSection() {
+      if (el("closedTableBody")) el("closedTableBody").innerHTML = "";
+      if (el("closedTableMobileBody")) el("closedTableMobileBody").innerHTML = "";
+    }
+
+    if (el("tableroClosedDetails")) {
+      el("tableroClosedDetails").addEventListener("toggle", () => {
+        if (el("tableroClosedDetails").open) renderClosedHitosSection();
+        else clearClosedHitosSection();
+      });
+    }
+
     function renderTable() {
       const filtered = getFilteredHitos();
       const activeFiltered = filtered.filter(h => !isHitoClosed(h));
@@ -6347,59 +6499,19 @@
         .filter(h => isHitoClosed(h))
         .sort((a, b) => String(b.cerradoAt || b.updatedAt || "").localeCompare(String(a.cerradoAt || a.updatedAt || "")));
 
+      lastClosedHitosFiltered = closedFiltered;
+
       el("filteredCount").textContent = `Mostrando ${activeFiltered.length} activo(s) · ${closedFiltered.length} cerrado(s)`;
       if (el("tableroClosedCount")) el("tableroClosedCount").textContent = closedFiltered.length;
-      if (el("tableroClosedDetails") && CLOSED_HITO_STATES.includes(el("filterEstado").value)) {
-        el("tableroClosedDetails").open = true;
+      const closedDetails = el("tableroClosedDetails");
+      if (closedDetails && CLOSED_HITO_STATES.includes(el("filterEstado").value)) {
+        closedDetails.open = true;
       }
 
       const tbody = el("tableBody");
       const mobileBody = el("tableMobileBody");
-      const closedBody = el("closedTableBody");
-      const closedMobileBody = el("closedTableMobileBody");
 
-      const mapHitoRow = (h) => {
-        const semCls = h._semaforo === "ROJO"
-          ? "bg-red-100 text-red-700 border-red-200"
-          : h._semaforo === "ÁMBAR"
-            ? "bg-amber-100 text-amber-800 border-amber-200"
-            : "bg-emerald-100 text-emerald-700 border-emerald-200";
-        const editable = canEditHito(h);
-        const pct = Math.min(100, Math.max(0, Number(h.avance || 0)));
-        const montoHtml = h.monto && Number(h.monto) > 0
-          ? `<div class="text-[10px] font-bold text-unac-mid mt-0.5">S/ ${Number(h.monto).toLocaleString("es-PE", { minimumFractionDigits: 2 })}</div>`
-          : "";
-        const assignedBadge = h.assignedUser
-          ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 text-unac-mid border border-blue-200 text-[9.5px] font-bold mt-1">@${escapeHtml(h.assignedUser)}</span>`
-          : `<span class="inline-block text-[9.5px] text-slate-400 italic mt-1">Sin asignar</span>`;
-        const tipoTagHtml = h._isTramite
-          ? `<div class="mb-1 flex flex-wrap items-center gap-1">
-               <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9.5px] font-bold">SGD · ${escapeHtml(h._tramiteMeta.tipoDoc)}</span>
-               <span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-unac-dark text-[9.5px] font-extrabold border border-slate-200">${escapeHtml(h._tramiteMeta.nroDoc)}</span>
-             </div>`
-          : ``;
-        const closed = isHitoClosed(h);
-        const avanceMiniHtml = h._isTramite
-          ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[9.5px] font-bold border ${closed ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-indigo-50 text-indigo-700 border-indigo-200"}">${closed ? "Atendido" : "Doc. SGD"}</span>`
-          : `<div class="mt-1.5 flex items-center gap-1.5">
-               <div class="w-12 h-1.5 bg-slate-200 rounded-full overflow-hidden shrink-0">
-                 <div class="h-full bg-unac-mid rounded-full" style="width:${pct}%"></div>
-               </div>
-               <span class="font-extrabold text-unac-dark text-[10px]">${pct.toFixed(1)}%</span>
-             </div>`;
-        const platInlineHtml = h._isTramite
-          ? `<div class="text-[9.5px] text-indigo-700 font-semibold mt-1 break-words">→ ${escapeHtml(h._tramiteMeta.oficinaDestino)}</div>`
-          : (h.plataformas ? `<div class="mt-1"><span class="text-[9px] font-semibold text-unac-mid bg-unac-light px-1.5 py-0.5 rounded inline-block break-words">${escapeHtml(h.plataformas)}</span></div>` : ``);
-
-        const cierreHtml = h.cierreDescripcion
-          ? `<div class="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1 break-words"><strong class="font-bold">Cierre${h.cerradoPor ? ` (${escapeHtml(h.cerradoPor)})` : ""}:</strong> ${escapeHtml(h.cierreDescripcion)}</div>`
-          : ``;
-
-        return { h, semCls, editable, closed, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, avanceMiniHtml, platInlineHtml };
-      };
-
-      const mappedActive = activeFiltered.map(mapHitoRow);
-      const mappedClosed = closedFiltered.map(mapHitoRow);
+      const mappedActive = activeFiltered.map(buildHitoRowView);
 
       // 1. MATRIZ PRINCIPAL (SOLO HITOS ACTIVOS / ABIERTOS)
       if (!mappedActive.length) {
@@ -6505,83 +6617,14 @@
         }
       }
 
-      // 2. APARTADO INFERIOR PLEGABLE (SOLO HITOS CERRADOS / ATENDIDOS)
-      if (closedBody) {
-        if (!mappedClosed.length) {
-          closedBody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No hay hitos cerrados o atendidos con los filtros actuales.</td></tr>`;
-          if (closedMobileBody) closedMobileBody.innerHTML = `<div class="py-8 text-center text-xs text-slate-400 border border-slate-200 rounded-xl bg-white">No hay hitos cerrados o atendidos con los filtros actuales.</div>`;
-        } else {
-          closedBody.innerHTML = mappedClosed.map(({ h, editable, cierreHtml, montoHtml, assignedBadge, tipoTagHtml, platInlineHtml }) => {
-            const cuiCellHtml = isGeneralTramiteCui(h.cui)
-              ? `<span class="inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9.5px] font-extrabold">Gestión UEI</span>
-                 <div class="text-[10px] text-slate-500 leading-snug mt-0.5">Trámite sin CUI</div>${montoHtml}`
-              : `<div class="font-extrabold text-unac-dark text-[11px]">CUI ${escapeHtml(h.cui)}</div>
-                 <div class="text-[10px] text-slate-500 leading-snug mt-0.5 break-words">${escapeHtml(getInvName(h.cui))}</div>${montoHtml}`;
-            return `
-              <tr class="hover:bg-emerald-50/40 transition align-top">
-                <td class="py-2.5 px-2.5 space-y-1 break-words">
-                  <div><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[9.5px] font-extrabold">${escapeHtml(h.estado)}</span></div>
-                  <div class="text-[9.5px] text-slate-500 leading-tight">
-                    <div>Lím: ${formatDatePE(h.fechaLimite)}</div>
-                    ${h.cerradoAt ? `<div class="font-semibold text-emerald-700 mt-0.5">Cierre: ${formatDateTimePE(h.cerradoAt)}</div>` : ``}
-                  </div>
-                </td>
-                <td class="py-2.5 px-2.5 break-words">${cuiCellHtml}</td>
-                <td class="py-2.5 px-2.5 break-words">
-                  ${tipoTagHtml}
-                  <div class="font-bold text-slate-700 leading-snug">${escapeHtml(h.hito)}</div>
-                  ${platInlineHtml}
-                </td>
-                <td class="py-2.5 px-2.5 break-words">
-                  <div class="font-semibold text-slate-700 leading-snug">${escapeHtml(h.frente)}</div>
-                  <div class="text-[10px] text-slate-500 mt-0.5 break-words">${escapeHtml(h.responsable || "—")}</div>
-                  <div>${assignedBadge}</div>
-                </td>
-                <td class="py-2.5 px-2.5 space-y-1 leading-snug break-words">
-                  ${cierreHtml || `<div class="text-[10.5px] text-slate-500 italic">Sin descripción de cierre registrada.</div>`}
-                  ${h.sustento ? `<div class="text-[10px] text-slate-500"><strong>Sustento:</strong> ${escapeHtml(h.sustento)}</div>` : ``}
-                </td>
-                <td class="py-2.5 px-1.5 text-center no-print">
-                  ${editable
-                    ? `<button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-unac-dark text-[10px] font-bold transition">Ver / Editar</button>`
-                    : `<span class="text-[9.5px] text-slate-400 font-medium">Lectura</span>`
-                  }
-                </td>
-              </tr>
-            `;
-          }).join("");
-
-          if (closedMobileBody) {
-            closedMobileBody.innerHTML = mappedClosed.map(({ h, editable, cierreHtml, assignedBadge, tipoTagHtml, platInlineHtml }) => `
-              <div class="border border-emerald-200 rounded-2xl p-3 bg-emerald-50/30 space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[9.5px] font-extrabold">${escapeHtml(h.estado)}</span>
-                  <span class="text-[10px] text-slate-500 shrink-0">${h.cerradoAt ? formatDateTimePE(h.cerradoAt) : formatDatePE(h.fechaLimite)}</span>
-                </div>
-                <div>
-                  ${tipoTagHtml}
-                  <div class="text-xs font-bold text-slate-700 leading-snug break-words">${escapeHtml(h.hito)}</div>
-                  <div class="text-[10.5px] font-semibold text-unac-mid mt-0.5">${isGeneralTramiteCui(h.cui) ? "Gestión General UEI (Sin CUI)" : `CUI ${escapeHtml(h.cui)} · ${escapeHtml(getInvName(h.cui))}`}</div>
-                  ${platInlineHtml}
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-600">
-                  <span class="font-semibold">${escapeHtml(h.frente)}</span>
-                  ${assignedBadge}
-                </div>
-                ${cierreHtml || `<div class="text-[10.5px] text-slate-500 italic">Sin descripción de cierre registrada.</div>`}
-                ${editable
-                  ? `<div class="flex justify-end pt-1 border-t border-emerald-100 no-print">
-                       <button data-edit="${escapeHtml(h.id)}" class="btn-edit-hito px-3 py-1 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-unac-dark text-[10.5px] font-bold transition">Ver / Editar</button>
-                     </div>`
-                  : ``
-                }
-              </div>
-            `).join("");
-          }
-        }
+      // 2. APARTADO INFERIOR PLEGABLE (CARGA BAJO DEMANDA SOLO SI ESTÁ DESPLEGADO)
+      if (closedDetails && closedDetails.open) {
+        renderClosedHitosSection();
+      } else {
+        clearClosedHitosSection();
       }
 
-      [tbody, mobileBody, closedBody, closedMobileBody].forEach(scope => {
+      [tbody, mobileBody].forEach(scope => {
         if (!scope) return;
         scope.querySelectorAll(".btn-edit-hito").forEach(btn => {
           btn.addEventListener("click", () => openEditHitoModal(btn.dataset.edit));
