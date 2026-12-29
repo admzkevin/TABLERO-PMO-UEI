@@ -5979,7 +5979,7 @@
 
       el("navBadgeCartera").textContent = inversiones.length;
       if (el("navBadgeObras")) el("navBadgeObras").textContent = inversiones.filter(canHaveControlObra).length;
-      el("navBadgeHitos").textContent = hitos.length;
+      el("navBadgeHitos").textContent = hitos.filter(h => !isHitoClosed(h)).length;
 
       const urgentBadge = el("navBadgeUrgent");
       if (rojos > 0) {
