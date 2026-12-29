@@ -1355,7 +1355,7 @@
                   Control Documental · Documentos Emitidos
                 </h2>
                 <p class="text-xs text-slate-500 mt-0.5">
-                  Correlativos automáticos y exclusivos en tiempo real desde <strong>001</strong> por año y tipo (cuando un usuario toma un número, nadie más puede usarlo).
+                  Numeración <strong>manual</strong> con validación anti-duplicados en tiempo real (si otro usuario ya tomó ese número en el mismo año y tipo, el sistema lo bloquea).
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2 no-print">
@@ -1937,7 +1937,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.1.3</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.1.4</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1956,7 +1956,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.1.3</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.1.4</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -3188,7 +3188,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.1.3</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.1.4</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3651,7 +3651,7 @@
       <form id="docEmitidoForm" class="p-5 space-y-3.5 text-xs">
         <input id="docEmitId" type="hidden" />
         <div id="docEmitCodeBanner" class="hidden rounded-xl bg-blue-50 border border-blue-200 px-3.5 py-2 text-unac-dark font-extrabold"></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="docEmitTipo" class="block text-[11px] font-semibold text-slate-600 mb-1">Tipo de Documento *</label>
             <select id="docEmitTipo" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
@@ -3665,10 +3665,18 @@
             </select>
           </div>
           <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <label for="docEmitNumero" class="block text-[11px] font-semibold text-slate-600">N.° Correlativo *</label>
+              <button id="btnUseSuggestedDocNum" type="button" class="text-[10px] font-bold text-unac-mid hover:text-unac-dark underline cursor-pointer">Sug: 001</button>
+            </div>
+            <input id="docEmitNumero" type="number" min="1" max="99999" step="1" required placeholder="Ej. 1, 15..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none font-bold tabular-nums" />
+          </div>
+          <div>
             <label for="docEmitFecha" class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha de Emisión *</label>
             <input id="docEmitFecha" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
           </div>
         </div>
+        <div id="docEmitNumStatus" class="hidden rounded-xl border px-3 py-2 text-[11px] font-semibold"></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="docEmitACargo" class="block text-[11px] font-semibold text-slate-600 mb-1">A cargo de (Responsable) *</label>
@@ -3774,12 +3782,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v2.1.3",
+      version: "v2.1.4",
       releaseDate: "29/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Supabase Auth & PostgreSQL",
       changelog: [
+        {
+          version: "v2.1.4",
+          date: "29/12/2026",
+          notes: "Control Documental: ingreso manual del número correlativo (con sugerencia opcional del menor número libre) y doble protección anti-duplicados en tiempo real en la interfaz y con bloqueo transaccional SQL en Supabase."
+        },
         {
           version: "v2.1.3",
           date: "29/12/2026",
@@ -4541,6 +4554,9 @@
           if (currentUser && currentTabName === "documental" && typeof renderControlDocumental === "function") {
             renderControlDocumental();
           }
+          if (el("docEmitidoModal") && !el("docEmitidoModal").classList.contains("hidden") && typeof validateDocEmitNumeroLive === "function") {
+            validateDocEmitNumeroLive();
+          }
         })
         .subscribe();
     }
@@ -5294,7 +5310,7 @@
       },
       documental: {
         title: "Control Documental · Documentos Emitidos",
-        subtitle: "Correlativos automáticos y exclusivos 001-2027-UEI/DIGA/UNAC en tiempo real (Supabase)"
+        subtitle: "Numeración manual con bloqueo anti-duplicados en tiempo real (Supabase)"
       },
       usuarios: {
         title: "Administración de Usuarios y Accesos",
@@ -11755,6 +11771,73 @@
       lucide.createIcons();
     }
 
+    function getNextSuggestedDocNum(tipo) {
+      const used = new Set(
+        docEmitidos
+          .filter(d => d.tipo_doc === tipo && Number(d.anio) === Number(activeDocYear))
+          .map(d => Number(d.correlativo))
+      );
+      let n = 1;
+      while (used.has(n)) n++;
+      return n;
+    }
+
+    function formatDocCode(tipo, num, anio = activeDocYear) {
+      return `${tipo} N.° ${String(num).padStart(3, "0")}-${anio}-UEI/DIGA/UNAC`;
+    }
+
+    function validateDocEmitNumeroLive() {
+      const tipoEl = el("docEmitTipo");
+      const numEl = el("docEmitNumero");
+      const stEl = el("docEmitNumStatus");
+      const btn = el("btnSaveDocEmitido");
+      const sugBtn = el("btnUseSuggestedDocNum");
+      const editId = (el("docEmitId") && el("docEmitId").value.trim()) || "";
+      if (!tipoEl || !numEl || !stEl || !btn) return true;
+
+      const tipo = tipoEl.value;
+      const suggested = getNextSuggestedDocNum(tipo);
+      if (sugBtn) {
+        sugBtn.textContent = `Sug: ${String(suggested).padStart(3, "0")}`;
+        sugBtn.dataset.suggested = String(suggested);
+      }
+
+      const rawVal = numEl.value.trim();
+      if (!rawVal) {
+        stEl.className = "rounded-xl border border-slate-200 bg-slate-50 text-slate-600 px-3 py-2 text-[11px] font-medium";
+        stEl.textContent = `Ingresa manualmente el número de ${tipo} (menor libre disponible: ${String(suggested).padStart(3, "0")}).`;
+        btn.disabled = false;
+        return false;
+      }
+
+      const num = Number(rawVal);
+      if (!Number.isInteger(num) || num < 1) {
+        stEl.className = "rounded-xl border border-red-200 bg-red-50 text-red-700 px-3 py-2 text-[11px] font-semibold";
+        stEl.textContent = "El número debe ser un entero positivo (mínimo 1).";
+        btn.disabled = true;
+        return false;
+      }
+
+      const dup = docEmitidos.find(d =>
+        String(d.id) !== editId &&
+        Number(d.anio) === Number(activeDocYear) &&
+        d.tipo_doc === tipo &&
+        Number(d.correlativo) === num
+      );
+      if (dup) {
+        const who = dup.emitido_por || dup.a_cargo_de || "otro usuario";
+        stEl.className = "rounded-xl border border-red-200 bg-red-50 text-red-700 px-3 py-2 text-[11px] font-semibold";
+        stEl.textContent = `⚠ El N.° ${String(num).padStart(3, "0")} de ${tipo} (${activeDocYear}) ya está ocupado por ${who} (${dup.estado}). Elige otro número.`;
+        btn.disabled = true;
+        return false;
+      }
+
+      stEl.className = "rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-3 py-2 text-[11px] font-semibold";
+      stEl.textContent = `✓ Disponible: ${formatDocCode(tipo, num, activeDocYear)}`;
+      btn.disabled = false;
+      return true;
+    }
+
     function openDocEmitidoModal(docId = "") {
       if (!canManageDocs()) return;
       populateDocSelectors();
@@ -11765,6 +11848,7 @@
         el("docEmitidoModalTitle").textContent = "Editar Documento Emitido";
         el("docEmitTipo").value = d.tipo_doc;
         el("docEmitTipo").disabled = true;
+        if (el("docEmitNumero")) el("docEmitNumero").value = d.correlativo;
         el("docEmitFecha").value = d.fecha || getTodayIsoPE();
         el("docEmitACargo").value = d.a_cargo_de || "";
         el("docEmitCui").value = d.cui || "";
@@ -11780,18 +11864,23 @@
         el("docEmitidoModalTitle").textContent = `Emitir Nuevo Documento (${activeDocYear})`;
         el("docEmitTipo").value = "OFICIO";
         el("docEmitTipo").disabled = false;
+        if (el("docEmitNumero")) el("docEmitNumero").value = "";
         el("docEmitFecha").value = getTodayIsoPE();
         el("docEmitACargo").value = currentUser ? currentUser.username : "";
         el("docEmitCui").value = "";
         el("docEmitDest").value = "";
         el("docEmitSgd").value = "";
         el("docEmitDesc").value = "";
-        el("btnSaveDocEmitido").textContent = "Generar Correlativo y Guardar";
+        el("btnSaveDocEmitido").textContent = "Guardar Documento";
         if (banner) banner.classList.add("hidden");
       }
       el("docEmitidoModal").classList.remove("hidden");
       el("docEmitidoModal").classList.add("flex");
+      validateDocEmitNumeroLive();
       lucide.createIcons();
+      if (!d && el("docEmitNumero")) {
+        setTimeout(() => el("docEmitNumero").focus(), 60);
+      }
     }
 
     function closeDocEmitidoModal() {
@@ -11908,14 +11997,31 @@
       });
     }
 
+    if (el("docEmitTipo")) el("docEmitTipo").addEventListener("change", validateDocEmitNumeroLive);
+    if (el("docEmitNumero")) el("docEmitNumero").addEventListener("input", validateDocEmitNumeroLive);
+    if (el("btnUseSuggestedDocNum")) {
+      el("btnUseSuggestedDocNum").addEventListener("click", () => {
+        const sug = el("btnUseSuggestedDocNum").dataset.suggested || String(getNextSuggestedDocNum(el("docEmitTipo").value));
+        if (el("docEmitNumero")) el("docEmitNumero").value = sug;
+        validateDocEmitNumeroLive();
+      });
+    }
+
     if (el("docEmitidoForm")) {
       el("docEmitidoForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!sbClient || !canManageDocs()) return;
+        if (!validateDocEmitNumeroLive()) {
+          showToast("Verifica el número correlativo antes de guardar.");
+          return;
+        }
         const btn = el("btnSaveDocEmitido");
         btn.disabled = true;
         try {
           const id = el("docEmitId").value.trim();
+          const tipo = el("docEmitTipo").value;
+          const num = parseInt(el("docEmitNumero").value, 10);
+          const codigo = formatDocCode(tipo, num, activeDocYear);
           const fecha = el("docEmitFecha").value.trim();
           const mes = getMesFromIsoDate(fecha);
           const aCargo = el("docEmitACargo").value.trim().toUpperCase();
@@ -11928,6 +12034,8 @@
             const { data, error } = await sbClient
               .from("doc_emitidos")
               .update({
+                correlativo: num,
+                codigo_completo: codigo,
                 fecha, mes, a_cargo_de: aCargo, cui, destinatario: dest,
                 nro_sgd_medio: sgd, descripcion: desc,
                 updated_by: currentUser.username, updated_at: new Date().toISOString()
@@ -11938,9 +12046,9 @@
             if (error) throw error;
             const idx = docEmitidos.findIndex(x => String(x.id) === id);
             if (idx >= 0 && data) docEmitidos[idx] = data;
+            docEmitidos.sort((a, b) => Number(b.correlativo || 0) - Number(a.correlativo || 0));
             showToast("Documento actualizado correctamente");
           } else {
-            const tipo = el("docEmitTipo").value;
             const { data, error } = await sbClient.rpc("emitir_documento", {
               p_anio: activeDocYear,
               p_tipo_doc: tipo,
@@ -11950,17 +12058,30 @@
               p_cui: cui,
               p_descripcion: desc,
               p_destinatario: dest,
-              p_nro_sgd_medio: sgd
+              p_nro_sgd_medio: sgd,
+              p_correlativo: num
             });
             if (error) throw error;
-            if (data) docEmitidos.unshift(data);
-            showToast(`Emitido: ${(data && data.codigo_completo) || "Documento registrado"}`);
+            if (data) {
+              const exIdx = docEmitidos.findIndex(x => String(x.id) === String(data.id));
+              if (exIdx >= 0) docEmitidos[exIdx] = data;
+              else docEmitidos.unshift(data);
+              docEmitidos.sort((a, b) => Number(b.correlativo || 0) - Number(a.correlativo || 0));
+            }
+            showToast(`Registrado: ${(data && data.codigo_completo) || codigo}`);
           }
           closeDocEmitidoModal();
           renderControlDocumental();
         } catch (err) {
           console.error("Error guardando doc_emitidos:", err);
-          showToast("No se pudo guardar: " + (err.message || err.code || ""));
+          const msg = String((err && err.message) || (err && err.code) || "");
+          if ((err && err.code === "23505") || msg.toLowerCase().includes("ya fue usado") || msg.toLowerCase().includes("duplicate")) {
+            await loadDocEmitidosIfNeeded(true);
+            validateDocEmitNumeroLive();
+            showToast(msg || "Ese número ya fue tomado por otro usuario. Elige otro.");
+          } else {
+            showToast("No se pudo guardar: " + msg);
+          }
         } finally {
           btn.disabled = false;
         }
