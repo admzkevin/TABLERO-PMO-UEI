@@ -783,6 +783,14 @@
             <span id="navBadgeHitos" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-blue-100">0</span>
           </button>
 
+          <button id="navDocBtn" data-tab="documental" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="file-check-2" class="w-4 h-4 shrink-0"></i>
+              <span>Control Documental</span>
+            </span>
+            <span id="navBadgeDocs" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-blue-100">0</span>
+          </button>
+
           <button id="navConfigBtn" data-tab="configuracion" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 text-blue-100 hover:bg-white/10">
             <span class="flex items-center gap-2.5">
               <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
@@ -1336,6 +1344,117 @@
         </section>
 
         <!-- ================================================================= -->
+        <!-- PESTAÑA: CONTROL DOCUMENTAL 2027 (SOLO DOCUMENTOS EMITIDOS)       -->
+        <!-- ================================================================= -->
+        <section id="tab-documental" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-extrabold text-unac-dark flex items-center gap-2">
+                  <i data-lucide="file-check-2" class="w-5 h-5 text-unac-mid"></i>
+                  Control Documental · Documentos Emitidos
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Correlativos automáticos y exclusivos en tiempo real desde <strong>001</strong> por año y tipo (cuando un usuario toma un número, nadie más puede usarlo).
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <select id="docYearSelect" aria-label="Año fiscal" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-unac-dark focus:border-unac-mid focus:outline-none">
+                  <option value="2027" selected>Año 2027</option>
+                  <option value="2028">Año 2028</option>
+                  <option value="2026">Año 2026</option>
+                </select>
+                <button id="btnExportDocExcel" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                  <span>Exportar Excel</span>
+                </button>
+                <button id="btnNewDocEmitido" type="button" class="px-3.5 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white text-xs font-bold shadow-sm border-b-2 border-unac-gold transition flex items-center gap-1.5">
+                  <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-unac-gold"></i>
+                  <span>+ Emitir Documento</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- DOCUMENTOS EMITIDOS -->
+            <div id="doc-pane-emitidos" class="space-y-4">
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5">
+                <div class="rounded-xl bg-unac-dark text-white p-3 border-b-2 border-unac-gold">
+                  <div class="text-[9.5px] font-bold uppercase tracking-wider text-blue-200">Total Emitidos</div>
+                  <div id="docKpiEmitidos" class="text-xl font-extrabold mt-0.5 tabular-nums">0</div>
+                </div>
+                <div class="rounded-xl bg-red-50 border border-red-200 p-3">
+                  <div class="text-[9.5px] font-bold uppercase tracking-wider text-red-700">Anulados</div>
+                  <div id="docKpiAnulados" class="text-xl font-extrabold text-red-700 mt-0.5 tabular-nums">0</div>
+                </div>
+                <div id="docTypeCardsGrid" class="contents"></div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
+                <select id="docFilterTipo" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:border-unac-mid focus:outline-none">
+                  <option value="ALL">Todos los tipos</option>
+                  <option value="OFICIO">OFICIO</option>
+                  <option value="INFORME">INFORME</option>
+                  <option value="CARTA">CARTA</option>
+                  <option value="CONFORMIDAD">CONFORMIDAD</option>
+                  <option value="CARTA MÚLTIPLE">CARTA MÚLTIPLE</option>
+                  <option value="MEMORÁNDUM">MEMORÁNDUM</option>
+                  <option value="OFICIO MÚLTIPLE">OFICIO MÚLTIPLE</option>
+                </select>
+                <select id="docFilterMes" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:border-unac-mid focus:outline-none">
+                  <option value="ALL">Todos los meses</option>
+                  <option value="ENERO">ENERO</option><option value="FEBRERO">FEBRERO</option><option value="MARZO">MARZO</option>
+                  <option value="ABRIL">ABRIL</option><option value="MAYO">MAYO</option><option value="JUNIO">JUNIO</option>
+                  <option value="JULIO">JULIO</option><option value="AGOSTO">AGOSTO</option><option value="SETIEMBRE">SETIEMBRE</option>
+                  <option value="OCTUBRE">OCTUBRE</option><option value="NOVIEMBRE">NOVIEMBRE</option><option value="DICIEMBRE">DICIEMBRE</option>
+                </select>
+                <select id="docFilterResponsable" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:border-unac-mid focus:outline-none">
+                  <option value="ALL">A cargo de: Todos</option>
+                </select>
+                <select id="docFilterEstado" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:border-unac-mid focus:outline-none">
+                  <option value="ALL">Todos los estados</option>
+                  <option value="EMITIDO">EMITIDO</option>
+                  <option value="ANULADO">ANULADO</option>
+                </select>
+                <select id="docFilterCui" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:border-unac-mid focus:outline-none">
+                  <option value="ALL">CUI: Todos</option>
+                </select>
+                <div class="relative flex items-center gap-1.5">
+                  <input id="docFilterSearch" type="text" placeholder="Buscar N.°, asunto, SGD..." class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-unac-mid focus:outline-none" />
+                  <button id="btnClearDocFilters" type="button" title="Limpiar filtros" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 shrink-0">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                <span id="docFilteredCount">Mostrando 0 documento(s)</span>
+                <button id="btnRefreshDocData" type="button" class="inline-flex items-center gap-1 text-unac-mid hover:text-unac-dark font-bold">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                  <span>Actualizar lista</span>
+                </button>
+              </div>
+
+              <div class="hidden md:block border border-slate-200 rounded-xl overflow-hidden">
+                <table class="w-full table-fixed text-left border-collapse">
+                  <thead>
+                    <tr class="bg-unac-dark text-white text-[10.5px] uppercase tracking-wider">
+                      <th class="w-[20%] py-2.5 px-2.5 font-semibold">Documento / Estado</th>
+                      <th class="w-[10%] py-2.5 px-2.5 font-semibold">Fecha / Mes</th>
+                      <th class="w-[14%] py-2.5 px-2.5 font-semibold">A cargo / CUI</th>
+                      <th class="w-[33%] py-2.5 px-2.5 font-semibold">Descripción / Destinatario / SGD</th>
+                      <th class="w-[12%] py-2.5 px-2.5 font-semibold">Auditoría</th>
+                      <th class="w-[11%] py-2.5 px-2 font-semibold text-center no-print">Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="docEmitidosTableBody" class="divide-y divide-slate-100 text-[11px] bg-white"></tbody>
+                </table>
+              </div>
+              <div id="docEmitidosMobileBody" class="md:hidden space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
         <!-- PESTAÑA 5: USUARIOS Y ACCESOS (SOLO ADMINISTRADOR)                -->
         <!-- ================================================================= -->
         <section id="tab-usuarios" class="hidden space-y-4">
@@ -1818,7 +1937,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.0.2</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.1.2</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1837,7 +1956,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.0.2</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.1.2</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -3069,7 +3188,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.0.2</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.1.2</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3516,6 +3635,100 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODALES: CONTROL DOCUMENTAL 2027                                      -->
+  <!-- ===================================================================== -->
+  <div id="docEmitidoModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-unac-dark text-white flex items-center justify-between border-b-2 border-unac-gold">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="file-plus-2" class="w-4 h-4 text-unac-gold shrink-0"></i>
+          <h3 id="docEmitidoModalTitle" class="text-sm font-extrabold truncate">Emitir Nuevo Documento</h3>
+        </div>
+        <button id="btnCloseDocEmitidoModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="docEmitidoForm" class="p-5 space-y-3.5 text-xs">
+        <input id="docEmitId" type="hidden" />
+        <div id="docEmitCodeBanner" class="hidden rounded-xl bg-blue-50 border border-blue-200 px-3.5 py-2 text-unac-dark font-extrabold"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="docEmitTipo" class="block text-[11px] font-semibold text-slate-600 mb-1">Tipo de Documento *</label>
+            <select id="docEmitTipo" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
+              <option value="OFICIO">OFICIO</option>
+              <option value="INFORME">INFORME</option>
+              <option value="CARTA">CARTA</option>
+              <option value="CONFORMIDAD">CONFORMIDAD</option>
+              <option value="CARTA MÚLTIPLE">CARTA MÚLTIPLE</option>
+              <option value="MEMORÁNDUM">MEMORÁNDUM</option>
+              <option value="OFICIO MÚLTIPLE">OFICIO MÚLTIPLE</option>
+            </select>
+          </div>
+          <div>
+            <label for="docEmitFecha" class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha de Emisión *</label>
+            <input id="docEmitFecha" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="docEmitACargo" class="block text-[11px] font-semibold text-slate-600 mb-1">A cargo de (Responsable) *</label>
+            <input id="docEmitACargo" list="docUsersDatalist" required maxlength="80" placeholder="Ej. WALTER, JEAN, LIZ..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none uppercase" />
+            <datalist id="docUsersDatalist"></datalist>
+          </div>
+          <div>
+            <label for="docEmitCui" class="block text-[11px] font-semibold text-slate-600 mb-1">CUI relacionado (opcional)</label>
+            <select id="docEmitCui" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
+              <option value="">Sin CUI / General UEI</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="docEmitDest" class="block text-[11px] font-semibold text-slate-600 mb-1">Destinatario / Proyecto</label>
+            <input id="docEmitDest" type="text" maxlength="160" placeholder="Ej. DIGA, CONSORCIO ARES, UA..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+          </div>
+          <div>
+            <label for="docEmitSgd" class="block text-[11px] font-semibold text-slate-600 mb-1">N.° SGD / Medio de envío</label>
+            <input id="docEmitSgd" type="text" maxlength="100" placeholder="Ej. SGD 2178999 / CORREO / FÍSICO" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label for="docEmitDesc" class="block text-[11px] font-semibold text-slate-600 mb-1">Descripción / Asunto *</label>
+          <textarea id="docEmitDesc" rows="3" required maxlength="500" placeholder="Detalle breve del asunto del documento emitido..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none resize-y"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="btnCancelDocEmitidoModal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Cancelar</button>
+          <button id="btnSaveDocEmitido" type="submit" class="px-4 py-2 rounded-xl bg-unac-dark hover:bg-unac-mid text-white font-bold text-xs shadow-sm border-b-2 border-unac-gold">Generar y Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="docAnularModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 bg-red-700 text-white flex items-center justify-between">
+        <h3 id="docAnularTitle" class="text-sm font-extrabold">Anular Documento</h3>
+        <button id="btnCloseDocAnularModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="docAnularForm" class="p-5 space-y-3.5 text-xs">
+        <input id="docAnularId" type="hidden" />
+        <input id="docAnularMode" type="hidden" />
+        <div id="docAnularSummary" class="rounded-xl bg-slate-50 border border-slate-200 p-3 font-semibold text-unac-dark"></div>
+        <div id="docAnularMotivoWrap">
+          <label for="docAnularMotivo" class="block text-[11px] font-semibold text-slate-600 mb-1">Motivo de anulación *</label>
+          <textarea id="docAnularMotivo" rows="3" maxlength="250" placeholder="Indica el motivo (el correlativo se conserva por trazabilidad)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-red-500 focus:outline-none resize-y"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="btnCancelDocAnularModal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Cancelar</button>
+          <button id="btnConfirmDocAnular" type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL: CONFIRMACIÓN INSTITUCIONAL UNAC                                -->
   <!-- ===================================================================== -->
   <div id="confirmModal" class="modal-dark-surface fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
@@ -3561,12 +3774,27 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v2.0.2",
+      version: "v2.1.2",
       releaseDate: "29/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Supabase Auth & PostgreSQL",
       changelog: [
+        {
+          version: "v2.1.2",
+          date: "29/12/2026",
+          notes: "Control Documental: al borrar un documento emitido, su número correlativo ahora queda libre para reutilizarse automáticamente en la siguiente emisión (con bloqueo transaccional SQL para evitar duplicados simultáneos). Los documentos anulados sí conservan su número reservado."
+        },
+        {
+          version: "v2.1.1",
+          date: "29/12/2026",
+          notes: "Control Documental simplificado exclusivamente a Documentos Emitidos: se quitó Seguimiento de Entradas, se habilitó la opción Borrar para todos los operadores y administradores (conservando el correlativo reservado sin reutilización) y se activó sincronización Realtime en vivo en doc_emitidos con botón Copiar código."
+        },
+        {
+          version: "v2.1.0",
+          date: "29/12/2026",
+          notes: "Nuevo módulo Control Documental 2027 en Supabase: correlativos automáticos atómicos desde 001 por año y tipo (OFICIO, INFORME, CARTA, CONFORMIDAD, CARTA MÚLTIPLE, MEMORÁNDUM, OFICIO MÚLTIPLE), edición y anulación con trazabilidad habilitada para todos los operadores y administradores, Seguimiento de Entradas con vínculo opcional a respuestas emitidas y exportación Excel multi-hoja."
+        },
         {
           version: "v2.0.2",
           date: "29/12/2026",
@@ -3732,6 +3960,7 @@
     let fbCoByCuiInFlight = {};
     let fbHitosUnsub = null;
     let sbHitosChannel = null;
+    let sbDocsChannel = null;
     const LAZY_TTL_MS = 900000; // 15 minutos de caché persistente en localStorage
 
     if (USE_FIREBASE) {
@@ -3998,8 +4227,16 @@
       }
     }
 
+    function stopDocsRealtimeListener() {
+      if (sbDocsChannel && sbClient) {
+        try { sbClient.removeChannel(sbDocsChannel); } catch (_e) {}
+        sbDocsChannel = null;
+      }
+    }
+
     function stopFirebasePublicListeners() {
       stopHitosListener();
+      stopDocsRealtimeListener();
       fbUnsubs.forEach(fn => { try { fn(); } catch (_e) {} });
       fbUnsubs = [];
       fbPublicStarted = false;
@@ -4279,6 +4516,30 @@
         .subscribe();
     }
 
+    function startDocsRealtimeListener() {
+      if (!USE_FIREBASE || !sbClient || sbDocsChannel) return;
+      sbDocsChannel = sbClient
+        .channel("pmo-docs-realtime")
+        .on("postgres_changes", { event: "*", schema: "public", table: "doc_emitidos" }, (payload) => {
+          if (payload.eventType === "DELETE") {
+            const delId = payload.old && payload.old.id ? String(payload.old.id) : "";
+            if (delId) docEmitidos = docEmitidos.filter(d => String(d.id) !== delId);
+          } else if (payload.new) {
+            const row = payload.new;
+            if (Number(row.anio) !== Number(activeDocYear)) return;
+            const idx = docEmitidos.findIndex(d => String(d.id) === String(row.id));
+            if (idx >= 0) docEmitidos[idx] = row;
+            else docEmitidos.unshift(row);
+            docEmitidos.sort((a, b) => Number(b.correlativo || 0) - Number(a.correlativo || 0));
+          }
+          if (typeof updateDocNavBadge === "function") updateDocNavBadge();
+          if (currentUser && currentTabName === "documental" && typeof renderControlDocumental === "function") {
+            renderControlDocumental();
+          }
+        })
+        .subscribe();
+    }
+
     function startFirebasePublicListeners() {
       if (!USE_FIREBASE || !sbClient || fbPublicStarted) return;
       fbPublicStarted = true;
@@ -4286,6 +4547,7 @@
       loadInversionesIfNeeded(false);
       loadAppSplashConfigIfNeeded(false);
       startHitosListener();
+      startDocsRealtimeListener();
     }
 
     // =========================================================================
@@ -5025,6 +5287,10 @@
         title: "Matriz Maestra de Hitos y Entregables",
         subtitle: "Seguimiento operativo por semáforo, plazos, sustento SGD y próxima acción"
       },
+      documental: {
+        title: "Control Documental · Documentos Emitidos",
+        subtitle: "Correlativos automáticos y exclusivos 001-2027-UEI/DIGA/UNAC en tiempo real (Supabase)"
+      },
       usuarios: {
         title: "Administración de Usuarios y Accesos",
         subtitle: "Gestión de operadores, contraseñas y asignación de códigos CUI"
@@ -5050,7 +5316,7 @@
         btn.classList.toggle("text-blue-100", !active);
       });
 
-      ["dashboard", "kpis", "pendientes", "cartera", "control-obra", "tablero", "configuracion", "usuarios"].forEach(t => {
+      ["dashboard", "kpis", "pendientes", "cartera", "control-obra", "tablero", "documental", "configuracion", "usuarios"].forEach(t => {
         el(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
 
@@ -5069,6 +5335,10 @@
           el("tableroClosedDetails").open = false;
         }
         renderTable();
+      }
+      else if (tabName === "documental") {
+        renderControlDocumental();
+        loadDocEmitidosIfNeeded(false);
       }
       else if (tabName === "control-obra") {
         renderControlObra(true);
@@ -6741,6 +7011,7 @@
       else if (currentTabName === "kpis") renderKpis();
       else if (currentTabName === "cartera") renderCartera();
       else if (currentTabName === "tablero") renderTable();
+      else if (currentTabName === "documental") renderControlDocumental();
       else if (currentTabName === "control-obra") renderControlObra(false);
       else if (currentTabName === "pendientes" && currentUser) renderPendientes();
       else if (currentTabName === "configuracion" && currentUser) renderConfiguracion(false);
@@ -8292,7 +8563,7 @@
     // RESPALDO Y RESTAURACIÓN COMPLETA (.JSON) + SCRIPT GOOGLE DRIVE (ADMIN)
     // =========================================================================
     const LAST_BACKUP_KEY = "pmo_uei_last_backup_v1";
-    const BACKUP_EXPORT_COLS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "users"];
+    const BACKUP_EXPORT_COLS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "doc_emitidos", "users"];
     const BACKUP_RESTORE_COLS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra"];
 
     function renderBackupPanel() {
@@ -8558,7 +8829,7 @@
         `const SUPABASE_URL = "${SUPABASE_URL}";`,
         `const SUPABASE_PUBLISHABLE_KEY = "${SUPABASE_PUBLISHABLE_KEY}";`,
         `const AUTH_DOMAIN_ALIAS = "${FIREBASE_AUTH_DOMAIN_ALIAS}";`,
-        'const BACKUP_TABLES = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "users"];',
+        'const BACKUP_TABLES = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "doc_emitidos", "users"];',
         'const DEFAULT_FOLDER_NAME = "Respaldos_Tablero_PMO_UEI";',
         "const MAX_BACKUPS = 30;",
         'const TIMEZONE_PE = "America/Lima";',
@@ -11128,6 +11399,576 @@
       el("kpiExecSgdCard").addEventListener("click", () => {
         const sc = el("kpiScopeCui") ? el("kpiScopeCui").value : "ALL";
         jumpToHitosWithFilter({ tipoHito: "TRAMITE", cui: sc });
+      });
+    }
+
+    // =========================================================================
+    // MÓDULO CONTROL DOCUMENTAL 2027 (EMITIDOS + ENTRADAS EN SUPABASE)
+    // =========================================================================
+    const DOC_TIPOS = [
+      "OFICIO",
+      "INFORME",
+      "CARTA",
+      "CONFORMIDAD",
+      "CARTA MÚLTIPLE",
+      "MEMORÁNDUM",
+      "OFICIO MÚLTIPLE"
+    ];
+    const DOC_MESES = [
+      "ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO",
+      "JULIO", "AGOSTO", "SETIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"
+    ];
+    let docEmitidos = [];
+    let activeDocYear = 2027;
+    let docEmitLoadedYear = null;
+
+    function getMesFromIsoDate(dateStr) {
+      const m = Number(String(dateStr || "").split("-")[1] || 0);
+      return (m >= 1 && m <= 12) ? DOC_MESES[m - 1] : "";
+    }
+
+    function canManageDocs() {
+      return Boolean(currentUser && (currentUser.role === "ADMINISTRADOR" || currentUser.role === "USUARIO"));
+    }
+
+    function getTodayIsoPE() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    async function loadDocEmitidosIfNeeded(force = false) {
+      if (!USE_FIREBASE || !sbClient || !currentUser) return docEmitidos;
+      if (!force && docEmitLoadedYear === activeDocYear) return docEmitidos;
+      try {
+        const { data, error } = await sbClient
+          .from("doc_emitidos")
+          .select("*")
+          .eq("anio", activeDocYear)
+          .order("correlativo", { ascending: false });
+        if (error) throw error;
+        docEmitidos = Array.isArray(data) ? data : [];
+        docEmitLoadedYear = activeDocYear;
+        if (currentTabName === "documental") renderControlDocumental();
+        updateDocNavBadge();
+      } catch (err) {
+        console.error("Error cargando doc_emitidos:", err);
+        showToast("Error cargando documentos emitidos: " + (err.message || err.code || ""));
+      }
+      return docEmitidos;
+    }
+
+    function updateDocNavBadge() {
+      const b = el("navBadgeDocs");
+      if (b) b.textContent = docEmitidos.length;
+    }
+
+    function populateDocSelectors() {
+      const dl = el("docUsersDatalist");
+      if (dl) {
+        const names = Array.from(new Set([
+          ...users.map(u => String(u.username || "").trim().toUpperCase()),
+          ...docEmitidos.map(d => String(d.a_cargo_de || "").trim().toUpperCase())
+        ].filter(Boolean))).sort();
+        dl.innerHTML = names.map(n => `<option value="${escapeHtml(n)}"></option>`).join("");
+      }
+
+      const fResp = el("docFilterResponsable");
+      if (fResp) {
+        const cur = fResp.value || "ALL";
+        const names = Array.from(new Set(docEmitidos.map(d => String(d.a_cargo_de || "").trim().toUpperCase()).filter(Boolean))).sort();
+        fResp.innerHTML = `<option value="ALL">A cargo de: Todos</option>` + names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        fResp.value = names.includes(cur) ? cur : "ALL";
+      }
+
+      const invOpts = inversiones
+        .slice()
+        .sort((a, b) => String(a.cui).localeCompare(String(b.cui)))
+        .map(inv => `<option value="${escapeHtml(inv.cui)}">${escapeHtml(inv.cui)} — ${escapeHtml(String(inv.nombre || "").slice(0, 60))}</option>`)
+        .join("");
+
+      const fCui = el("docFilterCui");
+      if (fCui) {
+        const cur = fCui.value || "ALL";
+        fCui.innerHTML = `<option value="ALL">CUI: Todos</option>` + invOpts;
+        fCui.value = (cur === "ALL" || inversiones.some(i => String(i.cui) === cur)) ? cur : "ALL";
+      }
+
+      const eCui = el("docEmitCui");
+      if (eCui) {
+        const cur = eCui.value || "";
+        eCui.innerHTML = `<option value="">Sin CUI / General UEI</option>` + invOpts;
+        eCui.value = cur;
+      }
+    }
+
+    function getFilteredDocEmitidos() {
+      const tipo = el("docFilterTipo") ? el("docFilterTipo").value : "ALL";
+      const mes = el("docFilterMes") ? el("docFilterMes").value : "ALL";
+      const resp = el("docFilterResponsable") ? el("docFilterResponsable").value : "ALL";
+      const est = el("docFilterEstado") ? el("docFilterEstado").value : "ALL";
+      const cui = el("docFilterCui") ? el("docFilterCui").value : "ALL";
+      const q = (el("docFilterSearch") ? el("docFilterSearch").value : "").trim().toLowerCase();
+
+      return docEmitidos.filter(d => {
+        if (tipo !== "ALL" && d.tipo_doc !== tipo) return false;
+        if (mes !== "ALL" && d.mes !== mes) return false;
+        if (resp !== "ALL" && String(d.a_cargo_de || "").toUpperCase() !== resp) return false;
+        if (est !== "ALL" && d.estado !== est) return false;
+        if (cui !== "ALL" && String(d.cui || "") !== cui) return false;
+        if (q) {
+          const hay = `${d.codigo_completo} ${d.correlativo} ${d.tipo_doc} ${d.a_cargo_de} ${d.cui} ${d.descripcion} ${d.destinatario} ${d.nro_sgd_medio} ${d.motivo_anulacion}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderDocEmitidos() {
+      const totalEmit = docEmitidos.filter(d => d.estado === "EMITIDO").length;
+      const totalAnul = docEmitidos.filter(d => d.estado === "ANULADO").length;
+      if (el("docKpiEmitidos")) el("docKpiEmitidos").textContent = totalEmit;
+      if (el("docKpiAnulados")) el("docKpiAnulados").textContent = totalAnul;
+
+      const grid = el("docTypeCardsGrid");
+      if (grid) {
+        const curTipo = el("docFilterTipo") ? el("docFilterTipo").value : "ALL";
+        grid.innerHTML = DOC_TIPOS.map(t => {
+          const list = docEmitidos.filter(d => d.tipo_doc === t);
+          const lastNum = list.reduce((mx, d) => Math.max(mx, Number(d.correlativo) || 0), 0);
+          const active = curTipo === t;
+          return `
+            <button type="button" data-doc-tipo-card="${escapeHtml(t)}" class="text-left rounded-xl p-2.5 border transition ${active ? "bg-blue-50 border-unac-mid shadow-sm" : "bg-slate-50 border-slate-200 hover:bg-blue-50/50"}">
+              <div class="text-[9px] font-bold uppercase tracking-wide text-slate-500 truncate">${escapeHtml(t)}</div>
+              <div class="flex items-baseline justify-between gap-1 mt-0.5">
+                <span class="text-base font-extrabold text-unac-dark tabular-nums">${list.length}</span>
+                <span class="text-[9.5px] font-semibold text-unac-mid">Últ: ${String(lastNum).padStart(3, "0")}</span>
+              </div>
+            </button>
+          `;
+        }).join("");
+        grid.querySelectorAll("[data-doc-tipo-card]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const t = btn.dataset.docTipoCard;
+            if (el("docFilterTipo")) {
+              el("docFilterTipo").value = (el("docFilterTipo").value === t) ? "ALL" : t;
+              renderDocEmitidos();
+            }
+          });
+        });
+      }
+
+      const rows = getFilteredDocEmitidos();
+      if (el("docFilteredCount")) el("docFilteredCount").textContent = `Mostrando ${rows.length} de ${docEmitidos.length} documento(s) del año ${activeDocYear}`;
+
+      const tbody = el("docEmitidosTableBody");
+      const mBody = el("docEmitidosMobileBody");
+      const editable = canManageDocs();
+
+      if (!rows.length) {
+        const emptyMsg = docEmitidos.length
+          ? "No hay documentos que coincidan con los filtros seleccionados."
+          : `Aún no hay documentos emitidos en el año ${activeDocYear}. Pulsa "+ Emitir Documento" para empezar desde el N.° 001.`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="6" class="py-12 text-center text-slate-400">${emptyMsg}</td></tr>`;
+        if (mBody) mBody.innerHTML = `<div class="py-10 text-center text-xs text-slate-400 border border-slate-200 rounded-xl bg-white">${emptyMsg}</div>`;
+        return;
+      }
+
+      if (tbody) {
+        tbody.innerHTML = rows.map(d => {
+          const anul = d.estado === "ANULADO";
+          const stBadge = anul
+            ? `<span class="inline-block px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-200 text-[9.5px] font-extrabold">ANULADO</span>`
+            : `<span class="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[9.5px] font-extrabold">EMITIDO</span>`;
+          return `
+            <tr class="${anul ? "bg-red-50/35" : "hover:bg-blue-50/40"} transition align-top">
+              <td class="py-2.5 px-2.5 space-y-1 break-words">
+                <div class="font-extrabold text-unac-dark text-[11px] leading-snug ${anul ? "line-through text-slate-500" : ""}">${escapeHtml(d.codigo_completo)}</div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${stBadge}
+                  <button type="button" data-doc-copy="${escapeHtml(d.codigo_completo)}" title="Copiar código" class="btn-doc-copy inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 text-[9.5px] font-bold transition no-print">Copiar</button>
+                </div>
+              </td>
+              <td class="py-2.5 px-2.5 break-words">
+                <div class="font-bold text-slate-700">${formatDatePE(d.fecha)}</div>
+                <div class="text-[9.5px] font-semibold text-slate-500">${escapeHtml(d.mes)}</div>
+              </td>
+              <td class="py-2.5 px-2.5 break-words space-y-1">
+                <div class="font-bold text-slate-700">${escapeHtml(d.a_cargo_de || "—")}</div>
+                ${d.cui ? `<span class="inline-block px-1.5 py-0.5 rounded bg-blue-50 text-unac-mid border border-blue-200 text-[9.5px] font-bold">CUI ${escapeHtml(d.cui)}</span>` : `<span class="text-[9.5px] text-slate-400">Sin CUI</span>`}
+              </td>
+              <td class="py-2.5 px-2.5 break-words space-y-1 leading-snug">
+                <div class="text-slate-800">${escapeHtml(d.descripcion || "—")}</div>
+                ${d.destinatario ? `<div class="text-[10px] text-unac-mid font-semibold">Para: ${escapeHtml(d.destinatario)}</div>` : ``}
+                ${d.nro_sgd_medio ? `<div class="text-[10px] text-slate-500"><strong>SGD/Medio:</strong> ${escapeHtml(d.nro_sgd_medio)}</div>` : ``}
+                ${anul && d.motivo_anulacion ? `<div class="text-[10px] text-red-700 bg-red-50 border border-red-200 rounded-lg px-2 py-1"><strong>Motivo anulación:</strong> ${escapeHtml(d.motivo_anulacion)}</div>` : ``}
+              </td>
+              <td class="py-2.5 px-2.5 break-words text-[9.5px] text-slate-500 space-y-0.5">
+                <div>Emit.: <strong class="text-slate-700">${escapeHtml(d.emitido_por || "—")}</strong></div>
+                <div>Edit.: ${escapeHtml(d.updated_by || "—")}</div>
+                ${anul && d.anulado_por ? `<div class="text-red-700">Anul.: <strong>${escapeHtml(d.anulado_por)}</strong></div>` : ``}
+              </td>
+              <td class="py-2.5 px-1.5 text-center no-print">
+                ${editable
+                  ? `<div class="flex flex-col gap-1 items-stretch">
+                       <button type="button" data-doc-edit="${escapeHtml(d.id)}" class="btn-doc-edit px-2 py-1 rounded-lg bg-unac-dark hover:bg-unac-mid text-white text-[10px] font-bold transition">Editar</button>
+                       <button type="button" data-doc-anular="${escapeHtml(d.id)}" class="btn-doc-anular px-2 py-1 rounded-lg ${anul ? "bg-emerald-600 hover:bg-emerald-700" : "bg-amber-600 hover:bg-amber-700"} text-white text-[10px] font-bold transition">${anul ? "Reactivar" : "Anular"}</button>
+                       <button type="button" data-doc-delete="${escapeHtml(d.id)}" class="btn-doc-delete px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold transition">Borrar</button>
+                     </div>`
+                  : `<span class="text-[9.5px] text-slate-400">Lectura</span>`
+                }
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      if (mBody) {
+        mBody.innerHTML = rows.map(d => {
+          const anul = d.estado === "ANULADO";
+          return `
+            <div class="border ${anul ? "border-red-200 bg-red-50/30" : "border-slate-200 bg-white"} rounded-2xl p-3 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-xs font-extrabold text-unac-dark break-words ${anul ? "line-through text-slate-500" : ""}">${escapeHtml(d.codigo_completo)}</div>
+                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold shrink-0 border ${anul ? "bg-red-100 text-red-700 border-red-200" : "bg-emerald-100 text-emerald-700 border-emerald-200"}">${escapeHtml(d.estado)}</span>
+              </div>
+              <div class="text-[11px] text-slate-700 break-words">${escapeHtml(d.descripcion || "—")}</div>
+              <div class="flex flex-wrap items-center gap-2 text-[10px] text-slate-500">
+                <span>${formatDatePE(d.fecha)} (${escapeHtml(d.mes)})</span>
+                <span>· <strong>${escapeHtml(d.a_cargo_de || "—")}</strong></span>
+                ${d.cui ? `<span class="px-1.5 py-0.5 rounded bg-blue-50 text-unac-mid font-bold">CUI ${escapeHtml(d.cui)}</span>` : ``}
+              </div>
+              ${d.destinatario ? `<div class="text-[10px] text-unac-mid font-semibold">Para: ${escapeHtml(d.destinatario)}</div>` : ``}
+              ${anul && d.motivo_anulacion ? `<div class="text-[10px] text-red-700 bg-red-50 border border-red-200 rounded-lg px-2 py-1"><strong>Anulado:</strong> ${escapeHtml(d.motivo_anulacion)}</div>` : ``}
+              ${editable
+                ? `<div class="flex flex-wrap justify-end gap-1.5 pt-1.5 border-t border-slate-100 no-print">
+                     <button type="button" data-doc-copy="${escapeHtml(d.codigo_completo)}" class="btn-doc-copy px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-[10.5px] font-bold">Copiar</button>
+                     <button type="button" data-doc-edit="${escapeHtml(d.id)}" class="btn-doc-edit px-3 py-1 rounded-xl bg-unac-dark text-white text-[10.5px] font-bold">Editar</button>
+                     <button type="button" data-doc-anular="${escapeHtml(d.id)}" class="btn-doc-anular px-3 py-1 rounded-xl ${anul ? "bg-emerald-600" : "bg-amber-600"} text-white text-[10.5px] font-bold">${anul ? "Reactivar" : "Anular"}</button>
+                     <button type="button" data-doc-delete="${escapeHtml(d.id)}" class="btn-doc-delete px-3 py-1 rounded-xl bg-red-50 text-red-700 border border-red-200 text-[10.5px] font-bold">Borrar</button>
+                   </div>`
+                : `<div class="flex justify-end pt-1.5 border-t border-slate-100 no-print">
+                     <button type="button" data-doc-copy="${escapeHtml(d.codigo_completo)}" class="btn-doc-copy px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-[10.5px] font-bold">Copiar código</button>
+                   </div>`
+              }
+            </div>
+          `;
+        }).join("");
+      }
+
+      [tbody, mBody].forEach(scope => {
+        if (!scope) return;
+        scope.querySelectorAll(".btn-doc-copy").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const code = btn.dataset.docCopy || "";
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(code);
+              } else {
+                const ta = document.createElement("textarea");
+                ta.value = code;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                ta.remove();
+              }
+              showToast(`Copiado: ${code}`);
+            } catch (_e) {
+              showToast(`Código: ${code}`);
+            }
+          });
+        });
+        scope.querySelectorAll(".btn-doc-edit").forEach(btn => {
+          btn.addEventListener("click", () => openDocEmitidoModal(btn.dataset.docEdit));
+        });
+        scope.querySelectorAll(".btn-doc-anular").forEach(btn => {
+          btn.addEventListener("click", () => openDocAnularModal(btn.dataset.docAnular));
+        });
+        scope.querySelectorAll(".btn-doc-delete").forEach(btn => {
+          btn.addEventListener("click", () => deleteDocEmitido(btn.dataset.docDelete));
+        });
+      });
+    }
+
+    async function deleteDocEmitido(docId) {
+      if (!sbClient || !canManageDocs()) return;
+      const d = docEmitidos.find(x => String(x.id) === String(docId));
+      if (!d) return;
+      const ok = await openConfirmModal({
+        title: "Borrar documento emitido",
+        message:
+          `¿Borrar permanentemente el registro ${d.codigo_completo}?\n\n` +
+          `Asunto: ${d.descripcion || "—"}\n\n` +
+          `Al borrarlo, el número correlativo N.° ${String(d.correlativo).padStart(3, "0")} quedará LIBRE y podrá volver a asignarse al siguiente documento emitido.\n` +
+          `(Si deseas conservar el número reservado sin que nadie lo use, usa la opción Anular.)`,
+        confirmLabel: "Borrar y liberar N.°",
+        danger: true
+      });
+      if (!ok) return;
+      try {
+        const { error } = await sbClient.from("doc_emitidos").delete().eq("id", d.id);
+        if (error) throw error;
+        docEmitidos = docEmitidos.filter(x => String(x.id) !== String(d.id));
+        renderControlDocumental();
+        showToast(`Borrado: el N.° ${String(d.correlativo).padStart(3, "0")} quedó libre para reutilizarse`);
+      } catch (err) {
+        console.error("Error borrando doc_emitidos:", err);
+        showToast("No se pudo borrar: " + (err.message || err.code || ""));
+      }
+    }
+
+    function renderControlDocumental() {
+      populateDocSelectors();
+      if (el("btnNewDocEmitido")) el("btnNewDocEmitido").classList.toggle("hidden", !canManageDocs());
+      renderDocEmitidos();
+      updateDocNavBadge();
+      lucide.createIcons();
+    }
+
+    function openDocEmitidoModal(docId = "") {
+      if (!canManageDocs()) return;
+      populateDocSelectors();
+      const d = docId ? docEmitidos.find(x => String(x.id) === String(docId)) : null;
+      el("docEmitId").value = d ? d.id : "";
+      const banner = el("docEmitCodeBanner");
+      if (d) {
+        el("docEmitidoModalTitle").textContent = "Editar Documento Emitido";
+        el("docEmitTipo").value = d.tipo_doc;
+        el("docEmitTipo").disabled = true;
+        el("docEmitFecha").value = d.fecha || getTodayIsoPE();
+        el("docEmitACargo").value = d.a_cargo_de || "";
+        el("docEmitCui").value = d.cui || "";
+        el("docEmitDest").value = d.destinatario || "";
+        el("docEmitSgd").value = d.nro_sgd_medio || "";
+        el("docEmitDesc").value = d.descripcion || "";
+        el("btnSaveDocEmitido").textContent = "Guardar Cambios";
+        if (banner) {
+          banner.textContent = d.codigo_completo;
+          banner.classList.remove("hidden");
+        }
+      } else {
+        el("docEmitidoModalTitle").textContent = `Emitir Nuevo Documento (${activeDocYear})`;
+        el("docEmitTipo").value = "OFICIO";
+        el("docEmitTipo").disabled = false;
+        el("docEmitFecha").value = getTodayIsoPE();
+        el("docEmitACargo").value = currentUser ? currentUser.username : "";
+        el("docEmitCui").value = "";
+        el("docEmitDest").value = "";
+        el("docEmitSgd").value = "";
+        el("docEmitDesc").value = "";
+        el("btnSaveDocEmitido").textContent = "Generar Correlativo y Guardar";
+        if (banner) banner.classList.add("hidden");
+      }
+      el("docEmitidoModal").classList.remove("hidden");
+      el("docEmitidoModal").classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeDocEmitidoModal() {
+      el("docEmitidoModal").classList.add("hidden");
+      el("docEmitidoModal").classList.remove("flex");
+    }
+
+    function openDocAnularModal(docId) {
+      if (!canManageDocs()) return;
+      const d = docEmitidos.find(x => String(x.id) === String(docId));
+      if (!d) return;
+      const isAnul = d.estado === "ANULADO";
+      el("docAnularId").value = d.id;
+      el("docAnularMode").value = isAnul ? "REACTIVAR" : "ANULAR";
+      el("docAnularTitle").textContent = isAnul ? "Reactivar Documento" : "Anular Documento";
+      el("docAnularSummary").textContent = `${d.codigo_completo} — ${d.descripcion || ""}`;
+      el("docAnularMotivo").value = isAnul ? "" : (d.motivo_anulacion || "");
+      el("docAnularMotivoWrap").classList.toggle("hidden", isAnul);
+      el("btnConfirmDocAnular").textContent = isAnul ? "Reactivar a EMITIDO" : "Confirmar Anulación";
+      el("btnConfirmDocAnular").className = isAnul
+        ? "px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+        : "px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs";
+      el("docAnularModal").classList.remove("hidden");
+      el("docAnularModal").classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeDocAnularModal() {
+      el("docAnularModal").classList.add("hidden");
+      el("docAnularModal").classList.remove("flex");
+    }
+
+    function exportControlDocumentalToExcel() {
+      if (typeof XLSX === "undefined") {
+        showToast("La librería Excel aún se está cargando. Intenta en unos segundos.");
+        return;
+      }
+      const wb = XLSX.utils.book_new();
+      const resumen = [
+        [`RESUMEN EJECUTIVO CONTROL DOCUMENTAL ${activeDocYear} — UEI / UNAC`],
+        [],
+        ["TIPO DE DOCUMENTO", "EMITIDOS", "ANULADOS", "TOTAL", "ÚLTIMO CORRELATIVO"]
+      ];
+      DOC_TIPOS.forEach(t => {
+        const list = docEmitidos.filter(d => d.tipo_doc === t);
+        const em = list.filter(d => d.estado === "EMITIDO").length;
+        const an = list.filter(d => d.estado === "ANULADO").length;
+        const last = list.reduce((mx, d) => Math.max(mx, Number(d.correlativo) || 0), 0);
+        resumen.push([t, em, an, list.length, String(last).padStart(3, "0")]);
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(resumen), "RESUMEN_EJECUTIVO");
+
+      const toRow = (d) => [
+        d.tipo_doc, d.correlativo, d.codigo_completo, d.fecha, d.mes,
+        d.a_cargo_de, d.cui, d.descripcion, d.destinatario, d.nro_sgd_medio,
+        d.estado, d.motivo_anulacion, d.emitido_por, d.updated_by
+      ];
+      const headers = ["TIPO_DOC", "N_CORRELATIVO", "CODIGO_COMPLETO", "FECHA", "MES", "A_CARGO_DE", "CUI", "DESCRIPCION", "DESTINATARIO", "SGD_MEDIO", "ESTADO", "MOTIVO_ANULACION", "EMITIDO_POR", "EDITADO_POR"];
+
+      const allSorted = docEmitidos.slice().sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)) || a.correlativo - b.correlativo);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([headers, ...allSorted.map(toRow)]), "CONSOLIDADO_MAESTRO");
+
+      const sheetNames = {
+        "OFICIO": "OFICIO",
+        "INFORME": "INFORME",
+        "CARTA": "CARTA",
+        "CONFORMIDAD": "CONFORMIDAD",
+        "CARTA MÚLTIPLE": "CARTA MULTIPLE",
+        "MEMORÁNDUM": "MEMORANDUM",
+        "OFICIO MÚLTIPLE": "OFICIO MULTIPLE"
+      };
+      DOC_TIPOS.forEach(t => {
+        const sub = docEmitidos.filter(d => d.tipo_doc === t).sort((a, b) => a.correlativo - b.correlativo);
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([headers, ...sub.map(toRow)]), sheetNames[t]);
+      });
+
+      const fname = `Control_Documental_UEI_${activeDocYear}_${getTodayIsoPE()}.xlsx`;
+      XLSX.writeFile(wb, fname);
+      showToast(`Excel descargado: ${fname}`);
+    }
+
+    // Eventos Control Documental
+    if (el("docYearSelect")) {
+      el("docYearSelect").addEventListener("change", async () => {
+        activeDocYear = Number(el("docYearSelect").value) || 2027;
+        docEmitLoadedYear = null;
+        await loadDocEmitidosIfNeeded(true);
+      });
+    }
+    if (el("btnNewDocEmitido")) el("btnNewDocEmitido").addEventListener("click", () => openDocEmitidoModal(""));
+    if (el("btnCloseDocEmitidoModal")) el("btnCloseDocEmitidoModal").addEventListener("click", closeDocEmitidoModal);
+    if (el("btnCancelDocEmitidoModal")) el("btnCancelDocEmitidoModal").addEventListener("click", closeDocEmitidoModal);
+
+    if (el("btnCloseDocAnularModal")) el("btnCloseDocAnularModal").addEventListener("click", closeDocAnularModal);
+    if (el("btnCancelDocAnularModal")) el("btnCancelDocAnularModal").addEventListener("click", closeDocAnularModal);
+
+    if (el("btnExportDocExcel")) el("btnExportDocExcel").addEventListener("click", exportControlDocumentalToExcel);
+    if (el("btnRefreshDocData")) {
+      el("btnRefreshDocData").addEventListener("click", async () => {
+        await loadDocEmitidosIfNeeded(true);
+        showToast("Documentos emitidos actualizados");
+      });
+    }
+
+    ["docFilterTipo", "docFilterMes", "docFilterResponsable", "docFilterEstado", "docFilterCui"].forEach(id => {
+      if (el(id)) el(id).addEventListener("change", renderDocEmitidos);
+    });
+    if (el("docFilterSearch")) el("docFilterSearch").addEventListener("input", debounce(renderDocEmitidos, 120));
+    if (el("btnClearDocFilters")) {
+      el("btnClearDocFilters").addEventListener("click", () => {
+        ["docFilterTipo", "docFilterMes", "docFilterResponsable", "docFilterEstado", "docFilterCui"].forEach(id => { if (el(id)) el(id).value = "ALL"; });
+        if (el("docFilterSearch")) el("docFilterSearch").value = "";
+        renderDocEmitidos();
+      });
+    }
+
+    if (el("docEmitidoForm")) {
+      el("docEmitidoForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!sbClient || !canManageDocs()) return;
+        const btn = el("btnSaveDocEmitido");
+        btn.disabled = true;
+        try {
+          const id = el("docEmitId").value.trim();
+          const fecha = el("docEmitFecha").value.trim();
+          const mes = getMesFromIsoDate(fecha);
+          const aCargo = el("docEmitACargo").value.trim().toUpperCase();
+          const cui = el("docEmitCui").value.trim();
+          const dest = el("docEmitDest").value.trim();
+          const sgd = el("docEmitSgd").value.trim();
+          const desc = el("docEmitDesc").value.trim();
+
+          if (id) {
+            const { data, error } = await sbClient
+              .from("doc_emitidos")
+              .update({
+                fecha, mes, a_cargo_de: aCargo, cui, destinatario: dest,
+                nro_sgd_medio: sgd, descripcion: desc,
+                updated_by: currentUser.username, updated_at: new Date().toISOString()
+              })
+              .eq("id", id)
+              .select()
+              .single();
+            if (error) throw error;
+            const idx = docEmitidos.findIndex(x => String(x.id) === id);
+            if (idx >= 0 && data) docEmitidos[idx] = data;
+            showToast("Documento actualizado correctamente");
+          } else {
+            const tipo = el("docEmitTipo").value;
+            const { data, error } = await sbClient.rpc("emitir_documento", {
+              p_anio: activeDocYear,
+              p_tipo_doc: tipo,
+              p_fecha: fecha,
+              p_mes: mes,
+              p_a_cargo_de: aCargo,
+              p_cui: cui,
+              p_descripcion: desc,
+              p_destinatario: dest,
+              p_nro_sgd_medio: sgd
+            });
+            if (error) throw error;
+            if (data) docEmitidos.unshift(data);
+            showToast(`Emitido: ${(data && data.codigo_completo) || "Documento registrado"}`);
+          }
+          closeDocEmitidoModal();
+          renderControlDocumental();
+        } catch (err) {
+          console.error("Error guardando doc_emitidos:", err);
+          showToast("No se pudo guardar: " + (err.message || err.code || ""));
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    if (el("docAnularForm")) {
+      el("docAnularForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!sbClient || !canManageDocs()) return;
+        const id = el("docAnularId").value.trim();
+        const mode = el("docAnularMode").value;
+        const motivo = el("docAnularMotivo").value.trim();
+        if (mode === "ANULAR" && motivo.length < 3) {
+          showToast("Ingresa un motivo breve de anulación.");
+          return;
+        }
+        const btn = el("btnConfirmDocAnular");
+        btn.disabled = true;
+        try {
+          const patch = mode === "REACTIVAR"
+            ? { estado: "EMITIDO", motivo_anulacion: "", anulado_por: "", updated_by: currentUser.username, updated_at: new Date().toISOString() }
+            : { estado: "ANULADO", motivo_anulacion: motivo, anulado_por: currentUser.username, updated_by: currentUser.username, updated_at: new Date().toISOString() };
+          const { data, error } = await sbClient.from("doc_emitidos").update(patch).eq("id", id).select().single();
+          if (error) throw error;
+          const idx = docEmitidos.findIndex(x => String(x.id) === id);
+          if (idx >= 0 && data) docEmitidos[idx] = data;
+          closeDocAnularModal();
+          renderControlDocumental();
+          showToast(mode === "REACTIVAR" ? "Documento reactivado" : "Documento anulado (correlativo conservado)");
+        } catch (err) {
+          console.error("Error anulando/reactivando documento:", err);
+          showToast("No se pudo actualizar estado: " + (err.message || err.code || ""));
+        } finally {
+          btn.disabled = false;
+        }
       });
     }
 
