@@ -1937,7 +1937,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.1.2</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.1.3</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1956,7 +1956,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.1.2</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.1.3</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -3188,7 +3188,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.1.2</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.1.3</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3774,12 +3774,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v2.1.2",
+      version: "v2.1.3",
       releaseDate: "29/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Supabase Auth & PostgreSQL",
       changelog: [
+        {
+          version: "v2.1.3",
+          date: "29/12/2026",
+          notes: "Respaldo y restauración completos para Control Documental: ahora doc_emitidos aparece en el conteo de Configuración, se restaura automáticamente desde archivos .json en modo upsert seguro y se incluye en el respaldo diario automático de Google Drive."
+        },
         {
           version: "v2.1.2",
           date: "29/12/2026",
@@ -8564,7 +8569,7 @@
     // =========================================================================
     const LAST_BACKUP_KEY = "pmo_uei_last_backup_v1";
     const BACKUP_EXPORT_COLS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "doc_emitidos", "users"];
-    const BACKUP_RESTORE_COLS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra"];
+    const BACKUP_RESTORE_COLS = ["inversiones", "hitos", "valorizaciones", "compras", "controles_obra", "doc_emitidos"];
 
     function renderBackupPanel() {
       const card = el("cfgBackupCard");
@@ -8581,6 +8586,7 @@
           ["Control Obra", Object.keys(controlesObra || {}).length],
           ["Compras", compras.length],
           ["Valorizaciones", valorizaciones.length],
+          ["Doc. Emitidos", docEmitidos.length],
           ["Usuarios", users.length]
         ];
         statsEl.innerHTML = items.map(([label, count]) => `
@@ -8702,7 +8708,7 @@
         } catch (_e) {}
         renderBackupPanel();
         const totalDocs = Object.values(counts).reduce((s, n) => s + n, 0);
-        setBackupStatus("ok", `Respaldo descargado correctamente: ${fileName} (${totalDocs} documentos en 6 colecciones).`);
+        setBackupStatus("ok", `Respaldo descargado correctamente: ${fileName} (${totalDocs} registros en ${BACKUP_EXPORT_COLS.length} tablas).`);
         showToast(`Respaldo guardado: ${fileName}`);
       } catch (err) {
         console.error("Error generando respaldo JSON:", err);
@@ -8796,6 +8802,28 @@
               updated_by: String(data.updatedBy || currentUser.username || ""),
               updated_at: new Date().toISOString()
             }));
+          } else if (col === "doc_emitidos") {
+            conflict = "id";
+            rows = colOps.map(({ docId, data }) => ({
+              id: String(data.id || docId),
+              anio: Number(data.anio) || 2027,
+              tipo_doc: String(data.tipo_doc || "OFICIO"),
+              correlativo: Number(data.correlativo) || 1,
+              codigo_completo: String(data.codigo_completo || ""),
+              fecha: String(data.fecha || ""),
+              mes: String(data.mes || ""),
+              a_cargo_de: String(data.a_cargo_de || ""),
+              cui: String(data.cui || ""),
+              descripcion: String(data.descripcion || ""),
+              destinatario: String(data.destinatario || ""),
+              nro_sgd_medio: String(data.nro_sgd_medio || ""),
+              estado: data.estado === "ANULADO" ? "ANULADO" : "EMITIDO",
+              motivo_anulacion: String(data.motivo_anulacion || ""),
+              emitido_por: String(data.emitido_por || ""),
+              anulado_por: String(data.anulado_por || ""),
+              updated_by: String(data.updated_by || currentUser.username || ""),
+              updated_at: new Date().toISOString()
+            }));
           }
           if (rows.length) {
             const { error } = await sbClient.from(col).upsert(rows, { onConflict: conflict });
@@ -8805,7 +8833,7 @@
 
         setBackupStatus("ok", `Restauración completada: ${ops.length} registros restaurados desde "${file.name}".`);
         showToast(`Respaldo restaurado (${ops.length} registros)`);
-        await Promise.all([loadInversionesIfNeeded(true), loadComprasIfNeeded(true), loadControlesObraIfNeeded(true)]);
+        await Promise.all([loadInversionesIfNeeded(true), loadComprasIfNeeded(true), loadControlesObraIfNeeded(true), loadDocEmitidosIfNeeded(true)]);
         renderAll();
       } catch (err) {
         console.error("Error restaurando respaldo JSON:", err);
