@@ -1818,7 +1818,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.0.1</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.0.2</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1837,7 +1837,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.0.1</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.0.2</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -3069,7 +3069,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.0.1</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.0.2</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3561,12 +3561,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v2.0.1",
+      version: "v2.0.2",
       releaseDate: "29/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Supabase Auth & PostgreSQL",
       changelog: [
+        {
+          version: "v2.0.2",
+          date: "29/12/2026",
+          notes: "Corrección de permisos RLS en Supabase al editar inversiones o hitos asignados: las actualizaciones ahora usan .update() en lugar de .upsert() para evitar que los operadores disparen la política INSERT exclusiva de Administrador."
+        },
         {
           version: "v2.0.1",
           date: "29/12/2026",
@@ -3905,7 +3910,7 @@
       };
     }
 
-    async function fbSaveDoc(collectionName, docId, item) {
+    async function fbSaveDoc(collectionName, docId, item, isUpdate = false) {
       if (!USE_FIREBASE || !sbClient) return false;
       const id = String(docId || "").trim();
       if (!id) return false;
@@ -3914,10 +3919,16 @@
         let error = null;
         const clean = stripPrivateFields(item);
         if (collectionName === "inversiones") {
-          const res = await sbClient.from("inversiones").upsert(mapInvToDb({ ...clean, cui: id }), { onConflict: "cui" });
+          const row = mapInvToDb({ ...clean, cui: id });
+          const res = isUpdate
+            ? await sbClient.from("inversiones").update(row).eq("cui", id)
+            : await sbClient.from("inversiones").insert(row);
           error = res.error;
         } else if (collectionName === "hitos") {
-          const res = await sbClient.from("hitos").upsert(mapHitoToDb(clean, id), { onConflict: "id" });
+          const row = mapHitoToDb(clean, id);
+          const res = isUpdate
+            ? await sbClient.from("hitos").update(row).eq("id", id)
+            : await sbClient.from("hitos").upsert(row, { onConflict: "id" });
           error = res.error;
         } else if (collectionName === "valorizaciones") {
           const res = await sbClient.from("valorizaciones").upsert(mapValToDb(clean, id), { onConflict: "id" });
@@ -6974,7 +6985,7 @@
       if (!targetHito) return;
 
       if (USE_FIREBASE && fbDb) {
-        const ok = await fbSaveDoc("hitos", targetHito.id, targetHito);
+        const ok = await fbSaveDoc("hitos", targetHito.id, targetHito, Boolean(id));
         if (!ok) return;
       } else {
         showToast("Sin conexión a Supabase");
@@ -7063,7 +7074,7 @@
         };
 
         if (USE_FIREBASE && fbDb) {
-          const ok = await fbSaveDoc("hitos", updated.id, updated);
+          const ok = await fbSaveDoc("hitos", updated.id, updated, true);
           if (!ok) {
             errEl.textContent = "No se pudo guardar el cierre en Supabase. Verifica tu conexión o permisos.";
             errEl.classList.remove("hidden");
@@ -7297,7 +7308,7 @@
         invMsg = `Inversión CUI ${cui} agregada correctamente`;
       }
       if (USE_FIREBASE && fbDb) {
-        const ok = await fbSaveDoc("inversiones", cui, targetInv);
+        const ok = await fbSaveDoc("inversiones", cui, targetInv, Boolean(origCui));
         if (!ok) return;
       } else {
         showToast("Sin conexión a Supabase");
