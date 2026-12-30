@@ -1937,7 +1937,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.1.4</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.2.0</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1956,7 +1956,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.1.4</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.2.0</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -3188,7 +3188,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.1.4</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.2.0</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3570,6 +3570,7 @@
           <label class="block text-[11px] font-semibold text-slate-600 mb-1">Rol *</label>
           <select id="uRole" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-unac-mid focus:outline-none">
             <option value="ADMINISTRADOR">ADMINISTRADOR (acceso total)</option>
+            <option value="JEFE_AREA">JEFE DE ÁREA (edición total sin admin)</option>
             <option value="USUARIO">USUARIO (edita CUI asignados)</option>
             <option value="REVISOR">REVISOR (solo lectura)</option>
           </select>
@@ -3782,12 +3783,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v2.1.4",
-      releaseDate: "29/12/2026",
+      version: "v2.2.0",
+      releaseDate: "30/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Supabase Auth & PostgreSQL",
       changelog: [
+        {
+          version: "v2.2.0",
+          date: "30/12/2026",
+          notes: "Nuevo rol JEFE DE ÁREA (JEFE_AREA) con edición total en inversiones, hitos, control de obra, valorizaciones, compras y documentos emitidos, sin acceso a paneles de administrador (Usuarios, Mantenimiento, Mensaje F5 ni Respaldo). Además, se corrigió el error de recursión infinita en la política RLS de actualización de usuarios en Supabase."
+        },
         {
           version: "v2.1.4",
           date: "29/12/2026",
@@ -5035,9 +5041,13 @@
       });
     }
 
+    function canFullEdit() {
+      return Boolean(currentUser && (currentUser.role === "ADMINISTRADOR" || currentUser.role === "JEFE_AREA"));
+    }
+
     function canEditCui(cui) {
       if (!currentUser) return false;
-      if (currentUser.role === "ADMINISTRADOR") return true;
+      if (canFullEdit()) return true;
       if (currentUser.role === "USUARIO") {
         if (isGeneralTramiteCui(cui)) return true;
         const userCuis = (currentUser.cuis || []).map(c => String(c).trim());
@@ -5058,7 +5068,7 @@
     }
 
     function canCreateHito() {
-      return Boolean(currentUser && (currentUser.role === "ADMINISTRADOR" || currentUser.role === "USUARIO"));
+      return Boolean(currentUser && (currentUser.role === "ADMINISTRADOR" || currentUser.role === "JEFE_AREA" || currentUser.role === "USUARIO"));
     }
 
     // =========================================================================
@@ -5224,18 +5234,21 @@
     function applyUserRoleUI() {
       if (!currentUser) return;
       const isAdmin = currentUser.role === "ADMINISTRADOR";
+      const isJefe = currentUser.role === "JEFE_AREA";
 
       el("activeUserAvatar").textContent = String(currentUser.username || "UE").slice(0, 2).toUpperCase();
       el("activeUserLabel").textContent = currentUser.username;
       el("activeRoleLabel").textContent = isAdmin
         ? "ADMINISTRADOR · Total"
-        : currentUser.role === "REVISOR"
-          ? "REVISOR · Solo lectura"
-          : formatUserScopeLabel(currentUser.cuis);
+        : isJefe
+          ? "JEFE DE ÁREA · Edición total"
+          : currentUser.role === "REVISOR"
+            ? "REVISOR · Solo lectura"
+            : formatUserScopeLabel(currentUser.cuis);
 
       el("navSupportHeading").classList.toggle("hidden", !isAdmin);
       el("navUsersBtn").classList.toggle("hidden", !isAdmin);
-      el("btnNewInversion").classList.toggle("hidden", !isAdmin);
+      el("btnNewInversion").classList.toggle("hidden", !canFullEdit());
       el("btnNewHito").classList.toggle("hidden", !canCreateHito());
       if (el("btnNewTramite")) el("btnNewTramite").classList.toggle("hidden", !canCreateHito());
 
@@ -5243,6 +5256,10 @@
       if (isAdmin) {
         banner.className = "rounded-xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 bg-blue-50 border border-blue-200 text-unac-dark";
         banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-unac-mid shrink-0"></i><span><strong>Administrador (${escapeHtml(currentUser.username)}):</strong> Acceso completo a inversiones, hitos de obra, trámites documentarios y usuarios.</span></span>`;
+        banner.classList.remove("hidden");
+      } else if (isJefe) {
+        banner.className = "rounded-xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 text-indigo-950";
+        banner.innerHTML = `<span class="flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4 text-indigo-600 shrink-0"></i><span><strong>Jefe de Área (${escapeHtml(currentUser.username)}):</strong> Edición total de cartera, hitos, control de obra y documentos emitidos (sin administración del sistema).</span></span>`;
         banner.classList.remove("hidden");
       } else if (currentUser.role === "USUARIO") {
         banner.className = "rounded-xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 bg-unac-goldLight border border-unac-gold/40 text-unac-dark";
@@ -5788,7 +5805,7 @@
 
     function getAllowedInversionesForUser() {
       if (!currentUser) return [];
-      if (currentUser.role === "ADMINISTRADOR") return inversiones;
+      if (canFullEdit()) return inversiones;
       if (currentUser.role === "USUARIO") {
         const userCuis = (currentUser.cuis || []).map(c => String(c).trim());
         if (userCuis.includes("*")) return inversiones;
@@ -6942,15 +6959,21 @@
       tbody.innerHTML = users.map(u => {
         const scope = u.role === "ADMINISTRADOR"
           ? "Todos los CUI y Trámite Doc. (* – Acceso total)"
-          : u.role === "REVISOR"
-            ? "Toda la cartera (* – Solo lectura)"
-            : formatUserScopeLabel(u.cuis) || "Trámite Doc. UEI";
+          : u.role === "JEFE_AREA"
+            ? "Todos los CUI y Trámite Doc. (* – Edición total sin admin)"
+            : u.role === "REVISOR"
+              ? "Toda la cartera (* – Solo lectura)"
+              : formatUserScopeLabel(u.cuis) || "Trámite Doc. UEI";
 
         const roleBadge = u.role === "ADMINISTRADOR"
           ? "bg-blue-100 text-unac-dark border-blue-200"
-          : u.role === "REVISOR"
-            ? "bg-slate-100 text-slate-700 border-slate-200"
-            : "bg-amber-100 text-amber-800 border-amber-200";
+          : u.role === "JEFE_AREA"
+            ? "bg-indigo-100 text-indigo-800 border-indigo-200"
+            : u.role === "REVISOR"
+              ? "bg-slate-100 text-slate-700 border-slate-200"
+              : "bg-amber-100 text-amber-800 border-amber-200";
+
+        const roleLabel = u.role === "JEFE_AREA" ? "JEFE DE ÁREA" : u.role;
 
         const emailHtml = u.email
           ? `<span class="inline-flex items-center gap-1.5 text-slate-700 font-medium"><i data-lucide="mail" class="w-3.5 h-3.5 text-unac-mid shrink-0"></i>${escapeHtml(u.email)}</span>`
@@ -6966,7 +6989,7 @@
             <td class="py-3 px-4">${emailHtml}</td>
             <td class="py-3 px-4">${passHtml}</td>
             <td class="py-3 px-4">
-              <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${roleBadge}">${escapeHtml(u.role)}</span>
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${roleBadge}">${escapeHtml(roleLabel)}</span>
             </td>
             <td class="py-3 px-4 text-slate-600">${escapeHtml(scope)}</td>
             <td class="py-3 px-4 text-center whitespace-nowrap space-x-1 no-print">
@@ -7203,7 +7226,7 @@
       el("fieldAccion").value = h.accion || "";
       el("auditInfo").textContent = `Última actualización: ${h.updatedBy || "—"} · ${formatDateTimePE(h.updatedAt)}`;
       el("auditInfo").classList.remove("hidden");
-      el("btnDeleteHito").classList.toggle("hidden", currentUser.role !== "ADMINISTRADOR");
+      el("btnDeleteHito").classList.toggle("hidden", !canFullEdit());
       el("hitoModal").classList.remove("hidden");
       el("hitoModal").classList.add("flex");
       lucide.createIcons();
@@ -7290,7 +7313,7 @@
 
     el("btnDeleteHito").addEventListener("click", async () => {
       const id = el("fieldId").value;
-      if (!id || currentUser.role !== "ADMINISTRADOR") return;
+      if (!id || !canFullEdit()) return;
       if (USE_FIREBASE && fbDb) {
         const ok = await fbDeleteDoc("hitos", id);
         if (!ok) return;
@@ -7557,7 +7580,7 @@
       el("invEstado").value = inv.estadoOperativo || "";
       el("invAvance").value = inv.avance ?? 0;
       el("invAccion").value = inv.accionPMO || "";
-      el("btnDeleteInv").classList.toggle("hidden", currentUser.role !== "ADMINISTRADOR");
+      el("btnDeleteInv").classList.toggle("hidden", !canFullEdit());
       el("inversionModal").classList.remove("hidden");
       el("inversionModal").classList.add("flex");
       lucide.createIcons();
@@ -7618,7 +7641,7 @@
 
     el("btnDeleteInv").addEventListener("click", async () => {
       const origCui = el("editInvOriginalCui").value.trim();
-      if (!origCui || currentUser.role !== "ADMINISTRADOR") return;
+      if (!origCui || !canFullEdit()) return;
       if (USE_FIREBASE && fbDb) {
         const ok = await fbDeleteDoc("inversiones", origCui);
         if (!ok) return;
@@ -8043,16 +8066,21 @@
     function renderConfiguracion(resetForm = false) {
       if (!currentUser) return;
       const isAdmin = currentUser.role === "ADMINISTRADOR";
+      const isJefe = currentUser.role === "JEFE_AREA";
       const scopeOnly = isAdmin
         ? "Acceso total a inversiones, trámites y usuarios"
-        : currentUser.role === "REVISOR"
-          ? "Solo lectura e impresión de reportes"
-          : formatUserScopeLabel(currentUser.cuis);
+        : isJefe
+          ? "Edición total de inversiones, hitos, control de obra y documentos (sin administración)"
+          : currentUser.role === "REVISOR"
+            ? "Solo lectura e impresión de reportes"
+            : formatUserScopeLabel(currentUser.cuis);
       const roleShort = isAdmin
         ? "ADMINISTRADOR"
-        : currentUser.role === "REVISOR"
-          ? "REVISOR"
-          : String(currentUser.role || "USUARIO");
+        : isJefe
+          ? "JEFE DE ÁREA"
+          : currentUser.role === "REVISOR"
+            ? "REVISOR"
+            : String(currentUser.role || "USUARIO");
 
       if (el("cfgAvatar")) el("cfgAvatar").textContent = String(currentUser.username || "UE").slice(0, 2).toUpperCase();
       if (el("profileUserBadge")) el("profileUserBadge").textContent = currentUser.username || "—";
@@ -11472,7 +11500,7 @@
     }
 
     function canManageDocs() {
-      return Boolean(currentUser && (currentUser.role === "ADMINISTRADOR" || currentUser.role === "USUARIO"));
+      return Boolean(currentUser && (currentUser.role === "ADMINISTRADOR" || currentUser.role === "JEFE_AREA" || currentUser.role === "USUARIO"));
     }
 
     function getTodayIsoPE() {
