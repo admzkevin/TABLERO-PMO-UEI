@@ -1937,7 +1937,7 @@
                   <p class="text-[11px] text-slate-500 mt-0.5">Información técnica, autoría y control de versiones de la plataforma.</p>
                 </div>
               </div>
-              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.2.0</span>
+              <span id="cfgAppVersionBadge" class="px-3 py-1 rounded-full bg-unac-dark text-unac-gold border border-unac-gold/40 text-xs font-extrabold tracking-wide">v2.2.1</span>
             </div>
 
             <div class="p-5 space-y-4">
@@ -1956,7 +1956,7 @@
                     <span>Versión actual</span>
                   </div>
                   <div class="flex items-baseline gap-2 mt-1">
-                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.2.0</span>
+                    <span id="cfgAppVersion" class="text-xs sm:text-sm font-extrabold text-unac-dark">v2.2.1</span>
                     <span id="cfgAppDate" class="text-[10.5px] text-slate-500">27/12/2026</span>
                   </div>
                 </div>
@@ -3188,7 +3188,7 @@
       </main>
 
       <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
-        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.2.0</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
+        <strong>TABLERO DE CONTROL PMO UEI</strong> <span id="footerAppVersion" class="font-bold text-unac-dark">v2.2.1</span> · Unidad Ejecutora de Inversiones · DIGA · Universidad Nacional del Callao (UNAC – 1966) · Desarrollado por <strong id="footerAppDeveloper">Ing. Jean Ynche Tecocha</strong>
       </footer>
     </div>
   </div>
@@ -3783,12 +3783,17 @@
     // =========================================================================
     const APP_META = {
       name: "Tablero de Control PMO UEI – UNAC",
-      version: "v2.2.0",
-      releaseDate: "30/12/2026",
+      version: "v2.2.1",
+      releaseDate: "31/12/2026",
       developer: "Ing. Jean Ynche Tecocha",
       organization: "Unidad Ejecutora de Inversiones (UEI) · DIGA – UNAC",
       stack: "HTML5 · Tailwind CSS · Chart.js · SheetJS · Supabase Auth & PostgreSQL",
       changelog: [
+        {
+          version: "v2.2.1",
+          date: "31/12/2026",
+          notes: "Usuarios y Accesos: nuevo botón rápido Clave y campo opcional de nueva contraseña al editar un usuario para que el Administrador restablezca contraseñas olvidadas directamente en Supabase Auth sin borrar la cuenta."
+        },
         {
           version: "v2.2.0",
           date: "30/12/2026",
@@ -6994,6 +6999,7 @@
             <td class="py-3 px-4 text-slate-600">${escapeHtml(scope)}</td>
             <td class="py-3 px-4 text-center whitespace-nowrap space-x-1 no-print">
               <button data-eu="${escapeHtml(u.username)}" class="btn-edit-user px-2.5 py-1 rounded-lg bg-unac-mid hover:bg-unac-dark text-white text-[11px] font-semibold">Editar</button>
+              <button data-rp="${escapeHtml(u.username)}" title="Restablecer contraseña" class="btn-reset-pass px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold">Clave</button>
               ${u.username !== "UEI"
                 ? `<button data-du="${escapeHtml(u.username)}" data-duid="${escapeHtml(u.uid || "")}" class="btn-del-user px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-semibold">Eliminar</button>`
                 : `<span class="text-[10px] text-slate-400 font-medium px-2">Principal</span>`
@@ -7005,6 +7011,9 @@
 
       tbody.querySelectorAll(".btn-edit-user").forEach(btn => {
         btn.addEventListener("click", () => openUserModal(btn.dataset.eu));
+      });
+      tbody.querySelectorAll(".btn-reset-pass").forEach(btn => {
+        btn.addEventListener("click", () => openUserModal(btn.dataset.rp, true));
       });
       tbody.querySelectorAll(".btn-del-user").forEach(btn => {
         btn.addEventListener("click", async () => {
@@ -7680,7 +7689,7 @@
       el("uCuisCheckboxes").innerHTML = generalOption + invOptions;
     }
 
-    function openUserModal(username = "") {
+    function openUserModal(username = "", focusPassword = false) {
       el("editUserOriginal").value = username;
       const passEl = el("uPassword");
       const passHint = el("uPasswordHint");
@@ -7695,14 +7704,16 @@
         if (USE_FIREBASE) {
           passEl.value = "";
           passEl.required = false;
-          passEl.disabled = true;
-          passWrap.classList.add("opacity-70");
-          passHint.textContent = "En Supabase Auth cada usuario cambia su clave desde Configuración.";
+          passEl.disabled = false;
+          passEl.placeholder = "Dejar vacío para mantener la clave actual";
+          passWrap.classList.remove("opacity-70");
+          passHint.textContent = "Opcional: ingresa una nueva contraseña (mín. 6 caracteres) si el usuario olvidó su clave.";
           passHint.classList.remove("hidden");
         } else {
           passEl.value = u.password;
           passEl.required = true;
           passEl.disabled = false;
+          passEl.placeholder = "Contraseña de acceso";
           passWrap.classList.remove("opacity-70");
           passHint.classList.add("hidden");
         }
@@ -7716,6 +7727,7 @@
         passEl.value = "";
         passEl.required = true;
         passEl.disabled = false;
+        passEl.placeholder = "Contraseña de acceso";
         passWrap.classList.remove("opacity-70");
         if (USE_FIREBASE) {
           passHint.textContent = "Mínimo 6 caracteres (cifrada automáticamente en Supabase Auth).";
@@ -7730,6 +7742,9 @@
       el("uCuisWrap").classList.toggle("hidden", el("uRole").value !== "USUARIO");
       el("userModal").classList.remove("hidden");
       el("userModal").classList.add("flex");
+      if (focusPassword) {
+        setTimeout(() => passEl.focus(), 50);
+      }
     }
 
     function closeUserModal() {
@@ -7770,6 +7785,10 @@
               showToast("No se encontró el UID del usuario en Supabase");
               return;
             }
+            if (password && password.length < 6) {
+              showToast("La nueva contraseña debe tener al menos 6 caracteres");
+              return;
+            }
             const { error } = await sbClient
               .from("users")
               .update({
@@ -7780,7 +7799,17 @@
               })
               .eq("uid", target.uid);
             if (error) throw error;
-            showToast(`Usuario ${username} actualizado en Supabase`);
+            if (password.length >= 6) {
+              const { data: fnRes, error: fnErr } = await sbClient.functions.invoke("admin-users", {
+                body: { action: "reset_password", uid: target.uid, password }
+              });
+              if (fnErr || (fnRes && fnRes.error)) {
+                throw new Error((fnRes && fnRes.error) || (fnErr && fnErr.message) || "No se pudo restablecer la contraseña");
+              }
+              showToast(`Usuario ${username} actualizado y contraseña restablecida en Supabase`);
+            } else {
+              showToast(`Usuario ${username} actualizado en Supabase`);
+            }
           } else {
             if (password.length < 6) {
               showToast("En Supabase Auth la contraseña debe tener al menos 6 caracteres");
